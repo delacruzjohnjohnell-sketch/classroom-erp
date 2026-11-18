@@ -95,6 +95,29 @@ export default function TeacherPage() {
   const [resetting, setResetting] = useState<{ id: string; name: string } | null>(null);
   // Manufacturing companies: the best-matching practice set and how many of its checks pass (read in the background, only a few companies)
   const [mfgProgress, setMfgProgress] = useState<Record<string, MfgProgress | null>>({});
+  // A Manufacturing company the teacher has marked checked (migration 0086) is archived: it leaves the active list and waits in the Archived group.
+  const [checkedAt, setCheckedAt] = useState<Record<string, string>>({});
+  const [showArchived, setShowArchived] = useState(false);
+  const [unarchiving, setUnarchiving] = useState<string | null>(null);
+
+  const loadChecked = async () => {
+    const { data, error } = await supabase.from("mfg_company_settings").select("tenant_id, checked_at").not("checked_at", "is", null);
+    if (error) return;   // before migration 0086 there is no checked_at: nothing is archived
+    setCheckedAt(Object.fromEntries(((data as { tenant_id: string; checked_at: string }[]) ?? []).map((r) => [r.tenant_id, r.checked_at])));
+  };
+  const unarchive = async (id: string) => {
+    setUnarchiving(id);
+    const r = await supabase.rpc("mfg_company_set_checked", { p_tenant: id, p_checked: false, p_activity: null });
+    setUnarchiving(null);
+    if (r.error) { toast.error(r.error.message || "Could not move the company back."); return; }
+    toast.success("Moved back to the active list and unlocked. The student(s) can edit the company again.");
+    loadChecked();
+  };
+
+  useEffect(() => {
+    if (loading || !profile || profile.role !== "teacher") return;
+    loadChecked();
+  }, [loading, profile, tenants]);   // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (loading) return;
@@ -186,7 +209,9 @@ export default function TeacherPage() {
   const monthsClosed = mfgVisible.reduce((n, x) => n + (mfgProgress[x.tenant.id]?.closed ?? 0), 0);
   const pct = (p: MfgProgress | null | undefined) => (p && p.total ? p.passed / p.total : -1);
   const mfgSorted = [...mfgVisible].sort((a, b) => pct(mfgProgress[b.tenant.id]) - pct(mfgProgress[a.tenant.id]) || a.tenant.name.localeCompare(b.tenant.name));
-  const stdSorted = [...stdVisible].sort((a, b) => a.tenant.name.localeCompare(b.tenant.name));
+  const mfgArchived = mfgSorted.filter((x) => !!checkedAt[x.tenant.id]);
+  const mfgActive = mfgSorted.filter((x) => !checkedAt[x.tenant.id]);
+  const stdSorted =[...stdVisible].sort((a, b) => a.tenant.name.localeCompare(b.tenant.name));
   const open = (id: string) => { setViewTenantId(id); router.push("/dashboard"); };
 
   return (
@@ -248,12 +273,13 @@ export default function TeacherPage() {
             {tenants.length === 0 && <Panel title="Companies"><Empty>No student companies yet. They&rsquo;ll appear here once students sign in and create one.</Empty></Panel>}
 
             {editionFilter !== "STANDARD" && mfgSorted.length > 0 && (
-              <Panel title={`Manufacturing ERP · ${mfgSorted.length}`}>
+              <Panel title={`Manufacturing ERP · ${mfgActive.length}`}>
                 <div className="grid items-center gap-2 px-3.5 pb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-[#7F8EA0]" style={{ gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1.5fr) 80px 110px 100px 130px" }}>
                   <div>Company</div><div>Practice set check</div><div>Months closed</div><div>Net income</div><div>Last entry</div><div />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  {mfgSorted.map(({ tenant, metrics, entryCount, lastEntry }) => {
+                  {mfgActive.length === 0 && <Empty>Every Manufacturing company has been checked and archived.</Empty>}
+                  {mfgActive.map(({ tenant, metrics, entryCount, lastEntry }) => {
                     const pr = mfgProgress[tenant.id];
                     const ratio = pr && pr.total ? pr.passed / pr.total : 0;
                     return (
@@ -280,6 +306,28 @@ export default function TeacherPage() {
                     );
                   })}
                 </div>
+                {mfgArchived.length > 0 && (
+                  <div className="mt-3 border-t border-hairline pt-3">
+                    <button onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived} className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-[#7F8EA0]">
+                      <ChevronRight size={14} style={{ transform: showArchived ? "rotate(90deg)" : undefined }} /> Archived (checked) · {mfgArchived.length}
+                    </button>
+                    {showArchived && (
+                      <div className="mt-2 flex flex-col gap-1.5">
+                        {mfgArchived.map(({ tenant }) => {
+                          const pr = mfgProgress[tenant.id];
+                          return (
+                            <div key={tenant.id} className="flex flex-wrap items-center gap-3 px-3.5 py-2 rounded-md border border-hairline bg-paper text-[12.5px]">
+                              <button onClick={() => open(tenant.id)} className="flex items-center gap-1 min-w-0 text-left font-semibold text-[13px]"><span className="truncate">{tenant.name}</span><ChevronRight size={14} color={INK} /></button>
+                              <span className="text-[#7F8EA0]">{pr ? `${pr.passed}/${pr.total} · ${pr.setName}` : ""}</span>
+                              <span className="ml-auto text-[#7F8EA0]">Checked {new Date(checkedAt[tenant.id]).toLocaleDateString("en-PH", { dateStyle: "medium" })}</span>
+                              <button disabled={unarchiving === tenant.id} onClick={() => unarchive(tenant.id)} title="Mark unchecked: unlocks the company and moves it back to the active list" className="border border-hairline rounded-md px-2 py-1.5 text-[11.5px] font-semibold bg-panel disabled:opacity-50" style={{ color: GOLD }}>Move back (unlock)</button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
               </Panel>
             )}
 
@@ -310,7 +358,7 @@ export default function TeacherPage() {
       </div>
 
       {checking && (editionOf(checking.id) === "MANUFACTURING"
-        ? <MfgPracticeCheckModal tenant={checking} onClose={() => setChecking(null)} />
+        ? <MfgPracticeCheckModal tenant={checking} onClose={() => { setChecking(null); loadChecked(); }} />
         : <PracticeCheckModal tenant={checking} onClose={() => setChecking(null)} />)}
       {resetting && (
         <ResetCompanyModal tenant={resetting} onClose={() => setResetting(null)}
