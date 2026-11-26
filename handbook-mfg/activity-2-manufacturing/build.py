@@ -137,8 +137,9 @@ S.append(table(["Date", "Where", "What to do"], [
   ["Dec 4", "Purchasing → Enter vendor invoice", "PO-0002 · invoice number <b>PFF-0841</b> · invoice date Dec 4 · due <b>Jan 3, 2027</b> · VAT 12. Check ₱14,150 + ₱1,698 = ₱15,848. Match and post."],
   ["Dec 4", "same", "PO-0003 · <b>BC-5532</b> · Dec 4 · due Jan 3, 2027 · total ₱10,572.80."],
   ["Dec 9", "same", "PO-0001 · <b>LRT-2210</b> · Dec 9 · due <b>Jan 8, 2027</b> · total ₱76,988.80."],
-  ["Dec 28", "Purchasing → Pay (VI-0002)", "Amount ₱15,848 (all of it), date <b>Dec 28</b>, method Bank transfer."],
-  ["Dec 29", "Purchasing → Pay (VI-0001)", "Part payment: <b>₱50,000</b>, date <b>Dec 29</b>, Bank transfer. ₱26,988.80 stays owing."]]))
+  ["Dec 28", "Purchasing → Pay (the <b>PFF-0841</b> invoice)", "Amount ₱15,848 (all of it), date <b>Dec 28</b>, method Bank transfer."],
+  ["Dec 29", "Purchasing → Pay (the <b>LRT-2210</b> invoice)", "Part payment: <b>₱50,000</b>, date <b>Dec 29</b>, Bank transfer. ₱26,988.80 stays owing."]]))
+S.append('<p class="note">Find each invoice by the number printed on it (the vendor\'s invoice number), not by the VI-000x number: the system numbers vendor invoices in the order you enter them, so your VI numbers may differ from a classmate\'s.</p>')
 
 # ---- PART G
 S.append("<h3>G. Deliver, invoice and collect (December 15 – 30)</h3>")
