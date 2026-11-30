@@ -1068,7 +1068,7 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-02-20",
   "where": "Purchasing → Vendor invoices → the invoice ON HOLD → Approve",
-  "what": "Approve <b>VI-0004</b>: the price difference is accepted (you must not be the person who entered it)."
+  "what": "Approve <b>VI-0004</b> (the invoice numbered <b>BCT-2210</b>): the price difference is accepted (you must not be the person who entered it)."
  },
  {
   "n": 154,
@@ -1677,21 +1677,21 @@
   "role": "PURCHASING",
   "date": "2027-02-27",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0001</b>: the whole balance, date <b>2027-02-27</b>, Bank transfer."
+  "what": "<b>VI-0001</b> (the invoice numbered <b>CM-1021</b>): the whole balance, date <b>2027-02-27</b>, Bank transfer."
  },
  {
   "n": 241,
   "role": "PURCHASING",
   "date": "2027-02-27",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0002</b>: the whole balance, date <b>2027-02-27</b>, Bank transfer."
+  "what": "<b>VI-0002</b> (the invoice numbered <b>LC-5510</b>): the whole balance, date <b>2027-02-27</b>, Bank transfer."
  },
  {
   "n": 242,
   "role": "PURCHASING",
   "date": "2027-02-27",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0003</b>: the whole balance, date <b>2027-02-27</b>, Bank transfer."
+  "what": "<b>VI-0003</b> (the invoice numbered <b>PP-0870</b>): the whole balance, date <b>2027-02-27</b>, Bank transfer."
  },
  {
   "n": 243,
@@ -3182,7 +3182,7 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-03-15",
   "where": "Purchasing → Vendor invoices → the invoice ON HOLD → Approve",
-  "what": "Approve <b>VI-0013</b>: the price difference is accepted (you must not be the person who entered it)."
+  "what": "Approve <b>VI-0013</b> (the invoice numbered <b>ME-7790</b>): the price difference is accepted (you must not be the person who entered it)."
  },
  {
   "n": 456,
@@ -3280,7 +3280,7 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-03-19",
   "where": "Purchasing → Vendor invoices → the invoice ON HOLD → Reject",
-  "what": "Reject <b>VI-0018</b>, reason <i>Price 165 is not the agreed 156; send a corrected invoice</i>, date 2027-03-19."
+  "what": "Reject <b>VI-0018</b> (the invoice numbered <b>ME-7801</b>), reason <i>Price 165 is not the agreed 156; send a corrected invoice</i>, date 2027-03-19."
  },
  {
   "n": 470,
@@ -3301,7 +3301,7 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-03-19",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0004</b>: the whole balance, date <b>2027-03-19</b>, Bank transfer."
+  "what": "<b>VI-0004</b> (the invoice numbered <b>BCT-2210</b>): the whole balance, date <b>2027-03-19</b>, Bank transfer."
  },
  {
   "n": 473,
@@ -3364,7 +3364,7 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-03-22",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0005</b>: the whole balance, date <b>2027-03-22</b>, Bank transfer."
+  "what": "<b>VI-0005</b> (the invoice numbered <b>ME-7741</b>): the whole balance, date <b>2027-03-22</b>, Bank transfer."
  },
  {
   "n": 482,
@@ -3378,14 +3378,14 @@
   "role": "PURCHASING",
   "date": "2027-03-23",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0006</b>: the whole balance, date <b>2027-03-23</b>, Bank transfer."
+  "what": "<b>VI-0006</b> (the invoice numbered <b>BCT-2217</b>): the whole balance, date <b>2027-03-23</b>, Bank transfer."
  },
  {
   "n": 484,
   "role": "PURCHASING",
   "date": "2027-03-23",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0007</b>: the whole balance, date <b>2027-03-23</b>, Bank transfer."
+  "what": "<b>VI-0007</b> (the invoice numbered <b>CM-1033</b>): the whole balance, date <b>2027-03-23</b>, Bank transfer."
  },
  {
   "n": 485,
@@ -3413,14 +3413,14 @@
   "role": "PURCHASING",
   "date": "2027-03-24",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0008</b>: the whole balance, date <b>2027-03-24</b>, Bank transfer."
+  "what": "<b>VI-0008</b> (the invoice numbered <b>ME-7752</b>): the whole balance, date <b>2027-03-24</b>, Bank transfer."
  },
  {
   "n": 489,
   "role": "PURCHASING",
   "date": "2027-03-24",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0009</b>: the whole balance, date <b>2027-03-24</b>, Bank transfer."
+  "what": "<b>VI-0009</b> (the invoice numbered <b>LC-5524</b>): the whole balance, date <b>2027-03-24</b>, Bank transfer."
  },
  {
   "n": 490,
@@ -3434,7 +3434,7 @@
   "role": "PURCHASING",
   "date": "2027-03-25",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0010</b>: the whole balance, date <b>2027-03-25</b>, Bank transfer."
+  "what": "<b>VI-0010</b> (the invoice numbered <b>PP-0881</b>): the whole balance, date <b>2027-03-25</b>, Bank transfer."
  },
  {
   "n": 492,
@@ -3553,14 +3553,14 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-03-29",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0011</b>: the whole balance, date <b>2027-03-29</b>, Bank transfer."
+  "what": "<b>VI-0011</b> (the invoice numbered <b>BCT-2301</b>): the whole balance, date <b>2027-03-29</b>, Bank transfer."
  },
  {
   "n": 509,
   "role": "PURCHASING",
   "date": "2027-03-29",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0012</b>: the whole balance, date <b>2027-03-29</b>, Bank transfer."
+  "what": "<b>VI-0012</b> (the invoice numbered <b>CM-1101</b>): the whole balance, date <b>2027-03-29</b>, Bank transfer."
  },
  {
   "n": 510,
@@ -3574,14 +3574,14 @@
   "role": "PURCHASING",
   "date": "2027-03-30",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0014</b>: the whole balance, date <b>2027-03-30</b>, Bank transfer."
+  "what": "<b>VI-0014</b> (the invoice numbered <b>LC-5601</b>): the whole balance, date <b>2027-03-30</b>, Bank transfer."
  },
  {
   "n": 512,
   "role": "PURCHASING",
   "date": "2027-03-30",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0015</b>: the whole balance, date <b>2027-03-30</b>, Bank transfer."
+  "what": "<b>VI-0015</b> (the invoice numbered <b>PP-0902</b>): the whole balance, date <b>2027-03-30</b>, Bank transfer."
  },
  {
   "n": 513,
@@ -3630,7 +3630,7 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-03-30",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0013</b>: the whole balance, date <b>2027-03-30</b>, Bank transfer."
+  "what": "<b>VI-0013</b> (the invoice numbered <b>ME-7790</b>): the whole balance, date <b>2027-03-30</b>, Bank transfer."
  },
  {
   "n": 520,
@@ -3644,56 +3644,56 @@
   "role": "FINANCE_MANAGER",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0016</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0016</b> (the invoice numbered <b>BCT-2315</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 522,
   "role": "PURCHASING",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0017</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0017</b> (the invoice numbered <b>CM-1120</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 523,
   "role": "PURCHASING",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0019</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0019</b> (the invoice numbered <b>LC-5633</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 524,
   "role": "PURCHASING",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0020</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0020</b> (the invoice numbered <b>PP-0915</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 525,
   "role": "PURCHASING",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0022</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0022</b> (the invoice numbered <b>CM-1130</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 526,
   "role": "PURCHASING",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0023</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0023</b> (the invoice numbered <b>BCT-2322</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 527,
   "role": "PURCHASING",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0024</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0024</b> (the invoice numbered <b>LC-5640</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 528,
   "role": "PURCHASING",
   "date": "2027-03-31",
   "where": "Purchasing → Vendor invoices → Pay",
-  "what": "<b>VI-0025</b>: the whole balance, date <b>2027-03-31</b>, Bank transfer."
+  "what": "<b>VI-0025</b> (the invoice numbered <b>ME-7811</b>): the whole balance, date <b>2027-03-31</b>, Bank transfer."
  },
  {
   "n": 529,

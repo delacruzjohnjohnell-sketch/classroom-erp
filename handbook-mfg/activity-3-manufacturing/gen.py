@@ -104,14 +104,18 @@ def receipt(n_po, d, vendor, qty_by_sku, lot=None, quarantine=()):
     if lot: ex.append("lot/expiry: " + "; ".join(f"{sk} {a} exp {b}" for sk, (a, b) in lot.items()))
     lines = [[sk, qty, 1 if sk in quarantine else 0, lot[sk][0] if lot and sk in lot else None, lot[sk][1] if lot and sk in lot else None] for sk, qty in qty_by_sku.items()]
     emit("WAREHOUSE", d, "Purchasing → Receive", f"<b>PO-{n_po:04d}</b> ({vendor}): receipt date <b>{d}</b>: {txt}" + (" (" + "; ".join(ex) + ")" if ex else "") + ".", dict(k="rcpt", po=n_po, d=d, lines=lines))
+VI_REF = {}
+def _inv(n_vi):
+    return f" (the invoice numbered <b>{VI_REF[n_vi]}</b>)" if n_vi in VI_REF else ""
 def vendor_invoice(n_vi, n_po, d, ref, due, price_over=None, role="ACCOUNTANT"):
+    VI_REF[n_vi] = ref
     row = dict(k="vinv", po=n_po, ref=ref, d=d, due=due)
     if price_over: row["over"] = list(price_over)
     emit(role, d, "Purchasing → Enter vendor invoice", f"<b>PO-{n_po:04d}</b>, invoice number <b>{ref}</b>, invoice date <b>{d}</b>, due <b>{due}</b>, VAT 12 → <b>VI-{n_vi:04d}</b>." + (f" Type price {price_over[1]} for {price_over[0]}: it goes ON HOLD." if price_over else ""), row)
 def pay_bill(n_vi, d, amount, role="PURCHASING"):
     row = dict(k="paybill", vi=n_vi, d=d)
     if amount is not None: row["amt"] = amount
-    emit(role, d, "Purchasing → Vendor invoices → Pay", f"<b>VI-{n_vi:04d}</b>: {'the whole balance' if amount is None else money(amount)}, date <b>{d}</b>, Bank transfer.", row)
+    emit(role, d, "Purchasing → Vendor invoices → Pay", f"<b>VI-{n_vi:04d}</b>{_inv(n_vi)}: {'the whole balance' if amount is None else money(amount)}, date <b>{d}</b>, Bank transfer.", row)
 
 # ------------------------------------------------------------------ production
 def release(d, sku, k):
@@ -164,9 +168,9 @@ def transfer(d, sku, frm, to, qty):
 def downtime(d, wc, hours, cat, note):
     emit("PRODUCTION", d, "Shop Floor → Downtime → Log it", f"<b>{wc}</b>, day <b>{d}</b>, {hours} hours, reason {cat.title().replace('_', ' ')}, note <i>{note}</i>.", dict(k="down", wc=wc, d=d, h=hours, cat=cat, note=note))
 def approve_held(d, n_vi):
-    emit("FINANCE_MANAGER", d, "Purchasing → Vendor invoices → the invoice ON HOLD → Approve", f"Approve <b>VI-{n_vi:04d}</b>: the price difference is accepted (you must not be the person who entered it).", dict(k="apprh", vi=n_vi))
+    emit("FINANCE_MANAGER", d, "Purchasing → Vendor invoices → the invoice ON HOLD → Approve", f"Approve <b>VI-{n_vi:04d}</b>{_inv(n_vi)}: the price difference is accepted (you must not be the person who entered it).", dict(k="apprh", vi=n_vi))
 def reject_held(d, n_vi, reason, rdate):
-    emit("FINANCE_MANAGER", d, "Purchasing → Vendor invoices → the invoice ON HOLD → Reject", f"Reject <b>VI-{n_vi:04d}</b>, reason <i>{reason}</i>, date {rdate}.", dict(k="rejh", vi=n_vi, reason=reason))
+    emit("FINANCE_MANAGER", d, "Purchasing → Vendor invoices → the invoice ON HOLD → Reject", f"Reject <b>VI-{n_vi:04d}</b>{_inv(n_vi)}, reason <i>{reason}</i>, date {rdate}.", dict(k="rejh", vi=n_vi, reason=reason))
 def reverse_conf(d, sku, k, reason):
     emit("PRODUCTION", d, "Production → the order → Reverse (on the wrong confirmation)", f"<b>{sku}</b> order {k}: reverse the last confirmation, reason <i>{reason}</i>, date <b>{d}</b>.", dict(k="revc", sku=sku, ok=k, reason=reason, d=d))
 
