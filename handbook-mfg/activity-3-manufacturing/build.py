@@ -27,6 +27,11 @@ ROLES = OrderedDict([
         "You approve what others prepared, so you cannot approve your own work. Closing a month is the last step: months close oldest first.")),
 ])
 RL = {k: v[0] for k, v in ROLES.items()}
+# Team BSAIS (set by the teacher on the Teams screen, 2026-11-30)
+TEAM_NAME = "BSAIS"
+HOLDERS = {"PRODUCTION": ["Abesamis (Red)"], "QUALITY": ["Benedict Bandiola", "Isabel Espinoza"], "PURCHASING": ["Castro"], "WAREHOUSE": ["Cazzy"],
+           "SALES": ["Clarence Macayanan"], "ACCOUNTANT": ["Halili"], "FINANCE_MANAGER": ["Honey"]}
+def held(k): return ", ".join(HOLDERS.get(k, [])) or "—"
 by_role = {k: [r for r in ROWS if r["role"] == k] for k in ROLES}
 cnt = Counter(r["role"] for r in ROWS)
 pretty = lambda d: {"01": "Jan", "02": "Feb", "03": "Mar"}[d[5:7]] + " " + str(int(d[8:]))
@@ -64,7 +69,8 @@ S.append("<h2>1. The business</h2><p>Capiz Lantern Works makes lamps from capiz 
 S.append("<h2>2. Your team and your roles</h2>"
          "<p>Your teacher decides how many of you there are and who holds which role, and can <b>change it at any time</b> (Teams screen). One person can hold several roles; several people can hold the same role. "
          "<b>Do only the steps of the roles you hold.</b> The system refuses anything else (for example, a warehouse clerk cannot create a purchase order) and tells you which role you would need.</p>")
-S.append(table(["Role", "Steps", "What this role does"], [[(RL[k], ""), (str(cnt[k]), ' class="n"'), (esc(ROLES[k][1]), "")] for k in ROLES]))
+S.append(f"<p>Your team company is <b>{TEAM_NAME}</b>. Switch to it from the company switcher; your role shows at the top right under your name.</p>")
+S.append(table(["Role", "Held by", "Steps", "What this role does"], [[(RL[k], ""), (esc(held(k)), ""), (str(cnt[k]), ' class="n"'), (esc(ROLES[k][1]), "")] for k in ROLES]))
 S.append("<h2>3. Read this before you start</h2><ol>"
          "<li><b>Work in step order.</b> The # column is the order of the whole company. If the step just before yours belongs to another role and is not done yet, wait or ask that teammate.</li>"
          "<li><b>Type the date shown on every form.</b> Most forms start with today's date; the dates drive the books, the closing and the check. <b>Issue material</b> posts at once: set its Date first.</li>"
@@ -76,7 +82,7 @@ S.append("<h2>3. Read this before you start</h2><ol>"
          "<li><b>Do not delete or edit posted documents.</b> If a step says reverse, use Reverse; if you made a mistake, tell your teacher.</li></ol>")
 S.append('<div class="tip"><b>TIP</b> The dates are in the future compared with today on purpose. The screens allow it, and the month-end check will say a month is not over yet: that is fine for this activity.</div>')
 for k in ROLES:
-    S.append(f'<div class="pb"></div><h2>Role: {RL[k]} — {cnt[k]} steps</h2>')
+    S.append(f'<div class="pb"></div><h2>Role: {RL[k]} — {cnt[k]} steps</h2><p><b>Held by:</b> {esc(held(k))}</p>')
     S.append(f'<p><b>What you do.</b> {esc(ROLES[k][1])}</p><p><b>Hand-offs.</b> {esc(ROLES[k][2])}</p>')
     for month, label in (("2027-02", "February 2027"), ("2027-03", "March 2027")):
         rs = [r for r in by_role[k] if r["date"].startswith(month)]
