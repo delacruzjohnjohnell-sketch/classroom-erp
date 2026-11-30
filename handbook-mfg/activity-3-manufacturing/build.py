@@ -29,7 +29,7 @@ ROLES = OrderedDict([
 RL = {k: v[0] for k, v in ROLES.items()}
 # Team BSAIS (set by the teacher on the Teams screen, 2026-11-30)
 TEAM_NAME = "BSAIS"
-HOLDERS = {"PRODUCTION": ["Abesamis (Red)"], "QUALITY": ["Benedict Bandiola", "Isabel Espinoza"], "PURCHASING": ["Castro"], "WAREHOUSE": ["Cazzy"],
+HOLDERS = {"PRODUCTION": ["Abesamis (Red)", "Isabel Espinoza"], "QUALITY": ["Benedict Bandiola"], "PURCHASING": ["Castro"], "WAREHOUSE": ["Cazzy"],
            "SALES": ["Clarence Macayanan"], "ACCOUNTANT": ["Halili"], "FINANCE_MANAGER": ["Honey"]}
 def held(k): return ", ".join(HOLDERS.get(k, [])) or "—"
 by_role = {k: [r for r in ROWS if r["role"] == k] for k in ROLES}
