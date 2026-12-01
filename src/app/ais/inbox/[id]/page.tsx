@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Plus, Trash2 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import AccountPicker from "@/components/ais/AccountPicker";
+import DocumentSheet from "@/components/ais/DocumentSheet";
 import { GoldBtn, OutlineBtn, Panel, FormStyles, Label } from "@/components/ui";
 import { useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
@@ -13,7 +14,6 @@ import { showQueryErrors } from "@/lib/queryErrors";
 import {
   cleanLines, emptyLine, groupControls, lineTotals, money, nextPending, postProblem, STATUS_LABEL, STATUS_TONE,
   type Control, type DraftLine, type InboxRow, type Packet,
-  orderFields,
 } from "@/lib/aisDesk";
 
 type PacketResp = {
@@ -111,18 +111,7 @@ function Review() {
         {/* ---------- the packet ---------- */}
         <div className="flex flex-col gap-3">
           <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#475E75]">The document packet — read every page before you decide</div>
-          {data.packet.docs.map((d, i) => (
-            <div key={i} className="rounded-lg border border-hairline bg-panel overflow-hidden">
-              <div className="px-4 py-2 text-[12px] font-semibold border-b border-hairline" style={{ background: "rgba(107, 79, 216,0.1)", color: "#C8B6FF" }}>{d.type}</div>
-              <table style={{ margin: 0 }}>
-                <tbody>
-                  {orderFields(d.fields).map(([k, v]) => (
-                    <tr key={k}><td style={{ width: "42%", color: "#475E75", fontSize: 12 }}>{k}</td><td style={{ fontSize: 12.5 }}>{v}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ))}
+          {data.packet.docs.map((d, i) => <DocumentSheet key={i} doc={d} company={data.packet.company} />)}
         </div>
 
         {/* ---------- your decision ---------- */}

@@ -158,3 +158,18 @@ test("purchases desk shows prices as money and quantities as plain numbers", asy
   assert.equal(r[1].po, "1,640.00");
   assert.equal(r[1].inv, "1,980.00");
 });
+
+test("the paper layout shows every field of every document exactly once, whatever the type", async () => {
+  const { layoutDoc, layoutPairs } = await import("../src/lib/aisDesk.ts");
+  const docs: { type: string; fields: Record<string, string> }[] = [
+    { type: "Sales invoice", fields: { "Invoice no.": "INV-1", "Invoice date": "2027-01-05", Customer: "Dalisay", "Quantity billed": "20", "Unit price": "1,950.00", "Net sales": "39,000.00", "VAT 12%": "4,680.00", "Total due": "43,680.00", Terms: "30 days", "Prepared by": "A. Santos", "Approved by": "L. Reyes" } },
+    { type: "Delivery receipt", fields: { "DR no.": "DR-1", "Date delivered": "2027-01-05", Item: "Rice", "Quantity delivered": "20", Signed: "Received by: storekeeper (signed)", Status: "Delivered" } },
+    { type: "Invoice register extract", fields: { "Invoice no.": "INV-1", Customer: "Dalisay", Amount: "43,680.00", Status: "Posted", "Already posted on": "2027-01-05" } },
+    { type: "A document type nobody has laid out yet", fields: { Alpha: "1", Beta: "2" } },
+  ];
+  for (const d of docs) {
+    const got = layoutPairs(layoutDoc(d)).map(([k, v]) => `${k}=${v}`).sort();
+    const want = Object.entries(d.fields).map(([k, v]) => `${k}=${v}`).sort();
+    assert.deepEqual(got, want, d.type);
+  }
+});

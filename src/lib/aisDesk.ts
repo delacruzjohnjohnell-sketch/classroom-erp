@@ -92,3 +92,57 @@ export function groupControls(controls: Control[]): { category: string; items: C
   for (const c of controls) map.set(c.hall_category, [...(map.get(c.hall_category) ?? []), c]);
   return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([category, items]) => ({ category, items: items.sort((x, y) => x.label.localeCompare(y.label)) }));
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+// The document packet as paper. The database keeps each document as a flat list of labelled values; a real document puts the number and date in
+// the corner, the other party under the heading, the quantities in a small table, the totals at the foot and the signatures on lines. This only
+// decides WHERE each value goes. It never changes a value or a label (the student's job is to spot the one that disagrees with another page),
+// and a value no layout claims is still shown, under "Other details", so nothing can go missing from a document.
+
+export type Pair = [string, string];
+export type DocLayout = {
+  type: string;
+  no: Pair | null; date: Pair | null; party: Pair | null;
+  head: string[]; row: string[];          // the small table: column headings and its single row
+  totals: Pair[]; notes: Pair[]; signs: Pair[]; stamp: Pair | null; extra: Pair[];
+  register: boolean;                       // a system printout (rows of a register) rather than a form
+};
+type DocCfg = { no?: string; date?: string; party?: string; cols?: string[]; totals?: string[]; notes?: string[]; sign?: string[]; stamp?: string; register?: boolean };
+
+const DOC_CFG: Record<string, DocCfg> = {
+  "Sales order": { no: "Order no.", date: "Date", party: "Customer", cols: ["Item", "Quantity ordered", "Unit price"], totals: ["Order total (incl. 12% VAT)"], notes: ["Customer credit limit", "Balance owed before this order"], sign: ["Credit approval"] },
+  "Delivery receipt": { no: "DR no.", date: "Date delivered", cols: ["Item", "Quantity delivered"], sign: ["Signed"], stamp: "Status" },
+  "Sales invoice": { no: "Invoice no.", date: "Invoice date", party: "Customer", cols: ["Quantity billed", "Unit price", "Net sales"], totals: ["VAT 12%", "Total due"], notes: ["Terms"], sign: ["Prepared by", "Approved by"] },
+  "Receiving report": { no: "RR no.", party: "Returned by", cols: ["Item", "Quantity received back", "Condition"] },
+  "Credit memo": { no: "CM no.", party: "Customer", cols: ["Quantity", "Net"], totals: ["VAT 12%", "Credit total"], sign: ["Approved by"], stamp: "Status" },
+  "Invoice register extract": { cols: ["Invoice no.", "Customer", "Amount", "Status", "Already posted on"], register: true },
+  "Official receipt": { no: "OR no.", party: "Received from", notes: ["In payment of"], totals: ["Amount"], sign: ["Issued by"] },
+  "Bank deposit slip": { date: "Date", party: "Deposited to", totals: ["Amount"], stamp: "Validated by bank" },
+  "Approved price list": { cols: ["Item", "Approved unit price", "Effective"] },
+  "Customer ledger card": { party: "Customer", cols: ["Balance before this payment", "Payment applied"], register: true },
+};
+
+export function layoutDoc(doc: PacketDoc): DocLayout {
+  const cfg = DOC_CFG[doc.type] ?? {};
+  const f = doc.fields ?? {};
+  const used = new Set<string>();
+  const take = (k?: string): Pair | null => { if (!k || !(k in f) || used.has(k)) return null; used.add(k); return [k, String(f[k])]; };
+  const takeAll = (ks?: string[]) => (ks ?? []).map(take).filter((p): p is Pair => !!p);
+  const no = take(cfg.no), date = take(cfg.date), party = take(cfg.party);
+  const cols = takeAll(cfg.cols);
+  const totals = takeAll(cfg.totals), notes = takeAll(cfg.notes), signs = takeAll(cfg.sign), stamp = take(cfg.stamp);
+  const extra = orderFields(f).filter(([k]) => !used.has(k)) as Pair[];
+  return { type: doc.type, no, date, party, head: cols.map((c) => c[0]), row: cols.map((c) => c[1]), totals, notes, signs, stamp, extra, register: !!cfg.register };
+}
+
+/** Every label/value of a document, flattened. Used to prove the paper layout shows each field exactly once. */
+export function layoutPairs(l: DocLayout): Pair[] {
+  const out: Pair[] = [];
+  for (const p of [l.no, l.date, l.party, l.stamp]) if (p) out.push(p);
+  l.head.forEach((h, i) => out.push([h, l.row[i]]));
+  out.push(...l.totals, ...l.notes, ...l.signs, ...l.extra);
+  return out;
+}
+
+/** A value that is purely a number or amount reads right-aligned, like a column of figures on paper. */
+export const looksNumeric = (v: string) => /^[-\d,.]+$/.test(v.trim());
