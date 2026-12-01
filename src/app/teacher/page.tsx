@@ -135,14 +135,20 @@ export default function TeacherPage() {
     if (wanted === "STANDARD" || wanted === "MANUFACTURING") setEditionFilter(wanted);
   }, []);
 
+  // Editions are read once per company list (not every time the session reloads `tenants`), so three duplicate reads no longer queue behind each other.
+  const editionsKey = tenants.map((t) => t.id).join(",");
+  const editionsFetchedFor = useRef<string | null>(null);
   useEffect(() => {
     if (loading || !profile || profile.role !== "teacher") return;
+    if (editionsFetchedFor.current === editionsKey) return;
+    editionsFetchedFor.current = editionsKey;
     (async () => {
-      const { data } = await supabase.from("tenant_editions").select("tenant_id, edition");
+      const { data, error } = await supabase.from("tenant_editions").select("tenant_id, edition");
+      if (error) { editionsFetchedFor.current = null; return; }
       setEditions(Object.fromEntries(((data as { tenant_id: string; edition: string }[]) ?? []).map((r) => [r.tenant_id, r.edition])));
       setEditionsLoaded(true);
     })();
-  }, [loading, profile, tenants]);
+  }, [loading, profile, editionsKey]);
 
   // Load each company's numbers a few at a time, only for the companies in the tab being viewed.
   useEffect(() => {
