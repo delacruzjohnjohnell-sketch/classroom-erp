@@ -88,8 +88,8 @@ function Audit() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
         <KpiCard icon={<FileSearch size={14} />} label="Entries" value={ov.entries} />
         <KpiCard icon={<FileSearch size={14} />} label="Total debits" value={money(Number(ov.total_debits))} />
-        <KpiCard icon={<FileSearch size={14} />} label="Tests run" value={ov.tests_run} accent="#22D3C5" />
-        <KpiCard icon={<FileSearch size={14} />} label="Workpapers" value={`${ov.signed} / ${ov.workpapers} signed`} accent="#F2B13C" />
+        <KpiCard icon={<FileSearch size={14} />} label="Tests run" value={ov.tests_run} accent="#107E3E" />
+        <KpiCard icon={<FileSearch size={14} />} label="Workpapers" value={`${ov.signed} / ${ov.workpapers} signed`} accent="#A35F00" />
         <KpiCard icon={<FileSearch size={14} />} label="Findings" value={`${ov.findings} (${ov.reversed} reversed)`} accent={VIOLET} />
       </div>
 
@@ -227,7 +227,7 @@ function TestsTab({ open, onReport }: { open: boolean; onReport: (entryId: strin
               <thead><tr><th>First digit</th><th style={{ textAlign: "right" }}>Entries</th><th style={{ textAlign: "right" }}>Actual</th><th style={{ textAlign: "right" }}>Expected</th><th style={{ textAlign: "right" }}>Difference</th><th /></tr></thead>
               <tbody>{benfordRows(res.stats.digits, res.stats.n ?? 0).map((d) => (
                 <tr key={d.digit}><td>{d.digit}</td><td style={{ textAlign: "right" }}>{d.actual}</td><td style={{ textAlign: "right" }}>{(d.actualPct * 100).toFixed(1)}%</td><td style={{ textAlign: "right" }}>{(d.expectedPct * 100).toFixed(1)}%</td>
-                  <td style={{ textAlign: "right", color: d.look ? "#F2B13C" : undefined }}>{d.diffPts > 0 ? "+" : ""}{d.diffPts} pts</td><td>{d.look ? "worth a look" : ""}</td></tr>
+                  <td style={{ textAlign: "right", color: d.look ? "#A35F00" : undefined }}>{d.diffPts > 0 ? "+" : ""}{d.diffPts} pts</td><td>{d.look ? "worth a look" : ""}</td></tr>
               ))}</tbody>
             </table>
             <div className="text-[11.5px] text-[#475E75] mt-2">Benford shows where to dig. Find the entries behind a surprising digit with the Ledger tab, then run the other tests.</div>
@@ -310,7 +310,7 @@ function SamplingTab({ open, samples, onChanged, onReport }: { open: boolean; sa
             <thead><tr><th>Entry</th><th style={{ textAlign: "right" }}>Amount</th><th>Result</th><th /></tr></thead>
             <tbody>{items.map((it) => (
               <tr key={it.item_id}><td>{it.entry_date} · {it.memo}<div className="text-[11px] text-[#475E75]">{it.selection_reason}</div></td><td style={{ textAlign: "right" }}>{money(it.amount)}</td>
-                <td>{it.result ? <b style={{ color: it.result === "PASS" ? "#22D3C5" : "#D23B45" }}>{it.result}</b> : "not tested"}{it.note ? <div className="text-[11px] text-[#475E75]">{it.note}</div> : null}</td>
+                <td>{it.result ? <b style={{ color: it.result === "PASS" ? "#107E3E" : "#D23B45" }}>{it.result}</b> : "not tested"}{it.note ? <div className="text-[11px] text-[#475E75]">{it.note}</div> : null}</td>
                 <td style={{ whiteSpace: "nowrap" }}>{open && <><TinyBtn type="button" onClick={() => mark(it, "PASS")}>Pass</TinyBtn>{" "}<TinyBtn type="button" onClick={() => { setExc(it); setExcNote(""); }}>Exception</TinyBtn>{" "}{it.result === "EXCEPTION" && <TinyBtn type="button" onClick={() => onReport(it.entry_id, it.memo)}>Report</TinyBtn>}</>}</td></tr>
             ))}</tbody>
           </table>
@@ -351,7 +351,7 @@ function WorkpapersTab({ open, wps, samples, onChanged }: { open: boolean; wps: 
         <table>
           <thead><tr><th>Ref</th><th>Title</th><th>Status</th><th /></tr></thead>
           <tbody>{wps.map((w) => (
-            <tr key={w.id}><td><b>{w.ref_no}</b></td><td>{w.title}<div className="text-[11.5px] text-[#475E75]">{w.conclusion}</div></td><td style={{ color: w.status === "SIGNED" ? "#22D3C5" : "#F2B13C" }}>{w.status === "SIGNED" ? "Signed" : "Draft"}</td>
+            <tr key={w.id}><td><b>{w.ref_no}</b></td><td>{w.title}<div className="text-[11.5px] text-[#475E75]">{w.conclusion}</div></td><td style={{ color: w.status === "SIGNED" ? "#107E3E" : "#A35F00" }}>{w.status === "SIGNED" ? "Signed" : "Draft"}</td>
               <td style={{ whiteSpace: "nowrap" }}><TinyBtn type="button" onClick={() => setEdit(w)}>{w.status === "SIGNED" || !open ? "View" : "Open"}</TinyBtn>{open && w.status === "DRAFT" && <>{" "}<TinyBtn type="button" onClick={() => sign(w)}>Sign</TinyBtn></>}</td></tr>
           ))}</tbody>
         </table>
@@ -451,7 +451,7 @@ function FindingModal({ form, types, wps, onClose, onSaved }: { form: FindingFor
         <div><Label>Severity</Label><select className="input" value={f.severity} onChange={(e) => setF({ ...f, severity: e.target.value as FindingForm["severity"] })}>{SEVERITIES.map((s) => <option key={s} value={s}>{s.toLowerCase()}</option>)}</select></div>
         <div><Label>Supporting workpaper</Label><select className="input" value={f.workpaperId} onChange={(e) => setF({ ...f, workpaperId: e.target.value })}><option value="">None</option>{wps.map((w) => <option key={w.id} value={w.id}>{w.ref_no} {w.title}</option>)}</select></div>
       </div>
-      {problem && <div className="text-[12px] mt-2" style={{ color: "#F2B13C" }}>{problem}</div>}
+      {problem && <div className="text-[12px] mt-2" style={{ color: "#A35F00" }}>{problem}</div>}
       <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={onClose} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="button" onClick={save} disabled={busy || !!problem}>Record the finding</GoldBtn></div>
     </Modal>
   );
@@ -481,7 +481,7 @@ function CloseTab({ open, ov, score, proc, onChanged }: { open: boolean; ov: Ove
             <thead><tr><th>Planted exception</th><th>Result</th></tr></thead>
             <tbody>{(score.details ?? []).map((d, i) => (
               <tr key={i}><td><b>{d.type.replace(/_/g, " ").toLowerCase()}</b><div className="text-[11.5px] text-[#475E75]">{d.memo}</div></td>
-                <td style={{ color: d.status === "found" ? "#22D3C5" : d.status === "wrong_type" ? "#F2B13C" : "#D23B45" }}>{STATUS_WORDS[d.status]}{d.reversed ? " · reversed" : ""}</td></tr>
+                <td style={{ color: d.status === "found" ? "#107E3E" : d.status === "wrong_type" ? "#A35F00" : "#D23B45" }}>{STATUS_WORDS[d.status]}{d.reversed ? " · reversed" : ""}</td></tr>
             ))}</tbody>
           </table>
           {(score.false_positive_details ?? []).length > 0 && (

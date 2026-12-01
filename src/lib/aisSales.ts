@@ -35,7 +35,7 @@ export const ORDER_LABEL: Record<OrderStatus, string> = {
   REJECTED: "Rejected", SHIPPED: "Shipped: needs billing", BILLED: "Billed",
 };
 export const ORDER_TONE: Record<OrderStatus, string> = {
-  ENTERED: "#F2B13C", CREDIT_OK: "#22D3C5", HELD: "#D23B45", APPROVED: "#22D3C5", REJECTED: "#475E75", SHIPPED: "#F2B13C", BILLED: "#22D3C5",
+  ENTERED: "#A35F00", CREDIT_OK: "#107E3E", HELD: "#D23B45", APPROVED: "#107E3E", REJECTED: "#475E75", SHIPPED: "#A35F00", BILLED: "#107E3E",
 };
 
 /** Invoices a customer can still be asked to pay: billed and not fully paid. */
@@ -89,7 +89,7 @@ export const PW_STEP_BUTTON: Record<Exclude<PwStep, "done" | "decide">, string> 
 export const PW_LABEL: Record<PwBillStatus, string> = {
   ENTERED: "Entered: needs the three-way match", MATCH_OK: "Matched: ready to post", HELD: "Held by the match", APPROVED: "Approved: ready to post", REJECTED: "Rejected", POSTED: "Posted to payables",
 };
-export const PW_TONE: Record<PwBillStatus, string> = { ENTERED: "#F2B13C", MATCH_OK: "#22D3C5", HELD: "#D23B45", APPROVED: "#22D3C5", REJECTED: "#475E75", POSTED: "#22D3C5" };
+export const PW_TONE: Record<PwBillStatus, string> = { ENTERED: "#A35F00", MATCH_OK: "#107E3E", HELD: "#D23B45", APPROVED: "#107E3E", REJECTED: "#475E75", POSTED: "#107E3E" };
 
 /** Posted invoices a vendor can still be paid against. */
 export function payableBills<T extends Pick<PwBill, "id" | "vendor_id" | "status" | "gross" | "paid">>(bills: T[], vendorId: string): T[] {
@@ -119,7 +119,7 @@ export const PR_LABEL: Record<PrState, string> = {
   NEW: "Not checked yet", CLEAN: "Checked: clean", HELD: "Held by the check", ACCEPTED: "Approved", REJECTED: "Rejected", POSTED: "Posted to the ledger", PAID: "Paid", DONE: "Posted and paid",
 };
 export const PR_TONE: Record<PrState, string> = {
-  NEW: "#F2B13C", CLEAN: "#22D3C5", HELD: "#D23B45", ACCEPTED: "#22D3C5", REJECTED: "#475E75", POSTED: "#22D3C5", PAID: "#22D3C5", DONE: "#22D3C5",
+  NEW: "#A35F00", CLEAN: "#107E3E", HELD: "#D23B45", ACCEPTED: "#107E3E", REJECTED: "#475E75", POSTED: "#107E3E", PAID: "#107E3E", DONE: "#107E3E",
 };
 
 /** Cards still waiting for a decision: not checked, or held by the check. The payroll cannot be posted until this is zero. */

@@ -20,7 +20,7 @@ import DatePromptDialog from "@/components/DatePrompt";
 import { EditDocumentModal, DeleteDocumentDialog, DueDateEditor, canChange, type DocKind } from "@/components/DocActions";
 import { DEFAULT_TERMS, dueFromTerms } from "@/lib/terms";
 
-const TEAL = "#22D3C5";
+const TEAL = "#107E3E";
 const TABS = [
   { key: "vendors", label: "Vendors" },
   { key: "orders", label: "Purchase Orders" },
@@ -216,7 +216,7 @@ function ProcurementBody() {
                 <tbody>
                   {ordersF.map((o) => (
                     <tr key={o.id}>
-                      <td style={{ color: "#F2B13C", fontWeight: 600 }}>{o.document_number}</td>
+                      <td style={{ color: "#A35F00", fontWeight: 600 }}>{o.document_number}</td>
                       <td>{o.order_date}</td><td>{o.vendors?.name}</td>
                       <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{money(o.total)}</td>
                       <td><StatusPill status={o.status} /></td>
@@ -249,7 +249,7 @@ function ProcurementBody() {
               <tbody>
                 {receiptsF.map((r) => (
                   <tr key={r.id}>
-                    <td style={{ color: "#F2B13C", fontWeight: 600 }}>{r.document_number}</td>
+                    <td style={{ color: "#A35F00", fontWeight: 600 }}>{r.document_number}</td>
                     <td>{r.receipt_date}</td><td>{r.purchase_orders?.document_number}</td>
                     <td>{r.purchase_orders?.vendors?.name}</td><td>{r.notes}</td>
                   </tr>
@@ -277,7 +277,7 @@ function ProcurementBody() {
                     const status = computePaymentStatus(b.status, b.total, paid, b.due_date);
                     return (
                       <tr key={b.id}>
-                        <td style={{ color: "#F2B13C", fontWeight: 600 }}>{b.document_number}</td>
+                        <td style={{ color: "#A35F00", fontWeight: 600 }}>{b.document_number}</td>
                         <td>{b.order_date}</td><td>{b.due_date || "—"}</td><td>{b.vendors?.name}</td>
                         <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{money(b.total)}</td>
                         <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{money(Math.max(0, b.total - paid))}</td>
@@ -521,7 +521,7 @@ function BillDetail({ bill, paid, onPaid, onDueSaved }: { bill: any; paid: numbe
           if (ok(res)) onPaid();
         }} />
       ) : (
-        <div className="text-[13px] font-semibold" style={{ color: "#22D3C5" }}>Paid in full ✓</div>
+        <div className="text-[13px] font-semibold" style={{ color: "#107E3E" }}>Paid in full ✓</div>
       )}
       <Attachments relatedTable="bills" relatedId={bill.id} />
       <FormStyles />

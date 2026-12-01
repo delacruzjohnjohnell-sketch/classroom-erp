@@ -83,8 +83,8 @@ function Payroll() {
 
       <DeskPrimer desk="payroll" />
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards decided" value={`${finished} of ${st.tasks.length}`} accent="#22D3C5" />
-        <KpiCard icon={<Users size={14} />} label="Employees on file" value={st.employees.filter((e) => e.active).length} accent="#F2B13C" />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards decided" value={`${finished} of ${st.tasks.length}`} accent="#107E3E" />
+        <KpiCard icon={<Users size={14} />} label="Employees on file" value={st.employees.filter((e) => e.active).length} accent="#A35F00" />
         <KpiCard icon={<Wallet size={14} />} label="Net pay posted" value={money(netTotal)} accent="#6B4FD8" />
         <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
@@ -124,7 +124,7 @@ function Payroll() {
       <Panel title="HR master file">
         <table>
           <thead><tr><th>Code</th><th>Employee</th><th style={{ textAlign: "right" }}>Monthly rate</th><th>Status</th></tr></thead>
-          <tbody>{st.employees.map((e) => (<tr key={e.id}><td>{e.code}</td><td>{e.name}</td><td style={{ textAlign: "right" }}>{money(e.monthly_rate)}</td><td style={{ color: e.active ? "#22D3C5" : "#D23B45" }}>{e.active ? "Active" : "Resigned"}</td></tr>))}</tbody>
+          <tbody>{st.employees.map((e) => (<tr key={e.id}><td>{e.code}</td><td>{e.name}</td><td style={{ textAlign: "right" }}>{money(e.monthly_rate)}</td><td style={{ color: e.active ? "#107E3E" : "#D23B45" }}>{e.active ? "Active" : "Resigned"}</td></tr>))}</tbody>
         </table>
         <div className="text-[11px] text-[#475E75] mt-2">Contributions use simplified classroom rates (SSS 4.5% employee and 9.5% employer, PhilHealth 2.5% each, Pag-IBIG 100 each, withholding tax 15% over 20,833 of taxable pay), not the legal tables.</div>
       </Panel>

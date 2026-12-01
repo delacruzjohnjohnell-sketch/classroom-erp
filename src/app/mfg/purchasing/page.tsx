@@ -143,7 +143,7 @@ function PurchasingBody() {
     } as ListColumn<Po>]),
   ];
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
 
   return (
     <>

@@ -27,7 +27,7 @@ type Line = {
 type EItem = { item_id: string; level: number; qty: number; total_cost: number; unit_cost: number };
 type RLine = { item_id: string; item_name: string; item_type: string; old_cost: number; new_cost: number; qty_on_hand: number; value_change: number; account_key: string | null };
 
-const BAR: Record<Element, string> = { MATERIAL: "#22D3C5", LABOR: "#F2B13C", MACHINE: "#5AA9FF", VAR_OH: "#B58CFF", FIX_OH: "#FF8FA3" };
+const BAR: Record<Element, string> = { MATERIAL: "#107E3E", LABOR: "#A35F00", MACHINE: "#5AA9FF", VAR_OH: "#B58CFF", FIX_OH: "#FF8FA3" };
 const today = () => new Date().toISOString().slice(0, 10);
 
 export default function EstimatePage() {
@@ -103,7 +103,7 @@ function EstimateBody() {
     { key: "amt", label: "Amount", value: (l) => Number(l.amount), align: "right", width: 130, render: (l) => money(l.amount) },
   ];
 
-  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   if (!e) return <Panel title="Cost estimate"><Empty>That cost estimate was not found.</Empty></Panel>;
 
   const standard = e.costing_method === "STANDARD";
@@ -125,7 +125,7 @@ function EstimateBody() {
       </div>
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
-        <KpiCard icon={<span>₱</span>} label="Unit cost" value={unitMoney(e.unit_cost)} accent="#F2B13C" />
+        <KpiCard icon={<span>₱</span>} label="Unit cost" value={unitMoney(e.unit_cost)} accent="#A35F00" />
         <KpiCard icon={<span>Σ</span>} label={`Cost of ${Number(e.lot_size).toLocaleString("en-PH")} units`} value={money(e.total_cost)} />
         <KpiCard icon={<span>#</span>} label="Costing date" value={e.costing_date} />
         <KpiCard icon={<span>%</span>} label="Carried by this item" value={`${Number(e.main_share_pct)}%`} />
@@ -139,7 +139,7 @@ function EstimateBody() {
         <Panel title="Warnings">
           <div className="text-[12px] text-[#475E75] mb-2">The estimate was still worked out, but these gaps mean it is not complete. Fix them, then make a new estimate.</div>
           <ul className="flex flex-col gap-1.5">
-            {e.warnings.map((w, i) => <li key={i} className="flex gap-2 text-[13px]"><AlertTriangle size={14} className="shrink-0 mt-0.5" color="#F2B13C" />{w}</li>)}
+            {e.warnings.map((w, i) => <li key={i} className="flex gap-2 text-[13px]"><AlertTriangle size={14} className="shrink-0 mt-0.5" color="#A35F00" />{w}</li>)}
           </ul>
         </Panel>
       )}

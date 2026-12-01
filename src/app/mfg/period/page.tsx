@@ -36,7 +36,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function PeriodPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <PeriodBody />
       </Suspense>
     </AppShell>
@@ -132,7 +132,7 @@ function PeriodBody() {
     if (ok(res)) { setReopen(null); await load(); }
   };
 
-  if (rows === null) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (rows === null) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
 
   const closed = rows.filter((r) => r.status === "CLOSED").length;
   const settled = rows.filter((r) => r.status === "SETTLED").length;
@@ -152,8 +152,8 @@ function PeriodBody() {
       </div>
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Months closed" value={closed} accent="#22D3C5" />
-        <KpiCard icon={<CalendarCheck size={14} />} label="Settled, waiting to close" value={settled} accent={settled ? "#F2B13C" : "#22D3C5"} />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Months closed" value={closed} accent="#107E3E" />
+        <KpiCard icon={<CalendarCheck size={14} />} label="Settled, waiting to close" value={settled} accent={settled ? "#A35F00" : "#107E3E"} />
         <KpiCard icon={<TriangleAlert size={14} />} label="Next month to do" value={next ? monthLabel(next.period_start) : "None"} accent="#5AA9FF" />
         <KpiCard icon={<Lock size={14} />} label="Books locked through" value={lockedThrough ?? "Not locked"} accent="#475E75" />
       </div>
@@ -161,7 +161,7 @@ function PeriodBody() {
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/period?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#0057D2]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 
@@ -200,13 +200,13 @@ function PeriodBody() {
 
           {wizard && (
             <Panel title={`Settle ${monthLabel(wizard)}`}>
-              {checks === null || preview === null ? <div className="py-6 flex justify-center"><Loader2 className="animate-spin" size={18} color="#F2B13C" /></div> : (
+              {checks === null || preview === null ? <div className="py-6 flex justify-center"><Loader2 className="animate-spin" size={18} color="#0057D2" /></div> : (
                 <>
                   <div className="text-[12px] uppercase tracking-[0.08em] text-[#475E75] mb-1" style={{ fontFamily: MONO }}>1 · Checks</div>
-                  {checks.length === 0 && <div className="text-[12.5px]" style={{ color: "#22D3C5" }}>Everything checks out.</div>}
+                  {checks.length === 0 && <div className="text-[12.5px]" style={{ color: "#107E3E" }}>Everything checks out.</div>}
                   <ul className="text-[12.5px] space-y-1">
                     {blocks(checks).map((c) => <li key={c.code} style={{ color: "#D23B45" }}><b>Must fix:</b> {c.message}</li>)}
-                    {warnings(checks).map((c) => <li key={c.code} style={{ color: "#F2B13C" }}><b>Look at:</b> {c.message}</li>)}
+                    {warnings(checks).map((c) => <li key={c.code} style={{ color: "#A35F00" }}><b>Look at:</b> {c.message}</li>)}
                     {infos(checks).map((c) => <li key={c.code} className="text-[#354A5F]">{c.message}</li>)}
                   </ul>
 
@@ -269,7 +269,7 @@ function PeriodBody() {
             </div>
           </Panel>
 
-          {cogm === null ? <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#F2B13C" /></div> : (
+          {cogm === null ? <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#0057D2" /></div> : (
             <>
               <Panel title={`Statement of cost of goods manufactured · ${fromShown === toShown ? monthLabel(fromShown) : `${monthLabel(fromShown)} to ${monthLabel(toShown)}`}`}>
                 <Statement lines={cogm.lines} />

@@ -89,8 +89,8 @@ export default function VoucherView({ voucherId, onClose, onChanged }: { voucher
             ]}
             actions={!isTeacher && v.can_reverse ? <button type="button" onClick={() => setReversing(true)} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#D23B45] border border-hairline rounded px-2.5 py-1.5"><Undo2 size={13} /> Reverse voucher</button>
               : canApprove ? (<>
-                  <button type="button" onClick={approve} disabled={busy} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#22D3C5] border border-hairline rounded px-2.5 py-1.5"><Check size={13} /> Approve and post</button>
-                  <button type="button" onClick={() => setSendBack(true)} disabled={busy} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#F2B13C] border border-hairline rounded px-2.5 py-1.5"><RotateCcw size={13} /> Send back</button>
+                  <button type="button" onClick={approve} disabled={busy} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#107E3E] border border-hairline rounded px-2.5 py-1.5"><Check size={13} /> Approve and post</button>
+                  <button type="button" onClick={() => setSendBack(true)} disabled={busy} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#A35F00] border border-hairline rounded px-2.5 py-1.5"><RotateCcw size={13} /> Send back</button>
                 </>) : null}>
             <table className="rs-table">
               <thead><tr><th>Account code</th><th>Account title</th><th>Cost center</th><th className="num">Debit</th><th className="num">Credit</th></tr></thead>

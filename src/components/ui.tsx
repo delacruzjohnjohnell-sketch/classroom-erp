@@ -2,7 +2,7 @@
 
 import { X, Loader2, Search } from "lucide-react";
 
-const CYAN = "#22D3C5", AMBER = "#F2B13C", RED = "#D23B45", BLUE = "#5AA9FF";
+const CYAN = "#107E3E", AMBER = "#A35F00", RED = "#D23B45", BLUE = "#5AA9FF";
 const BADGE_COLORS = [CYAN, AMBER, RED, BLUE];
 const MONO = 'ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace';
 
@@ -34,7 +34,7 @@ export function Panel({ title, children }: { title: string; children: React.Reac
     <div className="relative bg-panel border border-hairline rounded-lg p-[18px] shadow-[0_1px_3px_rgba(0,0,0,0.35)]">
       <div className="absolute left-0 right-0 top-0 h-px" style={{ background: "linear-gradient(90deg, rgba(34,211,197,0.55), rgba(34,211,197,0) 45%)" }} />
       <div className="flex items-center gap-2 mb-3.5">
-        <span className="w-1.5 h-1.5 rounded-[1px] bg-teal" style={{ boxShadow: "0 0 8px #22D3C5" }} />
+        <span className="w-1.5 h-1.5 rounded-[1px] bg-teal" />
         <div className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#223548]" style={{ fontFamily: MONO }}>{title}</div>
       </div>
       {children}

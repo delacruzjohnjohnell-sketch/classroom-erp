@@ -11,7 +11,7 @@ import {
   type CheckResult, type PracticeData,
 } from "@/lib/practiceCheck";
 
-const TEAL = "#22D3C5", RED = "#D23B45";
+const TEAL = "#107E3E", RED = "#D23B45";
 
 function Row({ r }: { r: CheckResult }) {
   return (

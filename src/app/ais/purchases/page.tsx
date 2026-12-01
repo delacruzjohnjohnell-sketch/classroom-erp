@@ -94,8 +94,8 @@ function Purchases() {
 
       <DeskPrimer desk="purchases" />
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${finished} of ${st.tasks.length}`} accent="#22D3C5" />
-        <KpiCard icon={<Users size={14} />} label="You owe vendors" value={money(owed)} accent="#F2B13C" />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${finished} of ${st.tasks.length}`} accent="#107E3E" />
+        <KpiCard icon={<Users size={14} />} label="You owe vendors" value={money(owed)} accent="#A35F00" />
         <KpiCard icon={<Package size={14} />} label="Stock (sacks)" value={st.items.reduce((s, i) => s + i.on_hand, 0)} accent="#6B4FD8" />
         <KpiCard icon={<Receipt size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
@@ -119,18 +119,18 @@ function Purchases() {
                       <table style={{ margin: 0, fontSize: 11.5 }}>
                         <thead><tr><th /><th>Purchase order</th><th>Receiving report{t.rr_no ? ` ${t.rr_no}` : ""}</th><th>Invoice {t.inv_no}</th></tr></thead>
                         <tbody>{matchRows(t).map((r) => (
-                          <tr key={r.label}><td style={{ color: "#475E75" }}>{r.label}</td><td>{r.po}</td><td>{r.rr}</td><td style={{ color: r.differs ? "#F2B13C" : undefined }}>{r.inv}</td></tr>
+                          <tr key={r.label}><td style={{ color: "#475E75" }}>{r.label}</td><td>{r.po}</td><td>{r.rr}</td><td style={{ color: r.differs ? "#A35F00" : undefined }}>{r.inv}</td></tr>
                         ))}</tbody>
                       </table>
                     ) : <>Authorizes {money(t.amount)}</>}
                     {t.note && <div className="text-[11px] text-[#354A5F] mt-1">{t.note}</div>}
                   </td>
                   <td style={{ fontSize: 12 }}>
-                    {t.status === "NEW" && <span style={{ color: "#F2B13C" }}>● Not started</span>}
-                    {t.status === "RECEIVED" && <span style={{ color: "#F2B13C" }}>● Goods received: needs the invoice</span>}
+                    {t.status === "NEW" && <span style={{ color: "#A35F00" }}>● Not started</span>}
+                    {t.status === "RECEIVED" && <span style={{ color: "#A35F00" }}>● Goods received: needs the invoice</span>}
                     {t.status === "INVOICED" && b && <span style={{ color: PW_TONE[b.status] }}>● {PW_LABEL[b.status]}</span>}
                     {t.status === "REJECTED" && <span style={{ color: "#475E75" }}>● Rejected</span>}
-                    {t.status === "DONE" && <span style={{ color: "#22D3C5" }}>● {t.kind === "PURCHASE" ? "Posted to payables" : "Paid"}</span>}
+                    {t.status === "DONE" && <span style={{ color: "#107E3E" }}>● {t.kind === "PURCHASE" ? "Posted to payables" : "Paid"}</span>}
                   </td>
                   <td style={{ whiteSpace: "nowrap" }}>
                     {open && t.kind === "PURCHASE" && t.status === "NEW" && <>{t.rr_qty !== null && <><TinyBtn type="button" onClick={() => { if (!busy) receive(t); }}>Record the receipt</TinyBtn>{" "}</>}<TinyBtn type="button" onClick={() => setInvoicing(t)}>Enter the invoice</TinyBtn></>}
@@ -157,7 +157,7 @@ function Purchases() {
         <Panel title="Vendors: who is approved and what you owe">
           <table>
             <thead><tr><th>Vendor</th><th>Approved</th><th style={{ textAlign: "right" }}>You owe</th></tr></thead>
-            <tbody>{st.vendors.map((v) => (<tr key={v.id}><td>{v.name}</td><td style={{ color: v.approved ? "#22D3C5" : "#D23B45" }}>{v.approved ? "Yes" : "No"}</td><td style={{ textAlign: "right" }}>{money(v.owed)}</td></tr>))}</tbody>
+            <tbody>{st.vendors.map((v) => (<tr key={v.id}><td>{v.name}</td><td style={{ color: v.approved ? "#107E3E" : "#D23B45" }}>{v.approved ? "Yes" : "No"}</td><td style={{ textAlign: "right" }}>{money(v.owed)}</td></tr>))}</tbody>
           </table>
         </Panel>
         <Panel title="Invoices and payables">

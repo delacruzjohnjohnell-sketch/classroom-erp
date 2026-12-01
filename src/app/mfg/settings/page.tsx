@@ -114,7 +114,7 @@ function SettingsBody() {
     if (ok(res)) load();
   };
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   if (!settings) return <Panel title="Manufacturing settings"><Empty>This company has no Manufacturing settings.</Empty></Panel>;
 
   return (
@@ -202,7 +202,7 @@ function SettingsBody() {
                   <tr key={m.key}>
                     <td>{POSTING_LABEL[m.key] ?? m.key}</td>
                     <td style={{ fontFamily: "ui-monospace, Menlo, monospace", fontSize: 12 }}>{m.key}</td>
-                    <td>{m.account ? <><span style={{ color: "#F2B13C", fontWeight: 600 }}>{m.account.code}</span> {m.account.name}</> : "—"}</td>
+                    <td>{m.account ? <><span style={{ color: "#A35F00", fontWeight: 600 }}>{m.account.code}</span> {m.account.name}</> : "—"}</td>
                     {isTeacher && (
                       <td>
                         <select className="input" style={{ minWidth: 220 }} disabled={busy} value="" aria-label={`Change the account for ${m.key}`}

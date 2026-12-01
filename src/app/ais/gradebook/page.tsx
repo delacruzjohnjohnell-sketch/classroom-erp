@@ -96,8 +96,8 @@ export default function AisGradebookPage() {
 
         <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
           <KpiCard icon={<span />} label="Companies" value={sum.companies} />
-          <KpiCard icon={<span />} label="Started" value={sum.started} accent="#F2B13C" />
-          <KpiCard icon={<span />} label="Finished" value={sum.finished} accent="#22D3C5" />
+          <KpiCard icon={<span />} label="Started" value={sum.started} accent="#A35F00" />
+          <KpiCard icon={<span />} label="Finished" value={sum.finished} accent="#107E3E" />
           <KpiCard icon={<span />} label="Average Accounting" value={sum.avgDeskPct === null ? "—" : `${sum.avgDeskPct}%`} accent={VIOLET} />
           <KpiCard icon={<span />} label="Average Audit" value={sum.avgAuditPct === null ? "—" : `${sum.avgAuditPct}%`} accent={VIOLET} />
         </div>

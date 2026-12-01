@@ -73,7 +73,7 @@ export default function CapacityPanel({ tenantId, workCenters, itemName, refresh
         </div>
       </Panel>
 
-      {rows === null ? <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#F2B13C" /></div>
+      {rows === null ? <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#0057D2" /></div>
         : centres.length === 0 ? <Panel title="Work centres"><Empty>No work centres yet. Add them under Master Data, then give routings operations at them.</Empty></Panel>
         : centres.map((wc) => {
           const list = grouped.get(wc.id) ?? [];
@@ -127,7 +127,7 @@ export default function CapacityPanel({ tenantId, workCenters, itemName, refresh
                           <td style={{ textAlign: "right" }}>{qtyText(r.available_h)}</td>
                           <td style={{ textAlign: "right" }}>{qtyText(r.open_h)}</td>
                           <td style={{ textAlign: "right" }}>{qtyText(r.planned_h)}</td>
-                          <td style={{ textAlign: "right", fontWeight: 600, color: tone === "over" ? "#D23B45" : tone === "busy" ? "#F2B13C" : undefined }}>{loadText(r)}</td>
+                          <td style={{ textAlign: "right", fontWeight: 600, color: tone === "over" ? "#D23B45" : tone === "busy" ? "#A35F00" : undefined }}>{loadText(r)}</td>
                         </tr>
                       );
                     })}

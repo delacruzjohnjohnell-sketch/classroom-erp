@@ -190,7 +190,7 @@ export function RecurringPanel({ readOnly }: { readOnly: boolean }) {
                 </div>
               ))}
             </div>
-            <div className="text-[12.5px] font-semibold" style={{ color: t.balanced && t.debit > 0 ? "#22D3C5" : "#D23B45" }}>Debits {money(t.debit)} · Credits {money(t.credit)} {t.balanced && t.debit > 0 ? "· Balanced" : "· Must balance to save"}</div>
+            <div className="text-[12.5px] font-semibold" style={{ color: t.balanced && t.debit > 0 ? "#107E3E" : "#D23B45" }}>Debits {money(t.debit)} · Credits {money(t.credit)} {t.balanced && t.debit > 0 ? "· Balanced" : "· Must balance to save"}</div>
             <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={() => setAdding(false)} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="submit" disabled={busy || !t.balanced || t.debit <= 0 || !memo.trim()}>Save</GoldBtn></div>
           </form>
         </Modal>

@@ -72,8 +72,8 @@ function Assets() {
 
       <DeskPrimer desk="assets" />
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${done} of ${st.tasks.length}`} accent="#22D3C5" />
-        <KpiCard icon={<Landmark size={14} />} label="Net book value" value={money(nbv)} accent="#F2B13C" />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${done} of ${st.tasks.length}`} accent="#107E3E" />
+        <KpiCard icon={<Landmark size={14} />} label="Net book value" value={money(nbv)} accent="#A35F00" />
         <KpiCard icon={<Receipt size={14} />} label="Assets on the register" value={st.assets.filter((a) => a.status === "ACTIVE").length} accent="#6B4FD8" />
         <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
@@ -92,7 +92,7 @@ function Assets() {
                   <b>{t.title}</b>{t.vendor && <> from {t.vendor}</>}{t.net !== null && <> · {money(t.net)} before VAT</>}{t.proceeds !== null && <> · sold for {money(t.proceeds)}</>}
                   {t.note && <div className="text-[11px] text-[#354A5F] mt-0.5">{t.note}</div>}
                 </td>
-                <td style={{ fontSize: 12, color: t.state === "DONE" ? "#22D3C5" : "#F2B13C" }}>● {t.state === "DONE" ? (t.decision === "CAPITALIZE" ? "Capitalized" : t.decision === "EXPENSE" ? "Expensed" : "Done") : "Not started"}</td>
+                <td style={{ fontSize: 12, color: t.state === "DONE" ? "#107E3E" : "#A35F00" }}>● {t.state === "DONE" ? (t.decision === "CAPITALIZE" ? "Capitalized" : t.decision === "EXPENSE" ? "Expensed" : "Done") : "Not started"}</td>
                 <td style={{ whiteSpace: "nowrap" }}>
                   {open && t.kind === "INVOICE" && t.state === "NEW" && <><TinyBtn type="button" onClick={() => { if (!busy) run("ais_fa_decide", { p_task: t.id, p_decision: "CAPITALIZE" }, "Capitalized and added to the register."); }}>Capitalize</TinyBtn>{" "}<TinyBtn type="button" onClick={() => { if (!busy) run("ais_fa_decide", { p_task: t.id, p_decision: "EXPENSE" }, "Expensed."); }}>Expense</TinyBtn></>}
                   {open && t.kind === "DEPRECIATION" && t.state === "NEW" && <TinyBtn type="button" onClick={() => { if (!busy) run("ais_fa_depreciate", {}, "January depreciation posted."); }}>{ready.depreciate ? "Run January depreciation" : "Run January depreciation (decide the invoices first)"}</TinyBtn>}
@@ -109,7 +109,7 @@ function Assets() {
           <thead><tr><th>Code</th><th>Asset</th><th style={{ textAlign: "right" }}>Cost</th><th>Life</th><th>In service</th><th style={{ textAlign: "right" }}>Accumulated depreciation</th><th style={{ textAlign: "right" }}>Net book value</th><th>Status</th></tr></thead>
           <tbody>{st.assets.map((a) => (
             <tr key={a.id}><td>{a.code}</td><td>{a.name}</td><td style={{ textAlign: "right" }}>{money(a.cost)}</td><td>{a.life_months} months</td><td>{a.in_service}</td><td style={{ textAlign: "right" }}>{money(a.acc_dep)}</td><td style={{ textAlign: "right" }}>{money(a.nbv)}</td>
-              <td style={{ color: a.status === "ACTIVE" ? "#22D3C5" : "#475E75" }}>{a.status === "ACTIVE" ? "In use" : "Sold"}</td></tr>
+              <td style={{ color: a.status === "ACTIVE" ? "#107E3E" : "#475E75" }}>{a.status === "ACTIVE" ? "In use" : "Sold"}</td></tr>
           ))}</tbody>
         </table>
         <div className="text-[11px] text-[#475E75] mt-2">Straight line, no salvage value, a full month of depreciation for assets in service by the 15th.</div>

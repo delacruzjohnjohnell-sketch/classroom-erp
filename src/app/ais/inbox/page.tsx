@@ -64,8 +64,8 @@ function Inbox_() {
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<Inbox size={14} />} label="Documents" value={p.total} />
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Decided" value={`${p.decided} of ${p.total}`} accent="#22D3C5" />
-        <KpiCard icon={<Lock size={14} />} label="Phase" value={inst.phase === "ACCOUNTING" ? "Open" : "Closed"} accent={open ? "#F2B13C" : "#6B4FD8"} />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Decided" value={`${p.decided} of ${p.total}`} accent="#107E3E" />
+        <KpiCard icon={<Lock size={14} />} label="Phase" value={inst.phase === "ACCOUNTING" ? "Open" : "Closed"} accent={open ? "#A35F00" : "#6B4FD8"} />
         <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
@@ -76,7 +76,7 @@ function Inbox_() {
       </div>
 
       <Panel title="Documents to review">
-        <div className="h-1.5 rounded-full bg-[#1B2733] mb-3 overflow-hidden"><div className="h-full" style={{ width: `${p.pct}%`, background: "#22D3C5" }} /></div>
+        <div className="h-1.5 rounded-full bg-[#1B2733] mb-3 overflow-hidden"><div className="h-full" style={{ width: `${p.pct}%`, background: "#107E3E" }} /></div>
         <table>
           <thead><tr><th style={{ width: 44 }}>#</th><th>Document</th><th>Dated</th><th>Status</th>{showPoints && <th style={{ textAlign: "right" }}>Points</th>}</tr></thead>
           <tbody>

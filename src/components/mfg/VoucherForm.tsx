@@ -138,7 +138,7 @@ export default function VoucherForm({ voucherId, onClose, onSaved }: { voucherId
                   <td>
                     <input className="input" list="jv-accounts" value={typed[i] ?? ""} onChange={(e) => pick(i, e.target.value)} placeholder="Type a code or a name…" aria-label={`Account on line ${i + 1}`}
                       style={{ borderColor: typed[i] && !l.account_id ? "#D23B45" : undefined }} />
-                    {isControlCode(ac?.code) && <div className="text-[10.5px] mt-0.5" style={{ color: "#F2B13C" }}>Control account</div>}
+                    {isControlCode(ac?.code) && <div className="text-[10.5px] mt-0.5" style={{ color: "#A35F00" }}>Control account</div>}
                   </td>
                   <td><input className="input" value={l.description} onChange={(e) => setLine(i, { description: e.target.value })} aria-label={`Description on line ${i + 1}`} /></td>
                   <td><select className="input" value={l.cost_center_id} onChange={(e) => setLine(i, { cost_center_id: e.target.value })} aria-label={`Cost center on line ${i + 1}`}><option value="">—</option>{centers.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></td>
@@ -165,7 +165,7 @@ export default function VoucherForm({ voucherId, onClose, onSaved }: { voucherId
       <div className="sticky bottom-0 mt-4 -mx-1 px-3 py-2.5 rounded-md border border-hairline" style={{ background: "var(--panel, #11161d)" }}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px]" style={{ fontVariantNumeric: "tabular-nums" }}>
           <span>Total debits <b>{money(t.debit)}</b></span><span>Total credits <b>{money(t.credit)}</b></span>
-          <span style={{ color: t.balanced && t.debit > 0 ? "#22D3C5" : "#D23B45", fontWeight: 600 }}>Out of balance {money(Math.abs(t.diff))}</span>
+          <span style={{ color: t.balanced && t.debit > 0 ? "#107E3E" : "#D23B45", fontWeight: 600 }}>Out of balance {money(Math.abs(t.diff))}</span>
           <span className="ml-auto flex gap-2">
             <OutlineBtn type="button" onClick={saveDraft} disabled={busy}>Save draft</OutlineBtn>
             <GoldBtn type="button" onClick={submit} disabled={busy || !verdict.ok} title={verdict.reason ?? undefined}>{override ? "Submit for approval" : "Submit / post voucher"}</GoldBtn>

@@ -16,7 +16,7 @@ const MONO = 'ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monosp
 export default function FinancePage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <FinanceBody />
       </Suspense>
     </AppShell>
@@ -46,7 +46,7 @@ function FinanceBody() {
       <div className="flex gap-1 flex-wrap border-b border-hairline mt-4" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/finance?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#0057D2]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 

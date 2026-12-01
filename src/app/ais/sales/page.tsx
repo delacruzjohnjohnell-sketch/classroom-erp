@@ -94,8 +94,8 @@ function Sales() {
 
       <DeskPrimer desk="sales" />
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${p.done} of ${p.total}`} accent="#22D3C5" />
-        <KpiCard icon={<Users size={14} />} label="Customers owe you" value={money(ar)} accent="#F2B13C" />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${p.done} of ${p.total}`} accent="#107E3E" />
+        <KpiCard icon={<Users size={14} />} label="Customers owe you" value={money(ar)} accent="#A35F00" />
         <KpiCard icon={<Package size={14} />} label="Stock (sacks)" value={st.items.reduce((s, i) => s + i.on_hand, 0)} accent="#6B4FD8" />
         <KpiCard icon={<Receipt size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
@@ -119,10 +119,10 @@ function Sales() {
                     {t.note && <div className="text-[11px] text-[#354A5F] mt-0.5">{t.note}</div>}
                   </td>
                   <td style={{ fontSize: 12 }}>
-                    {t.status === "NEW" && <span style={{ color: "#F2B13C" }}>● Not started</span>}
+                    {t.status === "NEW" && <span style={{ color: "#A35F00" }}>● Not started</span>}
                     {t.status === "ORDERED" && o && <span style={{ color: ORDER_TONE[o.status] }}>● {ORDER_LABEL[o.status]}</span>}
                     {t.status === "REJECTED" && <span style={{ color: "#475E75" }}>● Rejected</span>}
-                    {t.status === "DONE" && <span style={{ color: "#22D3C5" }}>● {t.kind === "ORDER" ? "Billed" : "Cash recorded"}</span>}
+                    {t.status === "DONE" && <span style={{ color: "#107E3E" }}>● {t.kind === "ORDER" ? "Billed" : "Cash recorded"}</span>}
                   </td>
                   <td style={{ whiteSpace: "nowrap" }}>
                     {open && t.status === "NEW" && t.kind === "ORDER" && <TinyBtn type="button" onClick={() => setEntering(t)}>Enter the order</TinyBtn>}

@@ -9,7 +9,7 @@ import { toast } from "@/lib/toast";
 import { roleLabel } from "@/lib/mfgTeams";
 import { majorErrors, netIncome, runMfgPracticeChecks, summarizeMfg, type MfgPracticeSet, type MfgSnapshot } from "@/lib/mfgPracticeCheck";
 
-const TEAL = "#22D3C5", RED = "#D23B45";
+const TEAL = "#107E3E", RED = "#D23B45";
 
 function Row({ r }: { r: CheckResult }) {
   return (

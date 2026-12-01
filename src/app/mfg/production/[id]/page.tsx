@@ -183,7 +183,7 @@ function OrderBody() {
     run(() => call, "Reversed. The original stays on the record.", () => setReverseTarget(null));
   };
 
-  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   if (!o) return <Panel title="Production order"><Empty>That production order was not found.</Empty></Panel>;
 
   const running = o.status === "RELEASED" || o.status === "PARTIALLY_CONFIRMED";
@@ -214,10 +214,10 @@ function OrderBody() {
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<span>#</span>} label="Planned" value={`${qtyText(o.qty_planned)} ${itemMaster?.base_uom ?? ""}`} />
-        <KpiCard icon={<span>✓</span>} label="Good so far" value={qtyText(o.qty_good)} accent="#22D3C5" />
+        <KpiCard icon={<span>✓</span>} label="Good so far" value={qtyText(o.qty_good)} accent="#107E3E" />
         <KpiCard icon={<span>✗</span>} label="Scrap" value={qtyText(o.qty_scrap)} accent={Number(o.qty_scrap) > 0 ? "#D23B45" : undefined} />
         <KpiCard icon={<span>▣</span>} label="In stock" value={qtyText(o.qty_received)} />
-        <KpiCard icon={<span>₱</span>} label="In process now" value={money(wip)} accent="#F2B13C" />
+        <KpiCard icon={<span>₱</span>} label="In process now" value={money(wip)} accent="#A35F00" />
       </div>
       <div className="text-[12px] text-[#475E75]">
         {o.costing_method === "STANDARD" ? `Standard costing: finished goods go into stock at ${unitMoney(o.std_unit_cost)} each (target for the order ${money(planned)}).` : "Actual costing: finished goods go into stock at what the order really cost."}

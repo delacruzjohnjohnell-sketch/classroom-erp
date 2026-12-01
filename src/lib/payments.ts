@@ -15,9 +15,9 @@ export function computePaymentStatus(postedStatus: "draft" | "pending_approval" 
 export const STATUS_COLOR: Record<PaymentStatus, string> = {
   Draft: "#475E75",
   "Pending Approval": "#D23B45",
-  Open: "#F2B13C",
+  Open: "#A35F00",
   Partial: "#5AA9FF",
-  Paid: "#22D3C5",
+  Paid: "#107E3E",
   Overdue: "#D23B45",
   Void: "#475E75",
 };

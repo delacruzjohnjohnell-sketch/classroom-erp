@@ -68,7 +68,7 @@ export default function BulkCompanies({ students, sets, onClose, onDone }: { stu
           <thead><tr><th>Line</th><th>Company</th><th>Accounting</th><th>Audit</th><th>Check</th></tr></thead>
           <tbody>{plans.map((p) => (
             <tr key={p.line}><td>{p.line}</td><td>{p.company}</td><td>{p.accounting?.full_name ?? ""}</td><td>{p.solo ? "(same: solo)" : p.audit?.full_name ?? ""}</td>
-              <td style={{ fontSize: 12, color: p.errors.length ? "#D23B45" : "#22D3C5" }}>{p.errors.length ? p.errors.join(" ") : "Ready"}</td></tr>
+              <td style={{ fontSize: 12, color: p.errors.length ? "#D23B45" : "#107E3E" }}>{p.errors.length ? p.errors.join(" ") : "Ready"}</td></tr>
           ))}</tbody>
         </table>
       )}

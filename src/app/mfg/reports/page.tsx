@@ -34,7 +34,7 @@ const CTL: ControlKind[] = ["grir", "match", "integrity", "ageing", "audit", "ma
 export default function ReportsPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <ReportsBody />
       </Suspense>
     </AppShell>
@@ -67,7 +67,7 @@ function ReportsBody() {
               <div className="flex flex-col">
                 {g.items.map((it) => "id" in it ? (
                   <button key={it.id} onClick={() => router.replace(`/mfg/reports?r=${it.id}`)} aria-current={r === it.id ? "page" : undefined}
-                    className={`text-left text-[13px] px-2.5 py-1.5 rounded border-l-2 transition-colors ${r === it.id ? "text-gold border-[#F2B13C] bg-white/5 font-semibold" : "text-[#354A5F] border-transparent hover:text-ink hover:bg-white/5"}`}>{it.label}</button>
+                    className={`text-left text-[13px] px-2.5 py-1.5 rounded border-l-2 transition-colors ${r === it.id ? "text-gold border-[#0057D2] bg-white/5 font-semibold" : "text-[#354A5F] border-transparent hover:text-ink hover:bg-white/5"}`}>{it.label}</button>
                 ) : (
                   <Link key={it.href} href={it.href} className="text-[13px] px-2.5 py-1.5 rounded text-[#354A5F] hover:text-ink hover:bg-white/5 flex items-center gap-1.5">{it.label} <ExternalLink size={11} /></Link>
                 ))}

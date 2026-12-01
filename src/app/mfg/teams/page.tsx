@@ -14,7 +14,7 @@ type Team = { tenant_id: string; name: string; members: number; created_at: stri
 type Member = { user_id: string; full_name: string | null; roles: TeamRole[] };
 type Student = { id: string; full_name: string | null };
 
-const TEAL = "#22D3C5";
+const TEAL = "#107E3E";
 const today = () => new Date().toISOString().slice(0, 10);
 const yearStart = () => `${new Date().getFullYear()}-01-01`;
 

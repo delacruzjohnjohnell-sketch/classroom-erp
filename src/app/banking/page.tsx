@@ -12,7 +12,7 @@ import { money, todayStr } from "@/lib/types";
 
 const MATCH_WINDOW_DAYS = 3;
 
-const TEAL = "#22D3C5", RED = "#D23B45";
+const TEAL = "#107E3E", RED = "#D23B45";
 
 export default function BankingPage() {
   return <AppShell><BankingBody /></AppShell>;
@@ -134,7 +134,7 @@ function BankingBody() {
           </div>
 
           {Math.abs(ledgerBalance - bankBalance) > 0.01 && (
-            <div className="text-[12.5px] font-semibold px-4 py-3 rounded-lg" style={{ background: "rgba(242,177,60,0.12)", color: "#F2B13C" }}>
+            <div className="text-[12.5px] font-semibold px-4 py-3 rounded-lg" style={{ background: "rgba(242,177,60,0.12)", color: "#A35F00" }}>
               Ledger and bank statement don&rsquo;t match — off by {money(ledgerBalance - bankBalance)}. Normal until every line below is entered and reconciled.
             </div>
           )}

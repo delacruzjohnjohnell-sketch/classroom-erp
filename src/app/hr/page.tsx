@@ -18,7 +18,7 @@ import DatePromptDialog from "@/components/DatePrompt";
 import { countReferences } from "@/lib/references";
 import { computePayrollForPeriod, computeHourlyPayrollForPeriod, computePayrollForGross, getPeriodDateRange, type PayrollBreakdown, type PayPeriod } from "@/lib/philippinePayroll";
 
-const TEAL = "#22D3C5", RED = "#D23B45";
+const TEAL = "#107E3E", RED = "#D23B45";
 const TABS = [
   { key: "employees", label: "Employees" },
   { key: "time", label: "Time & Attendance" },
@@ -166,7 +166,7 @@ function HrBody() {
                 <thead><tr><th>Emp #</th><th>Name</th><th>Title</th><th>Department</th><th>Pay type</th><th className="text-right">Rate</th><th></th></tr></thead>
                 <tbody>{employeesF.map((e) => (
                   <tr key={e.id}>
-                    <td style={{ color: "#F2B13C", fontWeight: 600 }}>{e.employee_number}</td>
+                    <td style={{ color: "#A35F00", fontWeight: 600 }}>{e.employee_number}</td>
                     <td>{e.name}</td><td>{e.title}</td><td>{e.department}</td>
                     <td className="capitalize">{e.pay_type || "monthly"}</td>
                     <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>
@@ -218,7 +218,7 @@ function HrBody() {
                       <td>{l.employees?.name}</td><td className="capitalize">{l.leave_type}</td>
                       <td>{l.start_date} → {l.end_date}</td>
                       <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{l.days}</td>
-                      <td className="capitalize" style={{ color: l.status === "approved" ? TEAL : l.status === "denied" ? RED : "#F2B13C", fontWeight: 600, fontSize: 12 }}>{l.status}</td>
+                      <td className="capitalize" style={{ color: l.status === "approved" ? TEAL : l.status === "denied" ? RED : "#A35F00", fontWeight: 600, fontSize: 12 }}>{l.status}</td>
                       <td>
                         {l.status === "pending" && profile?.role === "teacher" && (
                           <div className="flex gap-1.5">
@@ -251,7 +251,7 @@ function HrBody() {
                       <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{money(l.principal)}</td>
                       <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{money(l.monthly_deduction)}</td>
                       <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{money(l.balance_remaining)}</td>
-                      <td style={{ color: l.status === "active" ? "#F2B13C" : TEAL, fontWeight: 600, fontSize: 12 }} className="capitalize">{l.status.replace("_", " ")}</td>
+                      <td style={{ color: l.status === "active" ? "#A35F00" : TEAL, fontWeight: 600, fontSize: 12 }} className="capitalize">{l.status.replace("_", " ")}</td>
                       <td className="text-right whitespace-nowrap">
                         {l.status === "active" && l.balance_remaining >= l.principal - 0.005 ? (
                           <button onClick={() => setCancellingLoan(l)} style={{ color: RED }} className="text-[11.5px] font-semibold">Cancel loan</button>
@@ -650,7 +650,7 @@ function PayrollPreviewModal({ employees, activeLoans, runs, tenantId, onClose, 
         Covers <strong>{range.start}</strong> to <strong>{range.end}</strong>. The payroll entry is dated <strong>{runDate}</strong>.
       </div>
       {alreadyRun && (
-        <div className="text-[12.5px] mb-3 p-2.5 rounded-md" style={{ background: "rgba(242,177,60,0.12)", color: "#F2B13C" }}>
+        <div className="text-[12.5px] mb-3 p-2.5 rounded-md" style={{ background: "rgba(242,177,60,0.12)", color: "#A35F00" }}>
           Payroll for this month and period has already been run. Posting again will pay your employees twice.
         </div>
       )}
@@ -681,7 +681,7 @@ function PayrollPreviewModal({ employees, activeLoans, runs, tenantId, onClose, 
                   <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>
                     <input
                       className="input" type="number" min="0" step="0.01"
-                      style={{ width: 112, padding: "5px 7px", textAlign: "right", borderColor: grossOverride[b.employeeId]?.trim() ? "#F2B13C" : undefined }}
+                      style={{ width: 112, padding: "5px 7px", textAlign: "right", borderColor: grossOverride[b.employeeId]?.trim() ? "#A35F00" : undefined }}
                       title="Type a different gross to pay this employee another amount for this period only"
                       placeholder={String(standingFor(emp).gross)}
                       value={grossOverride[b.employeeId] ?? ""}

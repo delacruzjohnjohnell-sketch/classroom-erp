@@ -194,7 +194,7 @@ export default function ControlReports({ kind, company, preparedBy }: { kind: Co
         const fails = checks.filter((c) => c.status === "FAIL").length, warns = checks.filter((c) => c.status === "WARN").length;
         return (
           <div>
-            <div className="flex items-center gap-2 text-[13px] mb-3" style={{ color: fails ? "#D23B45" : warns ? "#F2B13C" : "#22D3C5" }}>
+            <div className="flex items-center gap-2 text-[13px] mb-3" style={{ color: fails ? "#D23B45" : warns ? "#A35F00" : "#107E3E" }}>
               {fails ? <AlertTriangle size={15} /> : warns ? <CircleAlert size={15} /> : <CheckCircle2 size={15} />}
               {fails ? `${fails} check${fails > 1 ? "s" : ""} failed — the books need attention.` : warns ? `All checks passed; ${warns} warning${warns > 1 ? "s" : ""} to look at.` : "All checks passed."}
             </div>

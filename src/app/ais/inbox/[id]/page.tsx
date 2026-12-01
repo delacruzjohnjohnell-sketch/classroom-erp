@@ -190,7 +190,7 @@ function Review() {
                       </tr>
                     </tbody>
                   </table>
-                  <div className="text-[12px] mt-2" style={{ color: problem ? "#F2B13C" : "#22D3C5" }}>{problem || "Balanced. Ready to post."}</div>
+                  <div className="text-[12px] mt-2" style={{ color: problem ? "#A35F00" : "#107E3E" }}>{problem || "Balanced. Ready to post."}</div>
                   <div className="mt-3"><GoldBtn onClick={submit} disabled={busy || !!problem}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Post to the ledger</GoldBtn></div>
                 </>
               )}

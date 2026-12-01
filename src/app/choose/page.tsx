@@ -12,7 +12,7 @@ import { EDITION_LABEL, type Edition } from "@/lib/edition";
 import { canUse, needsCompany } from "@/lib/access";
 import { useAccessGuard } from "@/lib/useAccess";
 
-const CYAN = "#22D3C5";
+const CYAN = "#107E3E";
 const inter = Inter({ subsets: ["latin"], display: "swap" });   // this page only: the font is self-hosted at build and not applied anywhere else
 
 type EditionRow = { tenant_id: string; edition: Edition };

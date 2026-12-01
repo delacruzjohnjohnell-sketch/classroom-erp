@@ -129,7 +129,7 @@ export default function LineItemForm({
       {taxAmount > 0 && <div className="text-[12.5px] text-[#354A5F] flex justify-between"><span>Tax ({taxRate}%)</span><span>{money(taxAmount)}</span></div>}
       <div className="text-[12.5px] font-semibold flex justify-between"><span>Total</span><span>{money(total)}</span></div>
       {shortStock.length > 0 && (
-        <div className="text-[12px] mt-2" style={{ color: "#F2B13C" }}>
+        <div className="text-[12px] mt-2" style={{ color: "#A35F00" }}>
           Not enough stock of {Array.from(new Set(shortStock.map((s) => s.name))).join(", ")} — posting will take it down to 0.
         </div>
       )}

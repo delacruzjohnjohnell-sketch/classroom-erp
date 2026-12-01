@@ -24,8 +24,8 @@ export default function GanttChart({ items, today, onPick }: { items: GanttItem[
       <svg width={width} height={height} style={{ fontFamily: MONO, fontSize: 11.5, display: "block" }}>
         <defs>
           <pattern id="gantt-stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="6" height="6" fill="#F2B13C" fillOpacity="0.35" />
-            <rect width="3" height="6" fill="#F2B13C" fillOpacity="0.9" />
+            <rect width="6" height="6" fill="#A35F00" fillOpacity="0.35" />
+            <rect width="3" height="6" fill="#A35F00" fillOpacity="0.9" />
           </pattern>
         </defs>
         {marks.map((m) => (

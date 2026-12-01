@@ -18,7 +18,7 @@ type Row = {
 };
 type SortKey = "company" | "revenue" | "gross_margin" | "inventory_value" | "good_qty" | "scrap_pct" | "variances" | "months_closed";
 
-const TEAL = "#22D3C5";
+const TEAL = "#107E3E";
 const COLS: [SortKey, string, boolean][] = [
   ["company", "Company", false], ["revenue", "Sales", true], ["gross_margin", "Margin", true], ["inventory_value", "Inventory", true],
   ["good_qty", "Good units", true], ["scrap_pct", "Scrap %", true], ["variances", "Variances", true], ["months_closed", "Months closed", true],
@@ -107,7 +107,7 @@ export default function ComparePage() {
                         <td><b>{r.company}</b><div className="text-[11px] text-[#475E75]">{r.student ?? "Team company"} · {r.costing_method === "STANDARD" ? "Standard costing" : "Actual costing"}</div></td>
                         <td style={{ textAlign: "right" }}>{money(r.revenue)}<div style={{ height: 4, background: "#5AA9FF", width: `${barShare(r.revenue, top("revenue"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
                         <td style={{ textAlign: "right" }}>{money(r.gross_margin)}<div style={{ height: 4, background: r.gross_margin >= 0 ? TEAL : "#D23B45", width: `${barShare(Math.abs(r.gross_margin), top("gross_margin"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
-                        <td style={{ textAlign: "right" }}>{money(r.inventory_value)}<div style={{ height: 4, background: "#F2B13C", width: `${barShare(r.inventory_value, top("inventory_value"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
+                        <td style={{ textAlign: "right" }}>{money(r.inventory_value)}<div style={{ height: 4, background: "#A35F00", width: `${barShare(r.inventory_value, top("inventory_value"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
                         <td style={{ textAlign: "right" }}>{qtyText(r.good_qty)}<div className="text-[11px] text-[#475E75]">{r.orders_made} order{r.orders_made === 1 ? "" : "s"}</div></td>
                         <td style={{ textAlign: "right" }}>{r.scrap_pct === null ? "—" : <Chip label={pctText(r.scrap_pct)} tone={r.scrap_pct <= 2 ? "good" : r.scrap_pct <= 5 ? "warn" : "bad"} />}</td>
                         <td style={{ textAlign: "right", color: r.variances > 0 ? "#D23B45" : undefined }}>{money(r.variances)}</td>

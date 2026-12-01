@@ -27,7 +27,7 @@ type Kpi = { item_id: string; orders: number; qty_good: number; qty_scrap: numbe
 const TABS = [["profit", "Profitability"], ["variance", "Variances"], ["inventory", "Inventory"], ["suppliers", "Suppliers"], ["production", "Production"], ["lot", "Cost by lot size"]] as const;
 const MONO = 'ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace';
 const today = () => new Date().toISOString().slice(0, 10);
-const Spin = () => <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#F2B13C" /></div>;
+const Spin = () => <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#0057D2" /></div>;
 const R = (n: number | string) => Number(n);
 
 export default function AnalyticsPage() {
@@ -104,7 +104,7 @@ function AnalyticsBody() {
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/analytics?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#0057D2]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 
@@ -118,9 +118,9 @@ function AnalyticsBody() {
               <>
                 <div className="grid gap-3 mb-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
                   <KpiCard icon={<Wallet size={14} />} label="Sales delivered" value={money(rev)} accent="#5AA9FF" />
-                  <KpiCard icon={<Boxes size={14} />} label="Cost of those goods" value={money(cost)} accent="#F2B13C" />
-                  <KpiCard icon={<TrendingUp size={14} />} label="Margin" value={money(mg)} accent="#22D3C5" />
-                  <KpiCard icon={<Percent size={14} />} label="Margin %" value={pctText(rev ? (mg / rev) * 100 : null)} accent="#22D3C5" />
+                  <KpiCard icon={<Boxes size={14} />} label="Cost of those goods" value={money(cost)} accent="#A35F00" />
+                  <KpiCard icon={<TrendingUp size={14} />} label="Margin" value={money(mg)} accent="#107E3E" />
+                  <KpiCard icon={<Percent size={14} />} label="Margin %" value={pctText(rev ? (mg / rev) * 100 : null)} accent="#107E3E" />
                 </div>
                 <div className="overflow-x-auto">
                   <table style={{ minWidth: 760 }}>
@@ -136,7 +136,7 @@ function AnalyticsBody() {
                           <td style={{ textAlign: "right" }}><Chip label={pctText(r.margin_pct)} tone={r.margin_pct === null ? "muted" : R(r.margin_pct) >= 30 ? "good" : R(r.margin_pct) >= 10 ? "warn" : "bad"} /></td>
                           <td>
                             <div style={{ height: 8, background: "#5AA9FF", width: `${barShare(R(r.revenue), max, 0.02) * 100}%`, borderRadius: 2 }} title={`Sales ${money(r.revenue)}`} />
-                            <div style={{ height: 8, background: "#F2B13C", width: `${barShare(R(r.cost), max, 0.02) * 100}%`, borderRadius: 2, marginTop: 3 }} title={`Cost ${money(r.cost)}`} />
+                            <div style={{ height: 8, background: "#A35F00", width: `${barShare(R(r.cost), max, 0.02) * 100}%`, borderRadius: 2, marginTop: 3 }} title={`Cost ${money(r.cost)}`} />
                           </td>
                         </tr>
                       ))}
@@ -251,7 +251,7 @@ function AnalyticsBody() {
                           <td style={{ textAlign: "right" }}><b>{money(r.value)}</b></td>
                           <td><div style={{ height: 8, background: ABC_COLOR[r.abc], width: `${barShare(R(r.value), max, 0.02) * 100}%`, borderRadius: 2 }} /></td>
                           <td style={{ textAlign: "right" }}>{R(r.used_qty) ? qtyText(r.used_qty) : "—"}</td>
-                          <td style={{ textAlign: "right" }}>{r.days_cover === null ? "no use" : R(r.days_cover) > 180 ? <span style={{ color: "#F2B13C" }}>{r.days_cover}</span> : r.days_cover}</td>
+                          <td style={{ textAlign: "right" }}>{r.days_cover === null ? "no use" : R(r.days_cover) > 180 ? <span style={{ color: "#A35F00" }}>{r.days_cover}</span> : r.days_cover}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -322,7 +322,7 @@ function AnalyticsBody() {
                           <td style={{ textAlign: "right" }}>{k.std_unit_cost === null ? "—" : money(k.std_unit_cost)}</td>
                           <td style={{ textAlign: "right" }}>
                             {k.actual_unit_cost === null ? "—" : money(k.actual_unit_cost)}
-                            {over !== null && Math.abs(over) >= 0.005 && <div className="text-[11px]" style={{ color: over > 0 ? "#D23B45" : "#22D3C5" }}>{over > 0 ? "+" : ""}{money(over)}</div>}
+                            {over !== null && Math.abs(over) >= 0.005 && <div className="text-[11px]" style={{ color: over > 0 ? "#D23B45" : "#107E3E" }}>{over > 0 ? "+" : ""}{money(over)}</div>}
                           </td>
                         </tr>
                       );

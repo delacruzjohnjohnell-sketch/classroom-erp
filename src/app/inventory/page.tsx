@@ -13,7 +13,7 @@ import { supabase } from "@/lib/supabase";
 import { mutate, ok } from "@/lib/mutate";
 import { money, round2 } from "@/lib/types";
 
-const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#D23B45", LINE = "#D9DEE3", INK = "#334155";
+const TEAL = "#107E3E", GOLD = "#A35F00", RED = "#D23B45", LINE = "#D9DEE3", INK = "#334155";
 const tooltipStyle = { background: "#FFFFFF", color: "#223548", border: `1px solid ${LINE}`, borderRadius: 8, fontSize: 12 };
 
 export default function InventoryPage() {

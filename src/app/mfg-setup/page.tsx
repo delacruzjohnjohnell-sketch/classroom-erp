@@ -11,7 +11,7 @@ import { friendlyError } from "@/lib/mutate";
 import { toast } from "@/lib/toast";
 import { todayStr } from "@/lib/types";
 
-const AMBER = "#F2B13C";
+const AMBER = "#A35F00";
 
 // What the wizard collects. The database checks the same rules again; this gives a clear message first.
 const SetupSchema = z.object({

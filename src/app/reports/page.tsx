@@ -11,8 +11,8 @@ import { money, round2, type Account } from "@/lib/types";
 import { computeAccountBalances, type EntryWithLines } from "@/lib/metrics";
 import { agingBucket } from "@/lib/payments";
 
-const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#D23B45", LINE = "#D9DEE3", INK = "#334155";
-const PIE_COLORS = ["#22D3C5", "#F2B13C", "#D23B45", "#5AA9FF", "#475E75", "#4ADE9C"];
+const TEAL = "#107E3E", GOLD = "#A35F00", RED = "#D23B45", LINE = "#D9DEE3", INK = "#334155";
+const PIE_COLORS = ["#107E3E", "#A35F00", "#D23B45", "#5AA9FF", "#475E75", "#4ADE9C"];
 const tooltipStyle = { background: "#FFFFFF", color: "#223548", border: `1px solid ${LINE}`, borderRadius: 8, fontSize: 12 };
 
 type ReportKey = "pnl" | "cashflow" | "balance" | "trial" | "arAging" | "apAging" | "inventory" | "procurement" | "sales" | "hr";

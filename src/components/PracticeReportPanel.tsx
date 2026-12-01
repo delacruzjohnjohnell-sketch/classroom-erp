@@ -7,7 +7,7 @@ import { useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
 import { buildReportHtml, reportDate, reportFileName, type ReportRecord } from "@/lib/practiceReport";
 
-const TEAL = "#22D3C5", RED = "#D23B45";
+const TEAL = "#107E3E", RED = "#D23B45";
 
 // Shows the latest practice-set report the teacher published for this company, with a
 // download and a print / save-as-PDF option. Renders nothing until a report exists.

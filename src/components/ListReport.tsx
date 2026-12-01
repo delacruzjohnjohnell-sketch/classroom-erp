@@ -235,7 +235,7 @@ export default function ListReport<T>({
 
 /** A coloured status chip for DRAFT / ACTIVE / OBSOLETE and similar. */
 export function Chip({ label, tone }: { label: string; tone: "good" | "warn" | "muted" | "bad" }) {
-  const color = { good: "#22D3C5", warn: "#F2B13C", muted: "#475E75", bad: "#D23B45" }[tone];
+  const color = { good: "#107E3E", warn: "#A35F00", muted: "#475E75", bad: "#D23B45" }[tone];
   return (
     <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] border rounded px-2 py-0.5"
       style={{ color, borderColor: `${color}55`, background: `${color}14` }}>

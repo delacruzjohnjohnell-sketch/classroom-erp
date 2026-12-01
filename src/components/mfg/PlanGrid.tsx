@@ -40,7 +40,7 @@ export default function PlanGrid({ rows, bucketDays, uom }: { rows: GridRow[]; b
                 const v = l.get(r);
                 const strong = l.tone === "plan" && v > 0;
                 return (
-                  <td key={r.bucket_no} style={{ textAlign: "right", fontWeight: strong || l.tone === "stock" ? 600 : 400, color: strong ? "#F2B13C" : v === 0 && l.tone !== "stock" ? "#475E75" : undefined }}>
+                  <td key={r.bucket_no} style={{ textAlign: "right", fontWeight: strong || l.tone === "stock" ? 600 : 400, color: strong ? "#A35F00" : v === 0 && l.tone !== "stock" ? "#475E75" : undefined }}>
                     {v === 0 && l.tone !== "stock" ? "–" : qtyText(v)}
                   </td>
                 );

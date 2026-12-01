@@ -74,7 +74,7 @@ function CostingBody() {
     { key: "created", label: "Created", value: (r) => r.created_at.slice(0, 10), width: 110, defaultHidden: true },
   ];
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
 
   return (
     <>

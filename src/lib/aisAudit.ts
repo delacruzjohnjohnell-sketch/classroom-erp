@@ -18,7 +18,7 @@ export const TESTS: TestDef[] = [
 
 export const SEVERITIES = ["LOW", "MODERATE", "HIGH", "CRITICAL"] as const;
 export type Severity = (typeof SEVERITIES)[number];
-export const SEVERITY_TONE: Record<Severity, string> = { LOW: "#475E75", MODERATE: "#F2B13C", HIGH: "#FF8A4C", CRITICAL: "#D23B45" };
+export const SEVERITY_TONE: Record<Severity, string> = { LOW: "#475E75", MODERATE: "#A35F00", HIGH: "#FF8A4C", CRITICAL: "#D23B45" };
 
 export type FindingForm = {
   entryId: string; type: string; condition: string; criteria: string; cause: string; effect: string; recommendation: string; severity: Severity; workpaperId: string;

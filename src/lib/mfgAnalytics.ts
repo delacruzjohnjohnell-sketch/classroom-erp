@@ -20,16 +20,16 @@ export const BUCKET_HELP: Record<string, string> = {
   LOT_MIX: "Cost differences from the lot size or product mix.",
 };
 export const BUCKET_COLOR: Record<string, string> = {
-  PPV: "#5AA9FF", MATERIAL: "#F2B13C", LABOR_EFF: "#22D3C5", LABOR_RATE: "#9B7BFF", MACHINE_OH: "#FF8A5B", FIXED_OH: "#475E75", SCRAP: "#D23B45", LOT_MIX: "#C3CAD2",
+  PPV: "#5AA9FF", MATERIAL: "#A35F00", LABOR_EFF: "#107E3E", LABOR_RATE: "#9B7BFF", MACHINE_OH: "#FF8A5B", FIXED_OH: "#475E75", SCRAP: "#D23B45", LOT_MIX: "#C3CAD2",
 };
-export const ABC_COLOR: Record<string, string> = { A: "#D23B45", B: "#F2B13C", C: "#22D3C5" };
+export const ABC_COLOR: Record<string, string> = { A: "#D23B45", B: "#A35F00", C: "#107E3E" };
 export const ABC_HELP: Record<string, string> = {
   A: "The few items that make up the first 80 % of the stock value. Count and guard these closely.",
   B: "The next 15 % of the value.",
   C: "The many small items that make up the last 5 %. Check them less often.",
 };
 export const CURVE_PARTS = [
-  ["material", "Material", "#F2B13C"], ["labor", "Labor", "#22D3C5"], ["machine", "Machine", "#5AA9FF"], ["var_oh", "Variable overhead", "#9B7BFF"], ["fix_oh", "Fixed overhead", "#475E75"],
+  ["material", "Material", "#A35F00"], ["labor", "Labor", "#107E3E"], ["machine", "Machine", "#5AA9FF"], ["var_oh", "Variable overhead", "#9B7BFF"], ["fix_oh", "Fixed overhead", "#475E75"],
 ] as const;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

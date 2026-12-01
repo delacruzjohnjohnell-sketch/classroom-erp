@@ -30,7 +30,7 @@ const TABS = [
 export default function MasterDataPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <MasterBody />
       </Suspense>
     </AppShell>
@@ -57,14 +57,14 @@ function MasterBody() {
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => router.replace(`/mfg/master?tab=${t.id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === t.id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === t.id ? "text-gold border-[#0057D2]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
             {t.label}
           </button>
         ))}
       </div>
 
       {loading ? (
-        <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>
+        <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>
       ) : (
         <>
           {tab === "items" && <ItemsTab {...props} />}

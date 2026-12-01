@@ -81,7 +81,7 @@ function ProductionBody() {
     { key: "wip", label: "In process now", value: (o) => wip[o.id] ?? 0, align: "right", width: 140, render: (o) => money(wip[o.id] ?? 0) },
   ];
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
 
   return (
     <>

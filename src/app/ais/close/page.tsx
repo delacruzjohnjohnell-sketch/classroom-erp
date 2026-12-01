@@ -69,9 +69,9 @@ function Close() {
 
       <DeskPrimer desk="close" />
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Close steps done" value={`${done} of ${st.tasks.length}`} accent="#22D3C5" />
-        <KpiCard icon={<FileText size={14} />} label="Net income" value={money(n(f.income.net_income))} accent="#F2B13C" />
-        <KpiCard icon={<Scale size={14} />} label="Balance sheet" value={f.balance.balanced ? "Balances" : "Out of balance"} accent={f.balance.balanced ? "#22D3C5" : "#D23B45"} />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Close steps done" value={`${done} of ${st.tasks.length}`} accent="#107E3E" />
+        <KpiCard icon={<FileText size={14} />} label="Net income" value={money(n(f.income.net_income))} accent="#A35F00" />
+        <KpiCard icon={<Scale size={14} />} label="Balance sheet" value={f.balance.balanced ? "Balances" : "Out of balance"} accent={f.balance.balanced ? "#107E3E" : "#D23B45"} />
         <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
@@ -86,7 +86,7 @@ function Close() {
                 <td>{t.seq}</td>
                 <td><b>{t.title}</b></td>
                 <td style={{ fontSize: 12 }}>{t.note}{t.kind === "ALLOWANCE" && <div className="mt-1">Receivable balance at {f.through}: <b>{money(st.receivable)}</b>. Work out 2% of it and enter it to the centavo; the system refuses a wrong figure and does not tell you the right one.</div>}</td>
-                <td style={{ fontSize: 12, color: t.state === "DONE" ? "#22D3C5" : "#F2B13C" }}>● {t.state === "DONE" ? (t.kind === "ACCRUAL" ? (t.decision === "ACCRUE" ? "Accrued" : "Skipped") : t.kind === "ALLOWANCE" ? `Recorded: ${money(t.amount)}` : `Closed: net income ${money(t.amount)}`) : "Not started"}</td>
+                <td style={{ fontSize: 12, color: t.state === "DONE" ? "#107E3E" : "#A35F00" }}>● {t.state === "DONE" ? (t.kind === "ACCRUAL" ? (t.decision === "ACCRUE" ? "Accrued" : "Skipped") : t.kind === "ALLOWANCE" ? `Recorded: ${money(t.amount)}` : `Closed: net income ${money(t.amount)}`) : "Not started"}</td>
                 <td style={{ whiteSpace: "nowrap" }}>
                   {open && t.kind === "ALLOWANCE" && t.state === "NEW" && <span className="inline-flex items-center gap-2"><input className="input" style={{ width: 150, padding: "5px 8px" }} inputMode="decimal" placeholder="Allowance" value={amount} onChange={(e) => setAmount(e.target.value)} /><TinyBtn type="button" onClick={() => { if (!busy) run("ais_cl_allowance", { p_amount: Number(amount) }, "Allowance recorded."); }}>Record</TinyBtn></span>}
                   {open && t.kind === "ACCRUAL" && t.state === "NEW" && <><TinyBtn type="button" onClick={() => { if (!busy) run("ais_cl_accrue", { p_decision: "ACCRUE" }, "Electricity accrued in January."); }}>Accrue it</TinyBtn>{" "}<TinyBtn type="button" onClick={() => { if (!busy) run("ais_cl_accrue", { p_decision: "SKIP" }, "Skipped."); }}>Skip it</TinyBtn></>}

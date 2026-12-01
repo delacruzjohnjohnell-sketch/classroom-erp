@@ -24,7 +24,7 @@ const hm = (min: number) => `${Math.floor(min / 60)} h ${Math.round(min % 60)} m
 export default function RoutingPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <RoutingBody />
       </Suspense>
     </AppShell>
@@ -118,7 +118,7 @@ function RoutingBody() {
     setLoadRows(ok(res) ? (res.data as LoadRow[]) : null);
   };
 
-  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   if (!isNew && !meta) return <Panel title="Routing"><Empty>That routing was not found.</Empty></Panel>;
 
   const wcName = (wid: string) => lk.workCenters.find((w) => w.id === wid)?.name ?? "—";

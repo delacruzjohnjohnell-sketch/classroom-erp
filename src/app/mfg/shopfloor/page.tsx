@@ -34,7 +34,7 @@ const MONO = 'ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monosp
 export default function ShopFloorPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <ShopFloorBody />
       </Suspense>
     </AppShell>
@@ -153,7 +153,7 @@ function ShopFloorBody() {
       render: (r) => r.voided_at ? <span title={r.void_reason ?? ""} className="text-[#475E75]">Voided{r.void_reason ? `: ${r.void_reason}` : ""}</span> : !readOnly ? <span onClick={(e) => e.stopPropagation()}><TinyBtn type="button" disabled={busy} onClick={() => setVoiding(r)}>Void</TinyBtn></span> : "Counts" },
   ];
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
 
   return (
     <>
@@ -169,15 +169,15 @@ function ShopFloorBody() {
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
         <KpiCard icon={<ListChecks size={14} />} label="Operations ready to run" value={ready} accent="#5AA9FF" />
-        <KpiCard icon={<AlertTriangle size={14} />} label="Late operations" value={late} accent={late ? "#D23B45" : "#22D3C5"} />
-        <KpiCard icon={<Clock size={14} />} label="Stopped in the last 7 days" value={`${qtyText(downWeek)} h`} accent="#F2B13C" />
+        <KpiCard icon={<AlertTriangle size={14} />} label="Late operations" value={late} accent={late ? "#D23B45" : "#107E3E"} />
+        <KpiCard icon={<Clock size={14} />} label="Stopped in the last 7 days" value={`${qtyText(downWeek)} h`} accent="#A35F00" />
         <KpiCard icon={<Gauge size={14} />} label={`OEE, last ${weeks} weeks`} value={pct(allOee.oee)} accent={OEE_TONE_COLOR[oeeTone(allOee.oee)]} />
       </div>
 
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/shopfloor?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#0057D2]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 
@@ -218,7 +218,7 @@ function ShopFloorBody() {
             </div>
           </Panel>
 
-          {oee === null ? <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#F2B13C" /></div>
+          {oee === null ? <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#0057D2" /></div>
             : centres.length === 0 ? <Panel title="Work centres"><Empty>No work centres yet. Add them under Master Data and give routings operations at them.</Empty></Panel>
             : centres.map((wc) => {
               const list = oee.filter((r) => r.work_center_id === wc.id).sort((a, b) => a.bucket_no - b.bucket_no);
@@ -244,7 +244,7 @@ function ShopFloorBody() {
                       <div key={label}>
                         <div className="text-[11px] uppercase tracking-[0.08em] text-[#475E75]" style={{ fontFamily: MONO }}>{label}</div>
                         <div className="text-[20px] font-semibold" style={{ fontFamily: MONO }}>{pct(v)}</div>
-                        {label === "Performance" && v !== null && v > 1.0001 && <div className="text-[11px]" style={{ color: "#F2B13C" }}>Above 100 %: check the standard times</div>}
+                        {label === "Performance" && v !== null && v > 1.0001 && <div className="text-[11px]" style={{ color: "#A35F00" }}>Above 100 %: check the standard times</div>}
                       </div>
                     ))}
                   </div>
@@ -253,8 +253,8 @@ function ShopFloorBody() {
 
                   <div className="overflow-x-auto mt-3" role="region" aria-label={`OEE by week for ${wc.name}`} tabIndex={0}>
                     <svg width={Math.max(list.length * cw + 40, 200)} height={chartH} style={{ fontFamily: MONO, fontSize: 10.5, display: "block" }}>
-                      <line x1={36} x2={list.length * cw + 38} y1={y(0.85)} y2={y(0.85)} stroke="#22D3C5" strokeDasharray="4 3" />
-                      <text x={0} y={y(0.85) + 3} fill="#22D3C5">85 %</text>
+                      <line x1={36} x2={list.length * cw + 38} y1={y(0.85)} y2={y(0.85)} stroke="#107E3E" strokeDasharray="4 3" />
+                      <text x={0} y={y(0.85) + 3} fill="#107E3E">85 %</text>
                       <line x1={36} x2={list.length * cw + 38} y1={y(0)} y2={y(0)} stroke="#C3CAD2" />
                       {list.map((r, i) => {
                         const v = oeeOf(totals([r])).oee;

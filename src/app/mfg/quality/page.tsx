@@ -36,7 +36,7 @@ const OPEN = ["CREATED", "IN_INSPECTION"];
 export default function QualityPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <QualityBody />
       </Suspense>
     </AppShell>
@@ -203,7 +203,7 @@ function QualityBody() {
     { key: "status", label: "Status", value: (r) => (r.status === "OPEN" ? "Open" : "Closed"), filter: true, width: 100, render: (r) => <Chip label={r.status === "OPEN" ? "Open" : "Closed"} tone={r.status === "OPEN" ? "warn" : "good"} /> },
   ];
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
 
   return (
     <>
@@ -218,16 +218,16 @@ function QualityBody() {
       </div>
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
-        <KpiCard icon={<SearchCheck size={14} />} label="Lots waiting" value={waiting} accent="#F2B13C" />
+        <KpiCard icon={<SearchCheck size={14} />} label="Lots waiting" value={waiting} accent="#A35F00" />
         <KpiCard icon={<ClipboardCheck size={14} />} label="Being inspected" value={measuring} accent="#5AA9FF" />
-        <KpiCard icon={<AlertTriangle size={14} />} label="Open reports" value={openNcrs} accent={openNcrs ? "#D23B45" : "#22D3C5"} />
+        <KpiCard icon={<AlertTriangle size={14} />} label="Open reports" value={openNcrs} accent={openNcrs ? "#D23B45" : "#107E3E"} />
         <KpiCard icon={<PackageX size={14} />} label="Scrap loss booked" value={money(loss)} />
       </div>
 
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/quality?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#0057D2]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
             {label}{id === "lots" && openLots.length > 0 ? ` (${openLots.length})` : id === "ncr" && openNcrs > 0 ? ` (${openNcrs})` : ""}
           </button>
         ))}

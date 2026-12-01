@@ -12,7 +12,7 @@ import { mutate, ok } from "@/lib/mutate";
 import { money, todayStr, type Account } from "@/lib/types";
 import { computeAccountBalances, type EntryWithLines } from "@/lib/metrics";
 
-const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#D23B45";
+const TEAL = "#107E3E", GOLD = "#A35F00", RED = "#D23B45";
 
 export default function FinancialsPage() {
   return <AppShell><FinancialsBody /></AppShell>;
@@ -118,7 +118,7 @@ function FinancialsBody() {
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-[12.5px] text-[#354A5F]">
               {lockedThrough ? <>Entries dated on or before <strong>{lockedThrough}</strong> can&rsquo;t be posted. Later dates stay open.</> : "No lock set — entries can be posted to any date."}
-              {lockedThrough && lockedThrough >= todayStr() && <span style={{ color: "#F2B13C" }}> This lock is in the future, so entries dated today are blocked too.</span>}
+              {lockedThrough && lockedThrough >= todayStr() && <span style={{ color: "#A35F00" }}> This lock is in the future, so entries dated today are blocked too.</span>}
             </span>
             <input className="input" style={{ width: 160 }} type="date" defaultValue={lockedThrough ?? ""} onBlur={(e) => saveLock(e.target.value)} />
             {lockedThrough && <button onClick={() => saveLock("")} className="text-[12px] text-teal font-semibold">Clear lock</button>}

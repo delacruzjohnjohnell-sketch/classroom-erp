@@ -45,7 +45,7 @@ const monthLabel = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateStr
 export default function PlanningPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <PlanningBody />
       </Suspense>
     </AppShell>
@@ -336,7 +336,7 @@ function PlanningBody() {
     { key: "do", label: "", value: () => "", width: 100, render: (r) => !readOnly ? actions(<TinyBtn type="button" disabled={busy} onClick={() => clearForecast(r)}>Clear</TinyBtn>) : null },
   ];
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   const makeItems = planItems.filter((i) => i.make_or_buy === "MAKE");
   const cols = bucketCount(Number(horizon) || 0, Number(bucket) || 7);
 
@@ -379,16 +379,16 @@ function PlanningBody() {
       </Panel>
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
-        <KpiCard icon={<ClipboardList size={14} />} label="Planned orders to review" value={openPlanned} accent="#F2B13C" />
+        <KpiCard icon={<ClipboardList size={14} />} label="Planned orders to review" value={openPlanned} accent="#A35F00" />
         <KpiCard icon={<ShoppingCart size={14} />} label="Requisitions to buy" value={openReqs} accent="#5AA9FF" />
-        <KpiCard icon={<AlertTriangle size={14} />} label="Exceptions" value={excs.length} accent={excs.length ? "#D23B45" : "#22D3C5"} />
+        <KpiCard icon={<AlertTriangle size={14} />} label="Exceptions" value={excs.length} accent={excs.length ? "#D23B45" : "#107E3E"} />
         <KpiCard icon={<CalendarRange size={14} />} label="Items planned" value={run?.items_planned ?? 0} />
       </div>
 
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => goTab(id)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#0057D2]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
             {label}{id === "exceptions" && excs.length > 0 ? ` (${excs.length})` : id === "planned" && openPlanned > 0 ? ` (${openPlanned})` : id === "reqs" && openReqs > 0 ? ` (${openReqs})` : ""}
           </button>
         ))}

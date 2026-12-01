@@ -28,7 +28,7 @@ const CHANGE_TONE = { ADDED: "good", REMOVED: "bad", CHANGED: "warn", SAME: "mut
 export default function BomPage() {
   return (
     <AppShell>
-      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>}>
+      <Suspense fallback={<div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>}>
         <BomBody />
       </Suspense>
     </AppShell>
@@ -137,7 +137,7 @@ function BomBody() {
     setCmp(ok(res) ? (res.data as CompareRow[]) : null);
   };
 
-  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading || lkLoading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   if (!isNew && !meta) return <Panel title="Bill of materials"><Empty>That bill of materials was not found.</Empty></Panel>;
 
   const parentItem = item(head.item_id);

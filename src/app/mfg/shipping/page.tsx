@@ -151,7 +151,7 @@ function ShippingBody() {
         : canReverse(r, reversedSet) && !readOnly ? <TinyBtn type="button" onClick={(e) => { e.stopPropagation(); setRevDoc(r); }}>Reverse</TinyBtn> : null },
   ];
 
-  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
+  if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   const canShip = !readOnly && so?.status === "confirmed";
   const sums = so ? totals(so.id) : { ordered: 0, sent: 0, billed: 0 };
 

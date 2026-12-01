@@ -13,7 +13,7 @@ import { computeMetrics, buildMonthlySeries, buildExpenseBreakdown, type EntryWi
 import { firstName, greeting, isoDay, pctChange, shareOf, shortDay } from "@/lib/mfgDash";
 import type { Account, Item, PayrollRun } from "@/lib/types";
 
-const TEAL = "#22D3C5";
+const TEAL = "#107E3E";
 
 export default function DashboardPage() {
   return (

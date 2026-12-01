@@ -14,7 +14,7 @@ import { useUnreadMessages } from "@/lib/useUnreadMessages";
 import { computeMetrics, type EntryWithLines } from "@/lib/metrics";
 import { runMfgPracticeChecks, summarizeMfg, type MfgPracticeSet, type MfgSnapshot } from "@/lib/mfgPracticeCheck";
 
-const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#D23B45", INK = "#334155";
+const TEAL = "#107E3E", GOLD = "#A35F00", RED = "#D23B45", INK = "#334155";
 
 type MfgProgress = { setName: string; passed: number; total: number; closed: number };
 
@@ -258,7 +258,7 @@ export default function TeacherPage() {
               {([["ALL", "All", summaries.length], ["STANDARD", "Standard ERP", countFor("STANDARD")], ["MANUFACTURING", "Manufacturing ERP", countFor("MANUFACTURING")]] as const).map(([key, label, n]) => (
                 <button key={key} onClick={() => setEditionFilter(key)}
                   className="font-mono text-[11.5px] uppercase tracking-[0.08em] rounded-md px-3 py-1.5 border transition-colors"
-                  style={{ color: editionFilter === key ? (key === "MANUFACTURING" ? "#F2B13C" : "#22D3C5") : "#475E75",
+                  style={{ color: editionFilter === key ? (key === "MANUFACTURING" ? "#A35F00" : "#107E3E") : "#475E75",
                     borderColor: editionFilter === key ? (key === "MANUFACTURING" ? "rgba(242,177,60,0.6)" : "rgba(34,211,197,0.6)") : "#243140",
                     background: editionFilter === key ? (key === "MANUFACTURING" ? "rgba(242,177,60,0.1)" : "rgba(34,211,197,0.1)") : "transparent" }}>
                   {label} · {n}

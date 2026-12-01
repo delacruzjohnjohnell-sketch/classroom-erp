@@ -11,7 +11,7 @@ import { money, round2, todayStr } from "@/lib/types";
 import { nextDepreciationDate } from "@/lib/periods";
 import DatePromptDialog from "@/components/DatePrompt";
 
-const TEAL = "#22D3C5";
+const TEAL = "#107E3E";
 
 export default function FixedAssetsPage() {
   return <AppShell><FixedAssetsBody /></AppShell>;

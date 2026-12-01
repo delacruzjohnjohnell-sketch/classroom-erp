@@ -104,7 +104,7 @@ export default function FinancialStatements({ kind, company, preparedBy }: { kin
         )}
       </div>
       {built && kind !== "income" && (
-        <div className="flex items-center gap-2 text-[12.5px] mb-2" style={{ color: built.ok ? "#22D3C5" : "#D23B45" }}>
+        <div className="flex items-center gap-2 text-[12.5px] mb-2" style={{ color: built.ok ? "#107E3E" : "#D23B45" }}>
           {built.ok ? <CheckCircle2 size={14} /> : <AlertTriangle size={14} />} {built.ok ? built.okText : built.badText}
         </div>
       )}
