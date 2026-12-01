@@ -73,13 +73,13 @@ export default function MessagesPanel() {
 
       <div className="grid gap-4" style={{ gridTemplateColumns: "minmax(260px, 340px) 1fr" }}>
         <div className="rounded-xl border border-hairline bg-panel overflow-hidden" style={{ maxHeight: "70vh", overflowY: "auto" }}>
-          {rows === null && <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#2F6BFF" /></div>}
+          {rows === null && <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#0E7C86" /></div>}
           {rows && rows.length === 0 && <div className="p-5 text-[13px] text-[#7F8EA0]">No messages yet.</div>}
           {rows?.map((r) => (
             <button key={r.thread_id} type="button" onClick={() => openThread(r.thread_id)}
-              className={`w-full text-left px-4 py-3 border-b border-hairline ${openId === r.thread_id ? "bg-[rgba(47,107,255,0.08)]" : ""}`}>
+              className={`w-full text-left px-4 py-3 border-b border-hairline ${openId === r.thread_id ? "bg-[rgba(14, 124, 134,0.08)]" : ""}`}>
               <div className="flex items-center gap-2">
-                {r.unread && <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#2F6BFF" }} aria-label="unread" />}
+                {r.unread && <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#0E7C86" }} aria-label="unread" />}
                 <span className={`text-[13.5px] truncate ${r.unread ? "font-bold" : "font-semibold"}`}>{r.subject}</span>
                 <span className="ml-auto text-[10.5px] text-[#7F8EA0] shrink-0">{when(r.last_post_at)}</span>
               </div>
@@ -102,13 +102,13 @@ export default function MessagesPanel() {
                 {thread.posts.map((p) => (
                   <div key={p.id} className={`flex gap-2.5 ${p.mine ? "flex-row-reverse" : ""}`}>
                     {thread.kind === "TEAMCHAT" && (
-                      <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[11px] font-bold text-white" style={{ background: p.role === "teacher" ? "#7C5CFC" : "#2F6BFF" }}>{initials(p.sender)}</div>
+                      <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[11px] font-bold text-white" style={{ background: p.role === "teacher" ? "#E58A3A" : "#0E7C86" }}>{initials(p.sender)}</div>
                     )}
-                    <div className="max-w-[78%] rounded-xl px-3.5 py-2.5 text-[13px]" style={{ background: p.mine ? "rgba(47,107,255,0.12)" : "rgba(127,142,160,0.14)" }}>
+                    <div className="max-w-[78%] rounded-xl px-3.5 py-2.5 text-[13px]" style={{ background: p.mine ? "rgba(14, 124, 134,0.12)" : "rgba(127,142,160,0.14)" }}>
                       <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
                         <span className="text-[11.5px] font-bold">{p.mine ? "You" : p.sender}</span>
                         {thread.kind === "TEAMCHAT" && p.label && (
-                          <span className="text-[10.5px] font-semibold rounded-full px-2 py-0.5" style={{ background: p.role === "teacher" ? "rgba(124,92,252,0.16)" : "rgba(47,107,255,0.14)", color: p.role === "teacher" ? "#6B49E8" : "#2F6BFF" }}>{p.label}</span>
+                          <span className="text-[10.5px] font-semibold rounded-full px-2 py-0.5" style={{ background: p.role === "teacher" ? "rgba(124,92,252,0.16)" : "rgba(14, 124, 134,0.14)", color: p.role === "teacher" ? "#6B49E8" : "#0E7C86" }}>{p.label}</span>
                         )}
                         {thread.kind !== "TEAMCHAT" && p.role === "teacher" && <span className="text-[10.5px] text-[#7F8EA0]">(teacher)</span>}
                         <span className="text-[10.5px] text-[#7F8EA0]">{when(p.at)}</span>

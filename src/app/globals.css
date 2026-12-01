@@ -4,16 +4,16 @@
 
 :root { color-scheme: light; }
 
-html { background: #F3F6FB; }
+html { background: #FBF7F1; }
 
 body {
-  background-color: #F3F6FB;
-  color: #17213B;
+  background-color: #FBF7F1;
+  color: #2B2118;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: rgba(34, 211, 197, 0.3); color: #fff; }
+::selection { background: rgba(14, 124, 134, 0.25); color: #fff; }
 
 * { scrollbar-width: thin; scrollbar-color: #2A3A4D transparent; }
 *::-webkit-scrollbar { width: 9px; height: 9px; }
@@ -45,27 +45,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid #22D3C5; outline-offs
 }
 
 /* =====================================================================================================
-   The light theme — the look of the whole app (Standard ERP, Manufacturing ERP, sign-in, chooser, teacher pages).
+   The light theme — the look of the whole app, specified in /DESIGN.md (warm palette: cream page, cocoa sidebar, teal accent; `--m-blue` is the accent) (Standard ERP, Manufacturing ERP, sign-in, chooser, teacher pages).
    It is scoped to .mfg-light, which the root layout puts on <body>. It recolours the shared components (panels,
    tables, buttons, chips, forms, dialogs) that were written for the original dark console look, without editing
    them. To go back to the console look: remove the class from <body> in app/layout.tsx and restore the dark
    html/body rules above from git history (commit before "light theme for the whole app").
    ===================================================================================================== */
 .mfg-light {
-  --m-bg: #F3F6FB; --m-panel: #FFFFFF; --m-line: #E4EAF3; --m-line-soft: #EEF2F8;
-  --m-ink: #17213B; --m-soft: #4B5B75; --m-muted: #6B7A92;
-  --m-blue: #2F6BFF; --m-blue-d: #2457D6; --m-blue-soft: rgba(47, 107, 255, 0.10);
-  --m-green: #14A56B; --m-amber: #D98200; --m-red: #E5484D; --m-purple: #7C5CFC;
+  --m-bg: #FBF7F1; --m-panel: #FFFFFF; --m-line: #EADFD0; --m-line-soft: #F3ECE1;
+  --m-ink: #2B2118; --m-soft: #5A4C3F; --m-muted: #75685A;
+  --m-blue: #0E7C86; --m-blue-d: #0A6169; --m-blue-soft: rgba(14, 124, 134, 0.10);
+  --m-green: #14A56B; --m-amber: #B86E00; --m-red: #D23B45; --m-purple: #E58A3A;
   color-scheme: light;
   background: var(--m-bg);
   color: var(--m-ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: ui-rounded, "SF Pro Rounded", Nunito, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.mfg-light * { scrollbar-color: #C5D0E2 transparent; }
-.mfg-light *::-webkit-scrollbar-thumb { background: #C5D0E2; }
-.mfg-light *::-webkit-scrollbar-thumb:hover { background: #A9B8D0; }
-.mfg-light ::selection { background: rgba(47, 107, 255, 0.25); color: inherit; }
+.mfg-light * { scrollbar-color: #D8C9B4 transparent; }
+.mfg-light *::-webkit-scrollbar-thumb { background: #D8C9B4; }
+.mfg-light *::-webkit-scrollbar-thumb:hover { background: #C4B29A; }
+.mfg-light ::selection { background: rgba(14, 124, 134, 0.25); color: inherit; }
 
 /* one sans-serif voice instead of the console's monospace */
 .mfg-light .font-mono, .mfg-light .font-serif, .mfg-light th, .mfg-light [style*="monospace"] { font-family: inherit !important; }
@@ -82,46 +82,46 @@ button:focus-visible, a:focus-visible { outline: 2px solid #22D3C5; outline-offs
 .mfg-light .bg-teal { background-color: var(--m-blue); box-shadow: none !important; }
 .mfg-light .bg-gold { background-color: var(--m-blue); }
 .mfg-light .hover\:text-ink:hover { color: var(--m-ink); }
-.mfg-light .hover\:shadow-glow:hover { box-shadow: 0 6px 18px rgba(23, 33, 59, 0.10); }
+.mfg-light .hover\:shadow-glow:hover { box-shadow: 0 6px 18px rgba(60, 40, 20, 0.10); }
 .mfg-light .text-\[\#7F8EA0\] { color: var(--m-muted); }
 .mfg-light .text-\[\#A3B1C2\] { color: var(--m-soft); }
 .mfg-light .text-\[\#C9D4E0\], .mfg-light .text-\[\#E6EDF3\] { color: var(--m-ink); }
-.mfg-light .bg-\[\#1B2634\] { background-color: #E7EDF6; }
+.mfg-light .bg-\[\#1B2634\] { background-color: #EFE6D8; }
 .mfg-light .text-\[\#FF6B7A\] { color: var(--m-red); }
 
 /* cards */
-.mfg-light [class*="shadow-[0_1px_3px_rgba(0,0,0,0.35)]"] { box-shadow: 0 1px 3px rgba(23, 33, 59, 0.06), 0 1px 2px rgba(23, 33, 59, 0.04) !important; border-radius: 12px; }
+.mfg-light [class*="shadow-[0_1px_3px_rgba(0,0,0,0.35)]"] { box-shadow: 0 1px 3px rgba(60, 40, 20, 0.06), 0 1px 2px rgba(60, 40, 20, 0.04) !important; border-radius: 12px; }
 .mfg-light [style*="linear-gradient(90deg, rgba(34, 211, 197"] { display: none; }
 .mfg-light div[class*="font-semibold uppercase tracking-[0.1em] text-[#C9D4E0]"] { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 700; color: var(--m-ink); }
 .mfg-light .rounded-lg.bg-panel { border-radius: 12px; }
 
 /* tables */
-.mfg-light th { color: var(--m-muted); border-bottom: 1px solid var(--m-line); text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; background: #F8FAFD; }
+.mfg-light th { color: var(--m-muted); border-bottom: 1px solid var(--m-line); text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; background: #FAF5EC; }
 .mfg-light td { border-bottom: 1px solid var(--m-line-soft); }
-.mfg-light tbody tr:hover { background: rgba(47, 107, 255, 0.045); }
+.mfg-light tbody tr:hover { background: rgba(14, 124, 134, 0.045); }
 
 /* forms */
-.mfg-light .input { border: 1px solid #D5DEEC; background: #fff; color: var(--m-ink); }
-.mfg-light .input:focus { border-color: var(--m-blue) !important; box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.15); }
+.mfg-light .input { border: 1px solid #DDD0BE; background: #fff; color: var(--m-ink); border-radius: 10px; }
+.mfg-light .input:focus { border-color: var(--m-blue) !important; box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.15); }
 .mfg-light .input::placeholder { color: #94A3B8; }
 .mfg-light select.input option { background: #fff; color: var(--m-ink); }
 .mfg-light input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
 .mfg-light button:focus-visible, .mfg-light a:focus-visible { outline-color: var(--m-blue); }
-.mfg-light .primary-btn { background: var(--m-blue); color: #fff; border: 1px solid var(--m-blue); box-shadow: 0 1px 2px rgba(47, 107, 255, 0.3); }
+.mfg-light .primary-btn { border-radius: 10px; background: var(--m-blue); color: #fff; border: 1px solid var(--m-blue); box-shadow: 0 1px 2px rgba(14, 124, 134, 0.3); }
 .mfg-light .primary-btn:hover:not(:disabled) { background: var(--m-blue-d); }
 
 /* buttons: the amber "GoldBtn" becomes the primary blue button; the teal outline and small buttons turn neutral/blue */
-.mfg-light button[class*="border-[rgba(242,177,60,0.55)]"] { background: var(--m-blue); color: #fff; border-color: var(--m-blue); box-shadow: 0 1px 2px rgba(47, 107, 255, 0.3) !important; }
+.mfg-light button[class*="border-[rgba(242,177,60,0.55)]"] { background: var(--m-blue); color: #fff; border-color: var(--m-blue); box-shadow: 0 1px 2px rgba(14, 124, 134, 0.3) !important; }
 .mfg-light button[class*="border-[rgba(242,177,60,0.55)]"]:hover:not(:disabled) { background: var(--m-blue-d); }
-.mfg-light button[class*="border-[rgba(34,211,197,0.5)]"] { background: #fff; color: var(--m-soft); border-color: #CFD9EA; }
-.mfg-light button[class*="border-[rgba(34,211,197,0.5)]"]:hover:not(:disabled) { background: #F3F6FB; color: var(--m-ink); }
-.mfg-light button[class*="border-[rgba(34,211,197,0.25)]"] { background: var(--m-blue-soft); color: var(--m-blue); border-color: rgba(47, 107, 255, 0.25); }
-.mfg-light button[class*="border-[rgba(34,211,197,0.25)]"]:hover { border-color: rgba(47, 107, 255, 0.6); }
+.mfg-light button[class*="border-[rgba(34,211,197,0.5)]"] { background: #fff; color: var(--m-soft); border-color: #D6C9B6; }
+.mfg-light button[class*="border-[rgba(34,211,197,0.5)]"]:hover:not(:disabled) { background: #FBF7F1; color: var(--m-ink); }
+.mfg-light button[class*="border-[rgba(34,211,197,0.25)]"] { background: var(--m-blue-soft); color: var(--m-blue); border-color: rgba(14, 124, 134, 0.25); }
+.mfg-light button[class*="border-[rgba(34,211,197,0.25)]"]:hover { border-color: rgba(14, 124, 134, 0.6); }
 
 /* dialogs */
-.mfg-light .fixed.inset-0 { background: rgba(15, 23, 42, 0.45); }
-.mfg-light [class*="shadow-[0_24px_70px_rgba(0,0,0,0.6)"] { box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25) !important; border-radius: 14px; }
-.mfg-light [class*="shadow-[0_18px_50px_rgba(0,0,0,0.55)]"], .mfg-light [class*="shadow-[0_12px_40px_rgba(0,0,0,0.5)]"] { box-shadow: 0 12px 34px rgba(23, 33, 59, 0.16) !important; }
+.mfg-light .fixed.inset-0 { background: rgba(43, 34, 24, 0.45); }
+.mfg-light [class*="shadow-[0_24px_70px_rgba(0,0,0,0.6)"] { box-shadow: 0 24px 60px rgba(43, 34, 24, 0.25) !important; border-radius: 14px; }
+.mfg-light [class*="shadow-[0_18px_50px_rgba(0,0,0,0.55)]"], .mfg-light [class*="shadow-[0_12px_40px_rgba(0,0,0,0.5)]"] { box-shadow: 0 12px 34px rgba(60, 40, 20, 0.16) !important; }
 
 /* inline colours painted by Chip, StatusPill, KpiCard and friends. React writes them as "color:#F2B13C" on the server and as
    "color: rgb(242, 177, 60)" once the browser has touched them, so both spellings are matched.
@@ -147,10 +147,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #22D3C5; outline-offs
 /* banners written with arbitrary amber / teal tints */
 .mfg-light [class*="bg-[rgba(242,177,60,0.08)]"] { background: #FFF6E5; }
 .mfg-light [class*="border-[rgba(242,177,60,0.4)]"] { border-color: #F3D18B; }
-.mfg-light [class*="bg-[rgba(34,211,197,0.06)]"] { background: #EEF4FF; }
+.mfg-light [class*="bg-[rgba(34,211,197,0.06)]"] { background: #EAF5F5; }
 .mfg-light .fixed .text-ink[style*="monospace"] > .text-teal { display: none; }
 .mfg-light .fixed .text-ink[style*="monospace"] { font-size: 16px !important; font-weight: 700 !important; }
-.mfg-light .hover\:bg-sidebarHover:hover { background-color: #EEF2F8; }
+.mfg-light .hover\:bg-sidebarHover:hover { background-color: #F3ECE1; }
 .mfg-light .text-sidebarTextMuted { color: var(--m-muted); }
 
 /* =====================================================================================================
@@ -187,4 +187,31 @@ body { overflow-x: hidden; }
 @media (max-width: 639px) {
   .bir-field { grid-column: 1 / -1 !important; }
   .bir-form { padding: 0.375rem; }
+}
+
+/* =====================================================================================================
+   Motion (see DESIGN.md "Motion"). Operate-mode rules: feedback and continuity only, transform + opacity,
+   100–220ms, no page-load choreography. Every movement has a prefers-reduced-motion path below.
+   ===================================================================================================== */
+@keyframes erp-toast-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes erp-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes erp-dialog-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+/* the success / error message after a post or save: the one moment students wait for */
+.erp-toast { animation: erp-toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* dialogs: the scrim fades, the panel rises into place */
+.fixed.inset-0 { animation: erp-fade-in 160ms ease-out both; }
+.fixed.inset-0 > div { animation: erp-dialog-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* buttons answer the press immediately */
+button { transition: background-color 120ms, border-color 120ms, color 120ms, box-shadow 120ms, transform 100ms; }
+button:not(:disabled):active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* keep the fades that confirm something happened; drop the movement */
+  .erp-toast { animation: erp-fade-in 120ms linear both; }
+  .fixed.inset-0 > div { animation: erp-fade-in 120ms linear both; }
+  button:not(:disabled):active { transform: none; }
+  .animate-spin { animation-duration: 1.6s; }
 }

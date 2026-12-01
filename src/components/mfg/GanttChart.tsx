@@ -30,7 +30,7 @@ export default function GanttChart({ items, today, onPick }: { items: GanttItem[
         </defs>
         {marks.map((m) => (
           <g key={m.x} transform={`translate(${LABEL_W + m.x}, 0)`}>
-            <line x1={0} x2={0} y1={HEAD_H - 4} y2={height} stroke="#C5D0E2" strokeOpacity={0.6} />
+            <line x1={0} x2={0} y1={HEAD_H - 4} y2={height} stroke="#D8C9B4" strokeOpacity={0.6} />
             <text x={4} y={16} fill="#7F8EA0">{m.label}</text>
           </g>
         ))}
@@ -43,7 +43,7 @@ export default function GanttChart({ items, today, onPick }: { items: GanttItem[
             <g key={r.id} transform={`translate(0, ${y})`} style={{ cursor: "pointer" }} onClick={() => onPick(r)} role="button" tabIndex={0}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(r); } }} aria-label={`${r.label}: ${r.detail}`}>
               <rect x={0} y={0} width={width} height={ROW_H} fill="transparent" />
-              <line x1={0} x2={width} y1={ROW_H} y2={ROW_H} stroke="#C5D0E2" strokeOpacity={0.35} />
+              <line x1={0} x2={width} y1={ROW_H} y2={ROW_H} stroke="#D8C9B4" strokeOpacity={0.35} />
               <text x={6} y={18} fill="#A3B1C2">{r.label.length > 30 ? r.label.slice(0, 29) + "…" : r.label}</text>
               <rect x={LABEL_W + g.x} y={6} width={g.w} height={16} rx={3}
                 fill={planned ? "url(#gantt-stripes)" : GANTT_COLOR.order} stroke={r.late ? GANTT_COLOR.late : planned ? GANTT_COLOR.planned : GANTT_COLOR.order} strokeWidth={r.late ? 2 : 1}>

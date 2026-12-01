@@ -23,7 +23,7 @@ export default function PendingPage() {
     return () => clearInterval(t);
   }, [state, refresh]);
 
-  if (loading || !profile || state === "ok") return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" size={20} color="#2F6BFF" /></div>;
+  if (loading || !profile || state === "ok") return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" size={20} color="#0E7C86" /></div>;
 
   const rejected = state === "rejected";
   return (

@@ -16,7 +16,7 @@ export function loadTone(requiredH: number, availableH: number): LoadTone {
   return pct > 100 + 1e-9 ? "over" : pct >= 85 ? "busy" : "ok";
 }
 
-export const LOAD_TONE_COLOR: Record<LoadTone, string> = { idle: "#C5D0E2", ok: "#22D3C5", busy: "#F2B13C", over: "#FF6B7A" };
+export const LOAD_TONE_COLOR: Record<LoadTone, string> = { idle: "#D8C9B4", ok: "#22D3C5", busy: "#F2B13C", over: "#FF6B7A" };
 export const LOAD_TONE_LABEL: Record<LoadTone, string> = { idle: "Nothing planned", ok: "Within capacity", busy: "Nearly full", over: "Overloaded" };
 
 /** "46 %", or "No hours" when there is work but the work centre has no working hours in that column. */

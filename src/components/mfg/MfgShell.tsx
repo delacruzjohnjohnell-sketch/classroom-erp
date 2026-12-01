@@ -89,20 +89,20 @@ export function MfgFrame({ children, pathname, fullName, role, tenantName, isTea
   return (
     <div className="mfg-light min-h-screen flex">
       {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setOpen(false)} aria-hidden />}
-      <aside id="app-menu" className={`fixed inset-y-0 left-0 z-40 w-[260px] max-w-[85vw] shrink-0 bg-[#0B1431] flex flex-col h-[100dvh] transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:w-[236px] lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
-        <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 rounded-lg p-2 text-[#B4C0DC] hover:text-white lg:hidden" aria-label="Close menu"><X size={20} /></button>
+      <aside id="app-menu" className={`fixed inset-y-0 left-0 z-40 w-[260px] max-w-[85vw] shrink-0 bg-[#2B2220] flex flex-col h-[100dvh] transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:w-[236px] lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
+        <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 rounded-lg p-2 text-[#D9CBBE] hover:text-white lg:hidden" aria-label="Close menu"><X size={20} /></button>
         <div className="px-5 pt-6 pb-5 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#2F6BFF] flex items-center justify-center shrink-0 shadow-[0_6px_16px_rgba(47,107,255,0.45)]">{logo ?? <Factory size={22} color="#fff" />}</div>
+          <div className="w-10 h-10 rounded-xl bg-[#0E7C86] flex items-center justify-center shrink-0 shadow-[0_6px_16px_rgba(14, 124, 134,0.45)]">{logo ?? <Factory size={22} color="#fff" />}</div>
           <div className="leading-tight min-w-0">
             <div className="text-[18px] font-bold text-white truncate">JJ and Co.</div>
-            <div className="text-[11.5px] text-[#93A3C6]">{product}</div>
+            <div className="text-[11.5px] text-[#B5A494]">{product}</div>
           </div>
         </div>
 
         <div className="px-4 pb-3 lg:hidden">
           <div className="rounded-lg bg-white p-2 text-[13px]">
             {isTeacher ? (
-              <div className="flex items-center gap-2"><button onClick={onAllCompanies} className="shrink-0 text-[12px] font-semibold text-[#2F6BFF]">All</button><span className="truncate font-semibold text-ink">{tenantName}</span></div>
+              <div className="flex items-center gap-2"><button onClick={onAllCompanies} className="shrink-0 text-[12px] font-semibold text-[#0E7C86]">All</button><span className="truncate font-semibold text-ink">{tenantName}</span></div>
             ) : companySlot}
           </div>
         </div>
@@ -113,7 +113,7 @@ export function MfgFrame({ children, pathname, fullName, role, tenantName, isTea
             const active = item.href === "/mfg" ? pathname === "/mfg" : pathname === item.href || pathname.startsWith(item.href + "/");
             return (
               <Link key={item.href} href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[14px] font-semibold transition-colors ${active ? "bg-[#2F6BFF] text-white shadow-[0_4px_12px_rgba(47,107,255,0.4)]" : "text-[#B4C0DC] hover:bg-[rgba(255,255,255,0.07)] hover:text-white"}`}>
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[14px] font-semibold transition-colors ${active ? "bg-[#0E7C86] text-white shadow-[0_4px_12px_rgba(14, 124, 134,0.4)]" : "text-[#D9CBBE] hover:bg-[rgba(255,255,255,0.07)] hover:text-white"}`}>
                 <Icon size={18} /> {item.label}
                 {item.href === "/messages" && unread > 0 && <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF6B7A] text-white text-[11px] font-bold flex items-center justify-center">{unread}</span>}
               </Link>
@@ -122,47 +122,47 @@ export function MfgFrame({ children, pathname, fullName, role, tenantName, isTea
         </nav>
 
         <div className="px-4 pt-3 pb-4 border-t border-[rgba(255,255,255,0.08)]">
-          <div className="text-[12px] text-[#93A3C6] leading-snug mb-3">Smarter operations.<br />Higher productivity.</div>
-          <Link href="/choose" className="flex items-center gap-2 text-[12.5px] font-semibold text-[#B4C0DC] hover:text-white mb-2" title="Choose a different ERP"><ArrowLeftRight size={14} /> Switch ERP</Link>
-          <button onClick={onSignOut} className="flex items-center gap-2 text-[12.5px] font-semibold text-[#B4C0DC] hover:text-white"><LogOut size={14} /> Sign out</button>
+          <div className="text-[12px] text-[#B5A494] leading-snug mb-3">Smarter operations.<br />Higher productivity.</div>
+          <Link href="/choose" className="flex items-center gap-2 text-[12.5px] font-semibold text-[#D9CBBE] hover:text-white mb-2" title="Choose a different ERP"><ArrowLeftRight size={14} /> Switch ERP</Link>
+          <button onClick={onSignOut} className="flex items-center gap-2 text-[12.5px] font-semibold text-[#D9CBBE] hover:text-white"><LogOut size={14} /> Sign out</button>
         </div>
       </aside>
 
       <div className="flex-1 min-w-0">
         <header className="sticky top-0 z-20 px-3 sm:px-7 py-2.5 sm:py-3 bg-white border-b border-hairline flex items-center gap-2 sm:gap-4">
-          <button type="button" onClick={() => setOpen(true)} className="shrink-0 rounded-lg border border-hairline p-2 text-[#17213B] lg:hidden" aria-label="Open menu" aria-controls="app-menu" aria-expanded={open}><Menu size={20} /></button>
+          <button type="button" onClick={() => setOpen(true)} className="shrink-0 rounded-lg border border-hairline p-2 text-[#2B2118] lg:hidden" aria-label="Open menu" aria-controls="app-menu" aria-expanded={open}><Menu size={20} /></button>
           <div className="flex-1 min-w-0 sm:min-w-[190px]">{searchSlot}</div>
           <div className="flex items-center gap-4 shrink-0">
             {otherViewers.length > 0 && (
               <div className="hidden xl:flex items-center gap-1.5" title={`Also here: ${otherViewers.map((v) => v.name).join(", ")}`}>
                 <div className="flex -space-x-2">
                   {otherViewers.slice(0, 3).map((v) => (
-                    <div key={v.userId} className="w-7 h-7 rounded-full bg-[#2F6BFF] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
+                    <div key={v.userId} className="w-7 h-7 rounded-full bg-[#0E7C86] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">
                       {v.name.split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("") || "?"}
                     </div>
                   ))}
                 </div>
-                <span className="text-[11.5px] text-[#6B7A92]">{otherViewers.length === 1 ? "also here" : `+${otherViewers.length} also here`}</span>
+                <span className="text-[11.5px] text-[#75685A]">{otherViewers.length === 1 ? "also here" : `+${otherViewers.length} also here`}</span>
               </div>
             )}
             <div className="hidden lg:flex items-center gap-2.5 border border-hairline rounded-lg px-3 py-1.5 min-w-[230px] max-w-[300px] bg-white">
-              <Building2 size={17} className="text-[#6B7A92] shrink-0" />
+              <Building2 size={17} className="text-[#75685A] shrink-0" />
               <div className="flex-1 min-w-0">
                 {isTeacher ? (
                   <div className="flex items-center gap-2">
-                    <button onClick={onAllCompanies} className="text-[12px] font-semibold text-[#2F6BFF] flex items-center gap-1 shrink-0" title="Back to all companies"><ArrowLeft size={12} /> All</button>
+                    <button onClick={onAllCompanies} className="text-[12px] font-semibold text-[#0E7C86] flex items-center gap-1 shrink-0" title="Back to all companies"><ArrowLeft size={12} /> All</button>
                     <span className="text-[13px] font-semibold truncate text-ink">{tenantName}</span>
                   </div>
                 ) : companySlot}
               </div>
             </div>
-            {!isTeacher && !menu && <Link href="/mfg-setup?new=1" className="hidden lg:flex items-center gap-1 text-[12.5px] font-semibold text-[#2F6BFF] hover:underline"><Plus size={13} /> New company</Link>}
+            {!isTeacher && !menu && <Link href="/mfg-setup?new=1" className="hidden lg:flex items-center gap-1 text-[12.5px] font-semibold text-[#0E7C86] hover:underline"><Plus size={13} /> New company</Link>}
             <div className="flex items-center gap-2.5 sm:pl-4 sm:border-l border-hairline">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#2F6BFF] to-[#7C5CFC] text-white text-[12.5px] font-bold flex items-center justify-center shrink-0">{initials}</div>
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0E7C86] to-[#E58A3A] text-white text-[12.5px] font-bold flex items-center justify-center shrink-0">{initials}</div>
               <div className="hidden sm:block leading-tight">
                 <div className="text-[13.5px] font-semibold text-ink truncate max-w-[150px]">{fullName}</div>
-                <div className="text-[12px] text-[#6B7A92] capitalize">{role}</div>
-                {roleNote && <div className="text-[11px] font-semibold text-[#2F6BFF] truncate max-w-[190px]" title={roleNote}>{roleNote}</div>}
+                <div className="text-[12px] text-[#75685A] capitalize">{role}</div>
+                {roleNote && <div className="text-[11px] font-semibold text-[#0E7C86] truncate max-w-[190px]" title={roleNote}>{roleNote}</div>}
               </div>
             </div>
           </div>

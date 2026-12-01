@@ -98,7 +98,7 @@ export default function CapacityPanel({ tenantId, workCenters, itemName, refresh
                 <svg width={Math.max(cols * cw + 40, 200)} height={chartH} style={{ fontFamily: MONO, fontSize: 10.5, display: "block" }}>
                   <line x1={36} x2={cols * cw + 38} y1={y(100)} y2={y(100)} stroke="#FF6B7A" strokeDasharray="4 3" />
                   <text x={0} y={y(100) + 3} fill="#FF6B7A">100 %</text>
-                  <line x1={36} x2={cols * cw + 38} y1={y(0)} y2={y(0)} stroke="#C5D0E2" />
+                  <line x1={36} x2={cols * cw + 38} y1={y(0)} y2={y(0)} stroke="#D8C9B4" />
                   {list.map((r, i) => {
                     const tone = loadTone(Number(r.required_h), Number(r.available_h));
                     const pct = r.load_pct == null ? (Number(r.required_h) > 0 ? cap : 0) : Number(r.load_pct);

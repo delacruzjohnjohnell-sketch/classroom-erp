@@ -65,7 +65,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (loading || !userId || !profile || !effectiveTenantId || !editionReady || wrongEdition || accessBlocked) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="animate-spin" size={20} color="#2F6BFF" />
+        <Loader2 className="animate-spin" size={20} color="#0E7C86" />
       </div>
     );
   }

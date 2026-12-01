@@ -55,7 +55,7 @@ export function ToastHost() {
       {list.map((t) => (
         <div
           key={t.id}
-          className="flex items-start gap-2 rounded-lg px-3.5 py-3 text-[13px] font-medium shadow-lg border"
+          className="erp-toast flex items-start gap-2 rounded-lg px-3.5 py-3 text-[13px] font-medium shadow-lg border"
           style={{
             background: t.type === "error" ? "rgba(255,107,122,0.12)" : "rgba(34,211,197,0.12)",
             color: t.type === "error" ? "#FF6B7A" : "#22D3C5",

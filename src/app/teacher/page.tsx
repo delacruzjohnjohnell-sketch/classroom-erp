@@ -222,16 +222,16 @@ export default function TeacherPage() {
           <div className="text-xs text-[#7F8EA0]">Teacher · {profile.full_name}</div>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => router.push("/choose")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#2F6BFF" }}>
+          <button onClick={() => router.push("/choose")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#0E7C86" }}>
             Select system
           </button>
-          <button onClick={() => router.push("/teacher/scores")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#2F6BFF" }}>
+          <button onClick={() => router.push("/teacher/scores")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#0E7C86" }}>
             <ClipboardCheck size={15} /> Class scores (Excel)
           </button>
-          <button onClick={() => router.push("/teacher/approvals")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#2F6BFF" }}>
+          <button onClick={() => router.push("/teacher/approvals")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#0E7C86" }}>
             Sign-up approvals
           </button>
-          <button onClick={() => router.push("/teacher/messages")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#2F6BFF" }}>
+          <button onClick={() => router.push("/teacher/messages")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#0E7C86" }}>
             <MessageSquare size={15} /> Messages
             {unreadMessages > 0 && <span className="min-w-[18px] h-[18px] px-1 rounded-full text-white text-[10.5px] font-bold flex items-center justify-center" style={{ background: RED }}>{unreadMessages}</span>}
           </button>
@@ -290,7 +290,7 @@ export default function TeacherPage() {
                             : pr === undefined ? <span className="text-[#7F8EA0]">checking…</span>
                             : pr === null ? <span className="text-[#7F8EA0]">no check</span>
                             : (<>
-                              <div className="flex items-center gap-2"><div className="h-1.5 flex-1 rounded-full bg-[#E4EAF3] overflow-hidden"><div className="h-full rounded-full" style={{ width: `${Math.round(ratio * 100)}%`, background: ratio === 1 ? TEAL : GOLD }} /></div><b style={{ color: ratio === 1 ? TEAL : INK }}>{pr.passed}/{pr.total}</b></div>
+                              <div className="flex items-center gap-2"><div className="h-1.5 flex-1 rounded-full bg-[#EADFD0] overflow-hidden"><div className="h-full rounded-full" style={{ width: `${Math.round(ratio * 100)}%`, background: ratio === 1 ? TEAL : GOLD }} /></div><b style={{ color: ratio === 1 ? TEAL : INK }}>{pr.passed}/{pr.total}</b></div>
                               <div className="text-[11px] text-[#7F8EA0] truncate">{pr.setName}</div>
                             </>)}
                         </div>

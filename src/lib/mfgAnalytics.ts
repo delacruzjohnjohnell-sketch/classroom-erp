@@ -20,7 +20,7 @@ export const BUCKET_HELP: Record<string, string> = {
   LOT_MIX: "Cost differences from the lot size or product mix.",
 };
 export const BUCKET_COLOR: Record<string, string> = {
-  PPV: "#5AA9FF", MATERIAL: "#F2B13C", LABOR_EFF: "#22D3C5", LABOR_RATE: "#9B7BFF", MACHINE_OH: "#FF8A5B", FIXED_OH: "#7F8EA0", SCRAP: "#FF6B7A", LOT_MIX: "#C5D0E2",
+  PPV: "#5AA9FF", MATERIAL: "#F2B13C", LABOR_EFF: "#22D3C5", LABOR_RATE: "#9B7BFF", MACHINE_OH: "#FF8A5B", FIXED_OH: "#7F8EA0", SCRAP: "#FF6B7A", LOT_MIX: "#D8C9B4",
 };
 export const ABC_COLOR: Record<string, string> = { A: "#FF6B7A", B: "#F2B13C", C: "#22D3C5" };
 export const ABC_HELP: Record<string, string> = {

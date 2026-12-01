@@ -174,7 +174,7 @@ function AnalyticsBody() {
                 </div>
                 <div className="overflow-x-auto" role="img" aria-label="Variances by month, stacked by kind">
                   <svg width={Math.max(g.months.length * colW + 20, 240)} height={h} style={{ fontFamily: MONO, fontSize: 10.5, display: "block" }}>
-                    <line x1={0} x2={g.months.length * colW + 10} y1={base} y2={base} stroke="#C5D0E2" />
+                    <line x1={0} x2={g.months.length * colW + 10} y1={base} y2={base} stroke="#D8C9B4" />
                     {g.months.map((m, i) => {
                       let up = 0, down = 0;
                       return (
