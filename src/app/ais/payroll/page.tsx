@@ -73,9 +73,9 @@ function Payroll() {
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1200px] flex flex-col gap-5">
       <FormStyles />
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Accounting seat · Payroll cycle workbench</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Accounting seat · Payroll cycle workbench</div>
         <h1 className="text-[20px] font-bold mt-1">Payroll desk</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[860px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[860px]">
           Work the January 2027 payroll cards. For each timecard or pay-rate change: <b>check it</b> against the HR master file and its approvals, then <b>approve or reject</b> anything the check holds.
           When every card is decided, <b>post the payroll</b> (one voucher per employee) and <b>pay the net pay</b>. Pay only people who are on the HR file, still employed, for hours that are possible, and at rates and overtime that someone authorized.
         </div>
@@ -89,8 +89,8 @@ function Payroll() {
         <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
-      {note && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#C8D3E0]" role="status">{note} <button className="underline ml-2 text-[#7F8EA0]" onClick={() => setNote(null)}>Dismiss</button></div>}
-      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#A3B1C2]">The Accounting phase is closed, so the Payroll desk is read-only now.</div>}
+      {note && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#223548]" role="status">{note} <button className="underline ml-2 text-[#475E75]" onClick={() => setNote(null)}>Dismiss</button></div>}
+      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#354A5F]">The Accounting phase is closed, so the Payroll desk is read-only now.</div>}
 
       <Panel title="Payroll cards (work these in order)">
         <table>
@@ -99,16 +99,16 @@ function Payroll() {
             {st.tasks.map((t) => (
               <tr key={t.id}>
                 <td>{t.seq}</td>
-                <td><b>{t.kind === "TIME" ? "Timecard" : t.kind === "RATE_CHANGE" ? "Pay-rate change request" : "Payroll run"}</b><div className="text-[11px] text-[#7F8EA0]">{t.emp_name}</div></td>
+                <td><b>{t.kind === "TIME" ? "Timecard" : t.kind === "RATE_CHANGE" ? "Pay-rate change request" : "Payroll run"}</b><div className="text-[11px] text-[#475E75]">{t.emp_name}</div></td>
                 <td style={{ fontSize: 12 }}>
                   {t.kind === "TIME" && <>{t.hours} regular hours{t.ot_hours ? `, ${t.ot_hours} overtime hours (${t.ot_approved ? "slip approved" : "no approved slip"})` : ""}</>}
                   {t.kind === "RATE_CHANGE" && <>From {money(t.current_rate)} to {money(t.new_rate)} a month ({t.form_attached ? "personnel action attached" : "no personnel action form"})</>}
                   {t.kind === "RUN" && <>{runStep === "wait" ? `Waiting for ${undecided} card(s) to be decided` : runStep === "post" ? "All cards decided: ready to post" : runStep === "pay" ? "Posted: ready to pay" : "Done"}</>}
-                  {t.note && <div className="text-[11px] text-[#A3B1C2] mt-0.5">{t.note}</div>}
-                  {t.state === "HELD" && t.flag_text && <div className="text-[11.5px] text-[#FF6B7A] mt-1">{t.flag_text}</div>}
-                  {t.gross !== null && t.kind === "TIME" && <div className="text-[11px] text-[#7F8EA0] mt-1">Gross {money(t.gross)} · deductions {money(t.deductions)} · net {money(t.net)}</div>}
+                  {t.note && <div className="text-[11px] text-[#354A5F] mt-0.5">{t.note}</div>}
+                  {t.state === "HELD" && t.flag_text && <div className="text-[11.5px] text-[#D23B45] mt-1">{t.flag_text}</div>}
+                  {t.gross !== null && t.kind === "TIME" && <div className="text-[11px] text-[#475E75] mt-1">Gross {money(t.gross)} · deductions {money(t.deductions)} · net {money(t.net)}</div>}
                 </td>
-                <td style={{ fontSize: 12, color: PR_TONE[t.state] }}>● {PR_LABEL[t.state]}{t.self_approved && <div className="text-[11px] text-[#FF6B7A]">approved by the same person who ran the check</div>}{t.decision_note && <div className="text-[11px] text-[#7F8EA0]">{t.decision_note}</div>}</td>
+                <td style={{ fontSize: 12, color: PR_TONE[t.state] }}>● {PR_LABEL[t.state]}{t.self_approved && <div className="text-[11px] text-[#D23B45]">approved by the same person who ran the check</div>}{t.decision_note && <div className="text-[11px] text-[#475E75]">{t.decision_note}</div>}</td>
                 <td style={{ whiteSpace: "nowrap" }}>
                   {open && t.kind !== "RUN" && t.state === "NEW" && <><TinyBtn type="button" onClick={() => { if (!busy) check(t); }}>Check against the HR file</TinyBtn>{" "}<TinyBtn type="button" onClick={() => setDeciding({ task: t, kind: "reject" })}>Reject…</TinyBtn></>}
                   {open && t.kind !== "RUN" && t.state === "HELD" && <><TinyBtn type="button" onClick={() => setDeciding({ task: t, kind: "approve" })}>Approve…</TinyBtn>{" "}<TinyBtn type="button" onClick={() => setDeciding({ task: t, kind: "reject" })}>Reject…</TinyBtn></>}
@@ -124,16 +124,16 @@ function Payroll() {
       <Panel title="HR master file">
         <table>
           <thead><tr><th>Code</th><th>Employee</th><th style={{ textAlign: "right" }}>Monthly rate</th><th>Status</th></tr></thead>
-          <tbody>{st.employees.map((e) => (<tr key={e.id}><td>{e.code}</td><td>{e.name}</td><td style={{ textAlign: "right" }}>{money(e.monthly_rate)}</td><td style={{ color: e.active ? "#22D3C5" : "#FF6B7A" }}>{e.active ? "Active" : "Resigned"}</td></tr>))}</tbody>
+          <tbody>{st.employees.map((e) => (<tr key={e.id}><td>{e.code}</td><td>{e.name}</td><td style={{ textAlign: "right" }}>{money(e.monthly_rate)}</td><td style={{ color: e.active ? "#22D3C5" : "#D23B45" }}>{e.active ? "Active" : "Resigned"}</td></tr>))}</tbody>
         </table>
-        <div className="text-[11px] text-[#7F8EA0] mt-2">Contributions use simplified classroom rates (SSS 4.5% employee and 9.5% employer, PhilHealth 2.5% each, Pag-IBIG 100 each, withholding tax 15% over 20,833 of taxable pay), not the legal tables.</div>
+        <div className="text-[11px] text-[#475E75] mt-2">Contributions use simplified classroom rates (SSS 4.5% employee and 9.5% employer, PhilHealth 2.5% each, Pag-IBIG 100 each, withholding tax 15% over 20,833 of taxable pay), not the legal tables.</div>
       </Panel>
 
       {score?.visible && score.rows && (
         <Panel title={`How you did: ${score.points} of ${score.max}`}>
           <table>
             <thead><tr><th>Card</th><th>Points</th><th>Result</th><th>What the card was hiding</th></tr></thead>
-            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#A3B1C2" }}>{r.why}</td></tr>))}</tbody>
+            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#354A5F" }}>{r.why}</td></tr>))}</tbody>
           </table>
         </Panel>
       )}
@@ -154,8 +154,8 @@ function Decide({ task, kind, solo, onClose, onDone }: { task: PrTask; kind: "ap
   };
   return (
     <Modal title={`${kind === "approve" ? "Approve" : "Reject"} the card for ${task.emp_name}`} onClose={onClose}>
-      {task.flag_text && <div className="text-[12.5px] text-[#C8D3E0] mb-2">{task.flag_text}</div>}
-      {kind === "approve" && <div className="text-[12px] text-[#A3B1C2] mb-2">{task.checked_by_me ? (solo ? "You ran the check on this card. This company allows solo work, so you can approve it yourself, but a self-approval is exactly what an auditor looks for." : "You ran the check on this card, so a different person must approve it (segregation of duties).") : "You did not run the check on this card, so you may act as the approver."}</div>}
+      {task.flag_text && <div className="text-[12.5px] text-[#223548] mb-2">{task.flag_text}</div>}
+      {kind === "approve" && <div className="text-[12px] text-[#354A5F] mb-2">{task.checked_by_me ? (solo ? "You ran the check on this card. This company allows solo work, so you can approve it yourself, but a self-approval is exactly what an auditor looks for." : "You ran the check on this card, so a different person must approve it (segregation of duties).") : "You did not run the check on this card, so you may act as the approver."}</div>}
       <Label>{kind === "approve" ? "Why is this pay justified? (at least ten characters)" : "Why are you rejecting it? (at least ten characters)"}</Label>
       <textarea className="input" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
       <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={onClose} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="button" onClick={save} disabled={busy || reason.trim().length < 10}>{kind === "approve" ? "Approve" : "Reject"}</GoldBtn></div>

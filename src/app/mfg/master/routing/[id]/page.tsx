@@ -137,10 +137,10 @@ function RoutingBody() {
           {!isNew && !isTeacher && meta?.status === "DRAFT" && <GoldBtn onClick={() => setConfirm("activate")} disabled={busy || dirty} title={dirty ? "Save your changes first" : undefined}>Activate</GoldBtn>}
           {!isNew && !isTeacher && <OutlineBtn onClick={() => act("copy")} disabled={busy || dirty}><Copy size={13} /> New version</OutlineBtn>}
           {!isNew && !isTeacher && meta?.status === "ACTIVE" && <OutlineBtn onClick={() => setConfirm("obsolete")} disabled={busy}>Make obsolete</OutlineBtn>}
-          {!isNew && !isTeacher && meta?.status === "DRAFT" && <OutlineBtn onClick={() => setConfirm("delete")} disabled={busy} style={{ color: "#FF6B7A", borderColor: "rgba(255,107,122,0.5)" }}><Trash2 size={13} /> Delete draft</OutlineBtn>}
+          {!isNew && !isTeacher && meta?.status === "DRAFT" && <OutlineBtn onClick={() => setConfirm("delete")} disabled={busy} style={{ color: "#D23B45", borderColor: "rgba(255,107,122,0.5)" }}><Trash2 size={13} /> Delete draft</OutlineBtn>}
         </div>
       </div>
-      {!editable && !isTeacher && !isNew && <div className="text-[12px] text-[#7F8EA0]">Only a draft can be edited. To change this routing, make a new version.</div>}
+      {!editable && !isTeacher && !isNew && <div className="text-[12px] text-[#475E75]">Only a draft can be edited. To change this routing, make a new version.</div>}
 
       <Panel title="Header">
         <div className="grid gap-x-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
@@ -189,7 +189,7 @@ function RoutingBody() {
             <OutlineBtn onClick={() => { const next = Math.max(0, ...ops.map((o) => Number(o.op_no) || 0)) + 10; setOps([...ops, blankOp(next)]); setDirty(true); }}><Plus size={13} /> Add operation</OutlineBtn>
           </div>
         )}
-        <div className="text-[11.5px] text-[#7F8EA0] mt-3">
+        <div className="text-[11.5px] text-[#475E75] mt-3">
           Labor and machine minutes are what is charged to the work center&rsquo;s labor and machine rates (leave both blank to charge the whole run time as labor). Work time is setup + run × quantity + teardown. Queue and move time are waiting time between operations. The planned rate for each hour comes from the work center&rsquo;s activity rates.
         </div>
       </Panel>

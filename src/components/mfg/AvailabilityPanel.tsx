@@ -36,7 +36,7 @@ export default function AvailabilityPanel({ items }: { items: MasterItem[] }) {
     { key: "quarantine", label: "Under inspection", value: q("quarantine"), align: "right", width: 130, render: fmt("quarantine") },
     { key: "reserved", label: "Reserved", value: q("reserved"), align: "right", width: 100, render: fmt("reserved") },
     { key: "available", label: "Available", value: q("available"), align: "right", width: 110,
-      render: (r) => <span style={{ color: Number(r.available) < 0 ? "#FF6B7A" : undefined, fontWeight: 600 }}>{qtyText(r.available)}</span> },
+      render: (r) => <span style={{ color: Number(r.available) < 0 ? "#D23B45" : undefined, fontWeight: 600 }}>{qtyText(r.available)}</span> },
     { key: "on_order", label: "On order", value: q("on_order"), align: "right", width: 100, render: fmt("on_order") },
     { key: "projected", label: "Projected", value: q("projected"), align: "right", width: 110, render: fmt("projected") },
     { key: "flag", label: "", value: (r) => (Number(r.projected) < 0 ? "Short" : Number(r.available) < 0 ? "Over-promised" : ""), width: 120,
@@ -45,7 +45,7 @@ export default function AvailabilityPanel({ items }: { items: MasterItem[] }) {
 
   return (
     <Panel title="What is really available">
-      <div className="text-[12px] text-[#7F8EA0] mb-3">
+      <div className="text-[12px] text-[#475E75] mb-3">
         <b>Usable</b> is stock in the stores (not on the shop floor, not under inspection). <b>Reserved</b> is what released production orders still need to take from it.
         <b> Available</b> = usable − reserved, so two orders can&rsquo;t both count on the same material. <b>Projected</b> adds what is still to arrive on open purchase orders.
       </div>

@@ -72,16 +72,16 @@ export default function ComparePage() {
       <div className="flex items-center justify-between px-6 py-4 bg-panel border-b border-hairline">
         <div>
           <div className="font-serif text-lg font-bold">Manufacturing class comparison</div>
-          <div className="text-xs text-[#7F8EA0]">Teacher · {profile.full_name}</div>
+          <div className="text-xs text-[#475E75]">Teacher · {profile.full_name}</div>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => router.push("/teacher")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><ArrowLeft size={15} /> Class overview</button>
-          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><LogOut size={15} /> Sign out</button>
+          <button onClick={() => router.push("/teacher")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><ArrowLeft size={15} /> Class overview</button>
+          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><LogOut size={15} /> Sign out</button>
         </div>
       </div>
 
       <div className="max-w-[1100px] w-full mx-auto px-5 py-5 flex flex-col gap-4">
-        <div className="text-[12.5px] text-[#A3B1C2] max-w-[820px]">
+        <div className="text-[12.5px] text-[#354A5F] max-w-[820px]">
           Every Manufacturing company in the class side by side. Sales and margin come from the ledger; scrap and good units from finished production orders; variances are what arose (closing a month does not hide them).
           “Books tie” means the stock, work-in-process and payables records agree with the ledger to within a few centavos. Click a column to sort; open a company to look inside.
         </div>
@@ -104,13 +104,13 @@ export default function ComparePage() {
                   <tbody>
                     {sorted.map((r) => (
                       <tr key={r.tenant_id}>
-                        <td><b>{r.company}</b><div className="text-[11px] text-[#7F8EA0]">{r.student ?? "Team company"} · {r.costing_method === "STANDARD" ? "Standard costing" : "Actual costing"}</div></td>
+                        <td><b>{r.company}</b><div className="text-[11px] text-[#475E75]">{r.student ?? "Team company"} · {r.costing_method === "STANDARD" ? "Standard costing" : "Actual costing"}</div></td>
                         <td style={{ textAlign: "right" }}>{money(r.revenue)}<div style={{ height: 4, background: "#5AA9FF", width: `${barShare(r.revenue, top("revenue"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
-                        <td style={{ textAlign: "right" }}>{money(r.gross_margin)}<div style={{ height: 4, background: r.gross_margin >= 0 ? TEAL : "#FF6B7A", width: `${barShare(Math.abs(r.gross_margin), top("gross_margin"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
+                        <td style={{ textAlign: "right" }}>{money(r.gross_margin)}<div style={{ height: 4, background: r.gross_margin >= 0 ? TEAL : "#D23B45", width: `${barShare(Math.abs(r.gross_margin), top("gross_margin"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
                         <td style={{ textAlign: "right" }}>{money(r.inventory_value)}<div style={{ height: 4, background: "#F2B13C", width: `${barShare(r.inventory_value, top("inventory_value"), 0.02) * 100}%`, marginLeft: "auto", borderRadius: 2 }} /></td>
-                        <td style={{ textAlign: "right" }}>{qtyText(r.good_qty)}<div className="text-[11px] text-[#7F8EA0]">{r.orders_made} order{r.orders_made === 1 ? "" : "s"}</div></td>
+                        <td style={{ textAlign: "right" }}>{qtyText(r.good_qty)}<div className="text-[11px] text-[#475E75]">{r.orders_made} order{r.orders_made === 1 ? "" : "s"}</div></td>
                         <td style={{ textAlign: "right" }}>{r.scrap_pct === null ? "—" : <Chip label={pctText(r.scrap_pct)} tone={r.scrap_pct <= 2 ? "good" : r.scrap_pct <= 5 ? "warn" : "bad"} />}</td>
-                        <td style={{ textAlign: "right", color: r.variances > 0 ? "#FF6B7A" : undefined }}>{money(r.variances)}</td>
+                        <td style={{ textAlign: "right", color: r.variances > 0 ? "#D23B45" : undefined }}>{money(r.variances)}</td>
                         <td style={{ textAlign: "right" }}>{r.months_closed}</td>
                         <td><Chip label={r.books_tie ? "Ties" : "Off"} tone={r.books_tie ? "good" : "bad"} /></td>
                         <td className="text-[12px]">{r.last_activity ?? "—"}</td>

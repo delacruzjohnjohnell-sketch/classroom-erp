@@ -136,8 +136,8 @@ function SalesBody() {
   // Edit / delete for documents that haven't been booked to the ledger yet.
   const docButtons = (kind: DocKind, row: any) => canChange(kind, row.status) && (
     <>
-      <button onClick={() => setEditingDoc({ kind, row })} className="text-[#7F8EA0]" title="Edit"><Pencil size={13} /></button>
-      <button onClick={() => setDeletingDoc({ kind, row })} style={{ color: "#FF6B7A" }} title="Delete"><Trash2 size={13} /></button>
+      <button onClick={() => setEditingDoc({ kind, row })} className="text-[#475E75]" title="Edit"><Pencil size={13} /></button>
+      <button onClick={() => setDeletingDoc({ kind, row })} style={{ color: "#D23B45" }} title="Delete"><Trash2 size={13} /></button>
     </>
   );
 
@@ -148,7 +148,7 @@ function SalesBody() {
       <div className="flex gap-1 flex-wrap">
         {TABS.map((t) => (
           <button key={t.key} onClick={() => { setTab(t.key); setQ(""); }}
-            className={`text-[13px] font-semibold px-3 py-1.5 rounded-md ${tab === t.key ? "bg-panel border border-hairline" : "text-[#7F8EA0]"}`}>
+            className={`text-[13px] font-semibold px-3 py-1.5 rounded-md ${tab === t.key ? "bg-panel border border-hairline" : "text-[#475E75]"}`}>
             {t.label}
           </button>
         ))}
@@ -157,13 +157,13 @@ function SalesBody() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
         <KpiCard icon={<Users size={16} />} label="Customers" value={customers.length} />
         <KpiCard icon={<ShoppingCart size={16} />} label="Total invoiced" value={money(totalInvoiced)} accent={TEAL} />
-        <KpiCard icon={<Receipt size={16} />} label="Outstanding (A/R)" value={money(totalOutstanding)} accent={totalOutstanding > 0 ? "#FF6B7A" : TEAL} />
-        <KpiCard icon={<Receipt size={16} />} label="Pending approval" value={pendingCount} accent={pendingCount > 0 ? "#FF6B7A" : TEAL} />
+        <KpiCard icon={<Receipt size={16} />} label="Outstanding (A/R)" value={money(totalOutstanding)} accent={totalOutstanding > 0 ? "#D23B45" : TEAL} />
+        <KpiCard icon={<Receipt size={16} />} label="Pending approval" value={pendingCount} accent={pendingCount > 0 ? "#D23B45" : TEAL} />
       </div>
 
       {tab === "invoices" && (
         <Panel title="Approval threshold">
-          <div className="flex items-center gap-3 flex-wrap text-[12.5px] text-[#A3B1C2]">
+          <div className="flex items-center gap-3 flex-wrap text-[12.5px] text-[#354A5F]">
             <span>Invoices and bills over this amount need a teacher&apos;s approval before they post. Leave blank for no limit.</span>
             <input className="input" type="number" style={{ width: 160 }} defaultValue={threshold ?? ""} placeholder="e.g. 50000"
               onBlur={async (e) => {
@@ -192,8 +192,8 @@ function SalesBody() {
                   <tr key={c.id}>
                     <td>{c.name}</td><td>{c.email}</td>
                     <td className="text-right whitespace-nowrap">
-                      <button onClick={() => setEditingCustomer(c)} className="text-[#7F8EA0] mr-2" title="Edit customer"><Pencil size={13} /></button>
-                      <button onClick={() => requestDeleteCustomer(c)} style={{ color: "#FF6B7A" }} title="Delete customer"><Trash2 size={13} /></button>
+                      <button onClick={() => setEditingCustomer(c)} className="text-[#475E75] mr-2" title="Edit customer"><Pencil size={13} /></button>
+                      <button onClick={() => requestDeleteCustomer(c)} style={{ color: "#D23B45" }} title="Delete customer"><Trash2 size={13} /></button>
                     </td>
                   </tr>
                 ))}</tbody>
@@ -223,7 +223,7 @@ function SalesBody() {
                       <td className="flex gap-1.5">
                         {q.status === "draft" && <>
                           <TinyBtn onClick={() => acceptQuote(q.id)}><Check size={12} /> Accept</TinyBtn>
-                          <button onClick={() => declineQuote(q.id)} className="text-[11px] text-[#7F8EA0]">Decline</button>
+                          <button onClick={() => declineQuote(q.id)} className="text-[11px] text-[#475E75]">Decline</button>
                         </>}
                         {q.status === "accepted" && <TinyBtn onClick={() => setConvertingQuote(q)}><ArrowRight size={12} /> Convert to Sales Order</TinyBtn>}
                         {docButtons("quote", q)}
@@ -292,11 +292,11 @@ function SalesBody() {
                         <td className="flex gap-1.5">
                           {o.status === "draft" && <TinyBtn onClick={() => setPostingInvoice(o)}><Check size={12} /> Send invoice</TinyBtn>}
                           {o.status === "pending_approval" && profile?.role === "teacher" && <TinyBtn onClick={() => setPostingInvoice(o)}><Check size={12} /> Approve</TinyBtn>}
-                          {o.status === "pending_approval" && profile?.role !== "teacher" && <span className="text-[11px] text-[#7F8EA0]">Awaiting teacher approval</span>}
+                          {o.status === "pending_approval" && profile?.role !== "teacher" && <span className="text-[11px] text-[#475E75]">Awaiting teacher approval</span>}
                           {o.status === "fulfilled" && <TinyBtn onClick={() => setOpenInvoice(o)}>Details</TinyBtn>}
                           {docButtons("invoice", o)}
                           {o.status === "fulfilled" && (
-                            <button onClick={() => setVoidingInvoice(o)} className="text-[11px] text-[#7F8EA0] hover:text-red">Void</button>
+                            <button onClick={() => setVoidingInvoice(o)} className="text-[11px] text-[#475E75] hover:text-red">Void</button>
                           )}
                         </td>
                       </tr>
@@ -500,7 +500,7 @@ function InvoiceDetail({ invoice, paid, onPaid, onDueSaved }: { invoice: any; pa
   const balance = Math.max(0, invoice.total - paid);
   return (
     <div>
-      <div className="text-[13px] text-[#A3B1C2] mb-3">
+      <div className="text-[13px] text-[#354A5F] mb-3">
         {invoice.tax_amount > 0 && <>Subtotal {money(invoice.total - invoice.tax_amount)} · Tax ({invoice.tax_rate}%) {money(invoice.tax_amount)} · </>}
         Total {money(invoice.total)} · Paid {money(paid)} · Due {invoice.due_date || "on receipt"}
       </div>

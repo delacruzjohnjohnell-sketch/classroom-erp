@@ -96,13 +96,13 @@ export default function AnnouncementsPage() {
       <div className="flex items-center justify-between px-6 py-4 bg-panel border-b border-hairline">
         <div>
           <div className="font-serif text-lg font-bold">Announcements</div>
-          <div className="text-xs text-[#7F8EA0]">Teacher · {profile.full_name}</div>
+          <div className="text-xs text-[#475E75]">Teacher · {profile.full_name}</div>
         </div>
-        <button onClick={() => router.push("/choose")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><ArrowLeft size={15} /> Choose ERP</button>
+        <button onClick={() => router.push("/choose")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><ArrowLeft size={15} /> Choose ERP</button>
       </div>
 
       <div className="px-1 py-2 sm:px-6 sm:py-6 max-w-[920px] w-full mx-auto flex flex-col gap-5">
-        <div className="text-[12.5px] text-[#A3B1C2] max-w-[780px]">
+        <div className="text-[12.5px] text-[#354A5F] max-w-[780px]">
           An announcement appears at the top of one system&rsquo;s home page, for the students who may use that system. Nothing is posted until you press Post.
         </div>
         {posted === null && <div className="rounded-lg bg-amber-50 p-3 text-[12.5px] text-amber-900">Announcements need the database update 0092, which is not applied yet.</div>}
@@ -121,7 +121,7 @@ export default function AnnouncementsPage() {
 
         <Panel title="Congratulate the top scorers">
           <div className="flex flex-col gap-3">
-            <div className="text-[12.5px] text-[#A3B1C2] max-w-[780px]">
+            <div className="text-[12.5px] text-[#354A5F] max-w-[780px]">
               Pick a system and I will find the top score in each of its practice sets and write a congratulation. Students are named by first name and the initial of their last name; a team shows its members.
               You can edit the text, tick the top-5 line, and post only the ones you want. Standard and Manufacturing check every company, so they take a little while.
             </div>
@@ -129,20 +129,20 @@ export default function AnnouncementsPage() {
               <div><Label>System</Label>
                 <select className="input" value={scan} onChange={(e) => setScan(e.target.value as SystemId)} disabled={!!finding}>{SYSTEMS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></div>
               <OutlineBtn onClick={find} disabled={!!finding || posted === null}>{finding ? <Loader2 size={13} className="animate-spin" /> : <Trophy size={13} />} Find the top scorers</OutlineBtn>
-              {finding && finding.total > 0 && <span className="text-[12.5px] text-[#A3B1C2]">Checking companies: {finding.done} of {finding.total}</span>}
+              {finding && finding.total > 0 && <span className="text-[12.5px] text-[#354A5F]">Checking companies: {finding.done} of {finding.total}</span>}
             </div>
-            {findNote && <div className="text-[12.5px] text-[#A3B1C2]">{findNote}</div>}
+            {findNote && <div className="text-[12.5px] text-[#354A5F]">{findNote}</div>}
             {drafts.map((d) => {
               const e = edits[keyOf(d)];
               if (!e) return null;
               return (
                 <div key={keyOf(d)} className="border border-hairline rounded-lg p-3 flex flex-col gap-2">
-                  <div className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#7F8EA0]">{systemLabel(d.system)} · {d.activity}</div>
+                  <div className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[#475E75]">{systemLabel(d.system)} · {d.activity}</div>
                   <input className="input" value={e.title} maxLength={120} onChange={(x) => setEdits((all) => ({ ...all, [keyOf(d)]: { ...e, title: x.target.value } }))} aria-label="Title" />
                   <textarea className="input" rows={3} value={e.body} maxLength={1900} onChange={(x) => setEdits((all) => ({ ...all, [keyOf(d)]: { ...e, body: x.target.value } }))} aria-label="Message" />
                   {d.board && (
                     <label className="flex items-start gap-2 text-[12.5px]"><input type="checkbox" className="mt-0.5" checked={e.board} onChange={(x) => setEdits((all) => ({ ...all, [keyOf(d)]: { ...e, board: x.target.checked } }))} />
-                      <span>Add the top-5 line: <span className="text-[#7F8EA0]">{d.board}</span></span></label>
+                      <span>Add the top-5 line: <span className="text-[#475E75]">{d.board}</span></span></label>
                   )}
                   <div className="flex gap-2">
                     <GoldBtn onClick={() => postDraft(d)} disabled={busy}>Post this congratulation</GoldBtn>
@@ -156,14 +156,14 @@ export default function AnnouncementsPage() {
 
         <Panel title="Posted">
           {posted === undefined ? <div className="py-4 flex justify-center"><Loader2 className="animate-spin" size={18} color={VIOLET} /></div>
-            : !posted || posted.length === 0 ? <div className="text-[12.5px] text-[#7F8EA0]">Nothing posted yet.</div> : (
+            : !posted || posted.length === 0 ? <div className="text-[12.5px] text-[#475E75]">Nothing posted yet.</div> : (
               <table>
                 <thead><tr><th>System</th><th>Announcement</th><th>Posted</th><th /></tr></thead>
                 <tbody>
                   {posted.map((a) => (
                     <tr key={a.id}>
                       <td style={{ whiteSpace: "nowrap" }}>{systemLabel(a.system)}</td>
-                      <td><b>{a.kind === "TOP_SCORER" ? "★ " : ""}{a.title}</b><div className="text-[12px] text-[#7F8EA0] whitespace-pre-line">{a.body}</div></td>
+                      <td><b>{a.kind === "TOP_SCORER" ? "★ " : ""}{a.title}</b><div className="text-[12px] text-[#475E75] whitespace-pre-line">{a.body}</div></td>
                       <td style={{ whiteSpace: "nowrap" }}>{when(a.created_at)}</td>
                       <td style={{ textAlign: "right" }}><OutlineBtn onClick={() => remove(a)} disabled={busy}>Delete</OutlineBtn></td>
                     </tr>

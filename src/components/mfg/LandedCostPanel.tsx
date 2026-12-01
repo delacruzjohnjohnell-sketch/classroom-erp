@@ -140,7 +140,7 @@ export default function LandedCostPanel({ reloadKey, onChanged }: { reloadKey: n
   return (
     <>
       <Panel title="Freight, customs and other landed cost">
-        <div className="text-[12.5px] text-[#A3B1C2] mb-3 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mb-3 max-w-[760px]">
           Freight and customs are part of what the goods really cost. Enter the vendor&rsquo;s bill and choose the receipts it belongs to: the amount is spread over those lines by value, quantity, weight or volume.
           Under standard costing the stock stays at standard and the freight goes to Purchase Price Variance; under actual costing it raises the average cost of the stock still on hand.
         </div>
@@ -174,7 +174,7 @@ export default function LandedCostPanel({ reloadKey, onChanged }: { reloadKey: n
               <table style={{ minWidth: 700 }}>
                 <thead><tr><th /><th>Receipt</th><th>Item</th><th style={{ textAlign: "right" }}>Quantity</th><th style={{ textAlign: "right" }}>Value</th>{basis === "WEIGHT" && <th>Weight (kg)</th>}{basis === "VOLUME" && <th>Volume (m³)</th>}<th style={{ textAlign: "right" }}>Its share</th></tr></thead>
                 <tbody>
-                  {cands.length === 0 && <tr><td colSpan={7} className="text-[#7F8EA0]">No goods have been received yet.</td></tr>}
+                  {cands.length === 0 && <tr><td colSpan={7} className="text-[#475E75]">No goods have been received yet.</td></tr>}
                   {cands.map((c) => {
                     const p = picked[c.id];
                     const idx = chosen.findIndex((x) => x.id === c.id);
@@ -182,7 +182,7 @@ export default function LandedCostPanel({ reloadKey, onChanged }: { reloadKey: n
                       <tr key={c.id}>
                         <td><input type="checkbox" checked={!!p} aria-label={`Include ${itemName(c.item_id)} on ${c.mfg_material_documents?.document_number}`}
                           onChange={(e) => { const n = { ...picked }; if (e.target.checked) n[c.id] = { weight: "", volume: "" }; else delete n[c.id]; setPicked(n); }} /></td>
-                        <td>{c.mfg_material_documents?.document_number} <span className="text-[#7F8EA0] text-[11.5px]">{c.mfg_material_documents?.posting_date}</span></td>
+                        <td>{c.mfg_material_documents?.document_number} <span className="text-[#475E75] text-[11.5px]">{c.mfg_material_documents?.posting_date}</span></td>
                         <td>{itemName(c.item_id)}</td>
                         <td style={{ textAlign: "right" }}>{qtyText(c.qty_change)}</td>
                         <td style={{ textAlign: "right" }}>{money(c.total_cost)}</td>

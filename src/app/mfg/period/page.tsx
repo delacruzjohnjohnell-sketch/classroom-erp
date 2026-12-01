@@ -142,9 +142,9 @@ function PeriodBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: MONO }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: MONO }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Period end</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[800px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[800px]">
           At the end of each month you <b>settle</b> it: production labor is restated at the wage actually paid, machine cost at the depreciation actually recorded, and the cost variances that built up in the month are closed to cost of goods sold or shared out over inventory.
           Then you <b>close</b> it, which locks the books through the last day so nothing can be posted into it. Months are closed oldest first.
           {isTeacher && " You are looking at a student’s company; only you can re-open a closed month."}
@@ -155,13 +155,13 @@ function PeriodBody() {
         <KpiCard icon={<CheckCircle2 size={14} />} label="Months closed" value={closed} accent="#22D3C5" />
         <KpiCard icon={<CalendarCheck size={14} />} label="Settled, waiting to close" value={settled} accent={settled ? "#F2B13C" : "#22D3C5"} />
         <KpiCard icon={<TriangleAlert size={14} />} label="Next month to do" value={next ? monthLabel(next.period_start) : "None"} accent="#5AA9FF" />
-        <KpiCard icon={<Lock size={14} />} label="Books locked through" value={lockedThrough ?? "Not locked"} accent="#7F8EA0" />
+        <KpiCard icon={<Lock size={14} />} label="Books locked through" value={lockedThrough ?? "Not locked"} accent="#475E75" />
       </div>
 
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/period?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#A3B1C2] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 
@@ -195,22 +195,22 @@ function PeriodBody() {
                 </table>
               </div>
             )}
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">Only the latest month can be re-opened, and only by the teacher. The month-end entries are reversed, never deleted.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">Only the latest month can be re-opened, and only by the teacher. The month-end entries are reversed, never deleted.</div>
           </Panel>
 
           {wizard && (
             <Panel title={`Settle ${monthLabel(wizard)}`}>
               {checks === null || preview === null ? <div className="py-6 flex justify-center"><Loader2 className="animate-spin" size={18} color="#F2B13C" /></div> : (
                 <>
-                  <div className="text-[12px] uppercase tracking-[0.08em] text-[#7F8EA0] mb-1" style={{ fontFamily: MONO }}>1 · Checks</div>
+                  <div className="text-[12px] uppercase tracking-[0.08em] text-[#475E75] mb-1" style={{ fontFamily: MONO }}>1 · Checks</div>
                   {checks.length === 0 && <div className="text-[12.5px]" style={{ color: "#22D3C5" }}>Everything checks out.</div>}
                   <ul className="text-[12.5px] space-y-1">
-                    {blocks(checks).map((c) => <li key={c.code} style={{ color: "#FF6B7A" }}><b>Must fix:</b> {c.message}</li>)}
+                    {blocks(checks).map((c) => <li key={c.code} style={{ color: "#D23B45" }}><b>Must fix:</b> {c.message}</li>)}
                     {warnings(checks).map((c) => <li key={c.code} style={{ color: "#F2B13C" }}><b>Look at:</b> {c.message}</li>)}
-                    {infos(checks).map((c) => <li key={c.code} className="text-[#A3B1C2]">{c.message}</li>)}
+                    {infos(checks).map((c) => <li key={c.code} className="text-[#354A5F]">{c.message}</li>)}
                   </ul>
 
-                  <div className="text-[12px] uppercase tracking-[0.08em] text-[#7F8EA0] mt-4 mb-1" style={{ fontFamily: MONO }}>2 · What will be posted, dated {monthEnd(wizard)}</div>
+                  <div className="text-[12px] uppercase tracking-[0.08em] text-[#475E75] mt-4 mb-1" style={{ fontFamily: MONO }}>2 · What will be posted, dated {monthEnd(wizard)}</div>
                   {preview.display.length === 0 ? <Empty>Nothing to post: there are no variances to close and no production labor or machine cost to restate.</Empty> : (
                     <div className="overflow-x-auto">
                       <table style={{ minWidth: 560, fontFamily: MONO, fontSize: 12 }}>
@@ -228,7 +228,7 @@ function PeriodBody() {
                       </table>
                     </div>
                   )}
-                  <div className="text-[12px] text-[#A3B1C2] mt-2 max-w-[860px] space-y-1">
+                  <div className="text-[12px] text-[#354A5F] mt-2 max-w-[860px] space-y-1">
                     {Number(preview.labor.hours) > 0 && (
                       <div><b>Labor:</b> {Number(preview.labor.hours)} h on orders that name the employee were costed at {acct(preview.labor.applied)}; at the wages actually paid they cost {acct(preview.labor.actual)}. The {acct(preview.labor.variance)} difference is the labor rate variance.</div>
                     )}
@@ -240,7 +240,7 @@ function PeriodBody() {
                     )}
                   </div>
 
-                  <div className="text-[12px] uppercase tracking-[0.08em] text-[#7F8EA0] mt-4 mb-1" style={{ fontFamily: MONO }}>3 · Post it</div>
+                  <div className="text-[12px] uppercase tracking-[0.08em] text-[#475E75] mt-4 mb-1" style={{ fontFamily: MONO }}>3 · Post it</div>
                   <Label>Note (optional)</Label>
                   <input className="input" value={note} onChange={(e) => setNote(e.target.value)} placeholder="For your own records" />
                   <div className="flex gap-2 mt-3">
@@ -273,7 +273,7 @@ function PeriodBody() {
             <>
               <Panel title={`Statement of cost of goods manufactured · ${fromShown === toShown ? monthLabel(fromShown) : `${monthLabel(fromShown)} to ${monthLabel(toShown)}`}`}>
                 <Statement lines={cogm.lines} />
-                <div className="text-[11.5px] text-[#7F8EA0] mt-2 max-w-[820px]">
+                <div className="text-[11.5px] text-[#475E75] mt-2 max-w-[820px]">
                   Materials and the work-in-process balances come from the ledger (the account balances). Labor and overhead are what the confirmations added to the orders; the checks below show that the two sources agree.
                   Amounts in brackets are deductions.
                 </div>
@@ -300,7 +300,7 @@ function PeriodBody() {
 
               <Panel title="From finished goods to cost of goods sold">
                 <Statement lines={cogm.cogs} />
-                <div className="text-[11.5px] text-[#7F8EA0] mt-2 max-w-[820px]">
+                <div className="text-[11.5px] text-[#475E75] mt-2 max-w-[820px]">
                   What left finished goods is the cost of goods sold. Anything besides deliveries — scrapping from stock, count differences, by-products — shows on the “Other” line.
                 </div>
               </Panel>
@@ -331,7 +331,7 @@ function Statement({ lines }: { lines: StatementLine[] }) {
           {lines.map((l) => (
             <tr key={l.key} title={l.note}
               style={{ borderTop: l.kind === "line" ? undefined : "1px solid rgba(197,208,226,0.25)", fontWeight: l.kind === "line" ? 400 : 600, background: l.kind === "total" ? "rgba(242,177,60,0.08)" : undefined }}>
-              <td style={{ paddingLeft: l.kind === "line" ? 18 : 6 }}>{l.label}{l.note && <span className="text-[#7F8EA0] font-normal"> — {l.note}</span>}</td>
+              <td style={{ paddingLeft: l.kind === "line" ? 18 : 6 }}>{l.label}{l.note && <span className="text-[#475E75] font-normal"> — {l.note}</span>}</td>
               <td style={{ textAlign: "right", width: 150 }}>{acct(l.amount)}</td>
             </tr>
           ))}

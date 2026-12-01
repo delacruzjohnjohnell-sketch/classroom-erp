@@ -302,7 +302,7 @@ function PlanningBody() {
     { key: "no", label: "Requisition", value: (r) => r.document_number, width: 120 },
     { key: "item", label: "Item", value: (r) => itemName(r.item_id), width: 200 },
     { key: "qty", label: "Quantity", value: (r) => Number(r.qty), align: "right", width: 100, render: (r) => qtyText(r.qty) },
-    { key: "order", label: "Order by", value: (r) => r.order_by_date, width: 110, render: (r) => <span style={{ color: r.status === "OPEN" && r.order_by_date < today() ? "#FF6B7A" : undefined }}>{r.order_by_date}</span> },
+    { key: "order", label: "Order by", value: (r) => r.order_by_date, width: 110, render: (r) => <span style={{ color: r.status === "OPEN" && r.order_by_date < today() ? "#D23B45" : undefined }}>{r.order_by_date}</span> },
     { key: "need", label: "Needed on", value: (r) => r.need_date, width: 110 },
     { key: "late", label: "Late by", value: (r) => r.late_days, align: "right", width: 90, render: (r) => (r.late_days > 0 ? <Chip label={`${r.late_days} days`} tone="bad" /> : "—") },
     { key: "status", label: "Status", value: (r) => STATUS_TEXT[r.status] ?? r.status, filter: true, width: 120, render: (r) => <Chip label={STATUS_TEXT[r.status] ?? r.status} tone={STATUS_TONE[r.status] ?? "muted"} /> },
@@ -343,9 +343,9 @@ function PlanningBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Planning</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[780px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[780px]">
           Material requirements planning (MRP) looks at what customers have ordered, what you forecast, and what you already hold or have on order. It then tells you <b>what to make</b> (planned orders) and <b>what to buy</b> (purchase requisitions), and when to start so everything is ready on time.
           Nothing is ordered or started until you convert a suggestion.
           {readOnly && " You are looking at a student’s plan."}
@@ -354,7 +354,7 @@ function PlanningBody() {
 
       <Panel title="Run planning">
         {readOnly ? (
-          <div className="text-[12.5px] text-[#A3B1C2]">Only the student runs planning. {run ? runSummary(run) : "No run yet."}</div>
+          <div className="text-[12.5px] text-[#354A5F]">Only the student runs planning. {run ? runSummary(run) : "No run yet."}</div>
         ) : (
           <form onSubmit={runPlan}>
             <div className="grid gap-x-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", alignItems: "end" }}>
@@ -371,24 +371,24 @@ function PlanningBody() {
             </div>
             <div className="flex items-center gap-3 flex-wrap mt-4">
               <GoldBtn type="submit" disabled={busy}>{busy ? <Loader2 size={13} className="animate-spin" /> : <Layers size={13} />} Run planning</GoldBtn>
-              <span className="text-[12px] text-[#7F8EA0]">{cols} column{cols === 1 ? "" : "s"}. Suggestions nobody converted are replaced; orders you made by hand (firm) and everything already converted stay.</span>
+              <span className="text-[12px] text-[#475E75]">{cols} column{cols === 1 ? "" : "s"}. Suggestions nobody converted are replaced; orders you made by hand (firm) and everything already converted stay.</span>
             </div>
           </form>
         )}
-        {run && <div className="text-[12px] text-[#A3B1C2] mt-3">Latest run <b>{run.document_number}</b> · {runSummary(run)}{run.include_forecast ? "" : " · forecast left out"}</div>}
+        {run && <div className="text-[12px] text-[#354A5F] mt-3">Latest run <b>{run.document_number}</b> · {runSummary(run)}{run.include_forecast ? "" : " · forecast left out"}</div>}
       </Panel>
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
         <KpiCard icon={<ClipboardList size={14} />} label="Planned orders to review" value={openPlanned} accent="#F2B13C" />
         <KpiCard icon={<ShoppingCart size={14} />} label="Requisitions to buy" value={openReqs} accent="#5AA9FF" />
-        <KpiCard icon={<AlertTriangle size={14} />} label="Exceptions" value={excs.length} accent={excs.length ? "#FF6B7A" : "#22D3C5"} />
+        <KpiCard icon={<AlertTriangle size={14} />} label="Exceptions" value={excs.length} accent={excs.length ? "#D23B45" : "#22D3C5"} />
         <KpiCard icon={<CalendarRange size={14} />} label="Items planned" value={run?.items_planned ?? 0} />
       </div>
 
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => goTab(id)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#A3B1C2] border-transparent hover:text-ink"}`}>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
             {label}{id === "exceptions" && excs.length > 0 ? ` (${excs.length})` : id === "planned" && openPlanned > 0 ? ` (${openPlanned})` : id === "reqs" && openReqs > 0 ? ` (${openReqs})` : ""}
           </button>
         ))}
@@ -405,10 +405,10 @@ function PlanningBody() {
                       {planItems.map((i) => <option key={i.item_id} value={i.item_id}>{i.name}{flagged.has(i.item_id) ? "  ●" : ""}</option>)}
                     </select></div>
                   {chosen && (
-                    <div className="text-[12px] text-[#A3B1C2] pb-2.5">
+                    <div className="text-[12px] text-[#354A5F] pb-2.5">
                       {chosen.make_or_buy === "MAKE" ? "Made in-house" : "Bought"} · lead time {chosen.make_or_buy === "MAKE" ? chosen.production_lead_days : chosen.procurement_lead_days} days · {LOT_RULE_LABEL[chosen.lot_rule as LotRule] ?? chosen.lot_rule}
                       {Number(chosen.safety_stock) > 0 ? ` · safety stock ${qtyText(chosen.safety_stock)}` : ""}{Number(chosen.scrap_pct) > 0 ? ` · scrap ${qtyText(chosen.scrap_pct)}%` : ""}
-                      <div className="text-[11.5px] text-[#7F8EA0]">{LOT_RULE_HELP[chosen.lot_rule as LotRule] ?? ""} ● marks items with something to act on.</div>
+                      <div className="text-[11.5px] text-[#475E75]">{LOT_RULE_HELP[chosen.lot_rule as LotRule] ?? ""} ● marks items with something to act on.</div>
                     </div>
                   )}
                 </div>
@@ -423,7 +423,7 @@ function PlanningBody() {
               </Panel>
               <Panel title="Why is this being planned? What covers each need">
                 <ListReport listKey="mfg-plan-pegging" rows={pegs} columns={pegCols} rowKey={(r) => r.id} exportName="pegging" emptyText="No need is matched to supply for this item." />
-                <div className="text-[11.5px] text-[#7F8EA0] mt-2">Needs are matched to supply first come, first served: stock first, then orders already on the way, then the planned orders and requisitions.</div>
+                <div className="text-[11.5px] text-[#475E75] mt-2">Needs are matched to supply first come, first served: stock first, then orders already on the way, then the planned orders and requisitions.</div>
               </Panel>
             </>
           )}
@@ -432,13 +432,13 @@ function PlanningBody() {
 
       {tab === "exceptions" && (
         <Panel title="Exceptions — things that need a person to decide">
-          <div className="text-[12px] text-[#A3B1C2] mb-3 flex flex-wrap gap-x-5 gap-y-1">
+          <div className="text-[12px] text-[#354A5F] mb-3 flex flex-wrap gap-x-5 gap-y-1">
             {Object.keys(EXCEPTION_LABEL).map((k) => <span key={k}><b>{EXCEPTION_LABEL[k]}</b>: {EXCEPTION_HELP[k]}</span>)}
           </div>
           <ListReport listKey="mfg-plan-exceptions" rows={excs} columns={excCols} rowKey={(r) => r.id} exportName="planning-exceptions"
             onRowClick={(r) => { setItemId(r.item_id); goTab("grid"); }}
             emptyText={run ? "No exceptions. Every shortage can be covered in time." : "Run planning first."} />
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">Click a row to see that item’s planning grid.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">Click a row to see that item’s planning grid.</div>
         </Panel>
       )}
 
@@ -448,7 +448,7 @@ function PlanningBody() {
             bulkActions={!readOnly ? [{ label: "Make selected", onRun: makeSelected }] : undefined}
             toolbar={!readOnly ? <OutlineBtn type="button" onClick={() => setNewOrder({ item_id: makeItems[0]?.item_id ?? "", qty: "", start_date: today(), finish_date: addDays(today(), makeItems[0]?.production_lead_days ?? 0) })}>New planned order</OutlineBtn> : undefined}
             emptyText="No planned orders. Run planning; products that are short get a suggestion here." />
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">“Make it” turns a suggestion into a real production order with its components; tick several and choose “Make selected” to make them all at once (all or none). “Move” changes the dates and makes the order firm. A planned order you create yourself is <b>firm</b>: planning keeps it, counts it as supply and plans the components it needs.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">“Make it” turns a suggestion into a real production order with its components; tick several and choose “Make selected” to make them all at once (all or none). “Move” changes the dates and makes the order firm. A planned order you create yourself is <b>firm</b>: planning keeps it, counts it as supply and plans the components it needs.</div>
         </Panel>
       )}
 
@@ -457,7 +457,7 @@ function PlanningBody() {
           <ListReport listKey="mfg-purchase-reqs" rows={reqs} columns={reqCols} rowKey={(r) => r.id} exportName="purchase-requisitions"
             bulkActions={!readOnly ? [{ label: "Create purchase order…", onRun: (rows) => openPo(rows) }] : undefined}
             emptyText="No requisitions. Run planning; bought items that are short get a suggestion here." />
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">Tick the requisitions for one vendor and choose “Create purchase order…”. The purchase order then appears on the Purchasing page, where you receive the goods.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">Tick the requisitions for one vendor and choose “Create purchase order…”. The purchase order then appears on the Purchasing page, where you receive the goods.</div>
         </Panel>
       )}
 
@@ -468,7 +468,7 @@ function PlanningBody() {
       {tab === "gantt" && (
         <Panel title="Gantt — when each order runs">
           <GanttChart items={ganttItems} today={todayIso} onPick={(g) => setPickId(g.id)} />
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">Click a bar to see the order and move its dates. A moved planned order becomes firm, so the next planning run keeps it. Only production orders that have not started can be moved.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">Click a bar to see the order and move its dates. A moved planned order becomes firm, so the next planning run keeps it. Only production orders that have not started can be moved.</div>
         </Panel>
       )}
 
@@ -488,7 +488,7 @@ function PlanningBody() {
                   <div><GoldBtn type="submit" disabled={busy} className="mt-3.5">{busy ? <Loader2 size={13} className="animate-spin" /> : null} Save forecast</GoldBtn></div>
                 </div>
               </form>
-              <div className="text-[11.5px] text-[#7F8EA0] mt-2">A forecast is what you expect to sell in a month before anyone has ordered it. Sales orders due that month use the forecast up, so the same demand is never planned twice.</div>
+              <div className="text-[11.5px] text-[#475E75] mt-2">A forecast is what you expect to sell in a month before anyone has ordered it. Sales orders due that month use the forecast up, so the same demand is never planned twice.</div>
             </Panel>
           )}
           <Panel title="Forecasts">
@@ -509,7 +509,7 @@ function PlanningBody() {
               <div><Label>Start</Label><input className="input" type="date" value={newOrder.start_date} onChange={(e) => setNewOrder({ ...newOrder, start_date: e.target.value, finish_date: addDays(e.target.value, item(newOrder.item_id)?.production_lead_days ?? 0) })} /></div>
               <div><Label>Finish</Label><input className="input" type="date" value={newOrder.finish_date} onChange={(e) => setNewOrder({ ...newOrder, finish_date: e.target.value })} /></div>
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-3">The finish date is filled in from the item’s production lead time. The order is firm: the next planning run counts it as supply and plans its components.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-3">The finish date is filled in from the item’s production lead time. The order is firm: the next planning run counts it as supply and plans its components.</div>
             <div className="flex gap-2 justify-end mt-5">
               <OutlineBtn type="button" onClick={() => setNewOrder(null)} disabled={busy}>Cancel</OutlineBtn>
               <GoldBtn type="submit" disabled={busy}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Create</GoldBtn>
@@ -525,14 +525,14 @@ function PlanningBody() {
         const movable = isPlanned || (o !== null && ["CREATED", "PENDING_APPROVAL", "RELEASED"].includes(o.status));
         return (
           <Modal title={picked.label} onClose={() => setPickId(null)} wide>
-            <div className="text-[12.5px] text-[#A3B1C2]">{picked.detail} · {picked.start} to {picked.end}{picked.late ? " · late" : ""}</div>
+            <div className="text-[12.5px] text-[#354A5F]">{picked.detail} · {picked.start} to {picked.end}{picked.late ? " · late" : ""}</div>
             <div className="flex gap-2 flex-wrap mt-4">
               {isPlanned
                 ? !readOnly && <GoldBtn type="button" disabled={busy} onClick={async () => { await convertPlanned(planned.find((x) => x.id === realId)!); setPickId(null); }}>Make it now</GoldBtn>
                 : <Link href={`/mfg/production/${realId}`} className="text-[12.5px] font-semibold underline self-center">Open production order</Link>}
               {!readOnly && movable && <OutlineBtn type="button" onClick={() => { setMove({ kind: picked.kind, id: realId, start: picked.start, end: picked.end }); setPickId(null); }}>Move dates</OutlineBtn>}
             </div>
-            {!isPlanned && !movable && <div className="text-[11.5px] text-[#7F8EA0] mt-3">This order has already started, so its dates can no longer be moved.</div>}
+            {!isPlanned && !movable && <div className="text-[11.5px] text-[#475E75] mt-3">This order has already started, so its dates can no longer be moved.</div>}
           </Modal>
         );
       })()}
@@ -544,7 +544,7 @@ function PlanningBody() {
               <div><Label>Start</Label><input className="input" type="date" value={move.start} onChange={(e) => setMove({ ...move, start: e.target.value, end: move.end < e.target.value ? plusDays(e.target.value, 0) : move.end })} /></div>
               <div><Label>Finish</Label><input className="input" type="date" value={move.end} onChange={(e) => setMove({ ...move, end: e.target.value })} /></div>
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-3">{move.kind === "planned" ? "Moving a planned order makes it firm: the next planning run keeps these dates and plans its components from them." : "Only dates change. Nothing is posted."}</div>
+            <div className="text-[11.5px] text-[#475E75] mt-3">{move.kind === "planned" ? "Moving a planned order makes it firm: the next planning run keeps these dates and plans its components from them." : "Only dates change. Nothing is posted."}</div>
             <div className="flex gap-2 justify-end mt-5">
               <OutlineBtn type="button" onClick={() => setMove(null)} disabled={busy}>Cancel</OutlineBtn>
               <GoldBtn type="submit" disabled={busy}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Save</GoldBtn>
@@ -577,7 +577,7 @@ function PlanningBody() {
                 </tbody>
               </table>
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-3">Prices start from the item’s planned price or standard cost. Change them to what the vendor quoted. The purchase order is expected on the earliest date any line is needed.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-3">Prices start from the item’s planned price or standard cost. Change them to what the vendor quoted. The purchase order is expected on the earliest date any line is needed.</div>
             <div className="flex gap-2 justify-end mt-5">
               <OutlineBtn type="button" onClick={() => setPoFor(null)} disabled={busy}>Cancel</OutlineBtn>
               <GoldBtn type="submit" disabled={busy}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Create purchase order</GoldBtn>

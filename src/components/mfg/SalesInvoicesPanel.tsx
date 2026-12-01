@@ -40,12 +40,12 @@ export default function SalesInvoicesPanel({ reloadKey }: { reloadKey?: unknown 
     { key: "due", label: "Due", value: (r) => r.due_date ?? "", width: 105, defaultHidden: true },
     { key: "total", label: "Total", value: (r) => r.total, align: "right", width: 120, render: (r) => money(r.total) },
     { key: "status", label: "Status", value: (r) => STATUS[r.status]?.[0] ?? r.status, filter: true, width: 100, render: (r) => <Chip label={STATUS[r.status]?.[0] ?? r.status} tone={STATUS[r.status]?.[1] ?? "muted"} /> },
-    { key: "jv", label: "Journal voucher", value: () => "", width: 220, render: (r) => r.status === "draft" ? <span className="text-[11.5px] text-[#7F8EA0]">Posts when you post the invoice</span> : <span className="inline-flex gap-1 flex-wrap"><VoucherBadge sourceId={r.id} reloadKey={r.status} /></span> },
+    { key: "jv", label: "Journal voucher", value: () => "", width: 220, render: (r) => r.status === "draft" ? <span className="text-[11.5px] text-[#475E75]">Posts when you post the invoice</span> : <span className="inline-flex gap-1 flex-wrap"><VoucherBadge sourceId={r.id} reloadKey={r.status} /></span> },
   ];
 
   return (
     <Panel title="Sales invoices from deliveries">
-      <div className="text-[12px] text-[#7F8EA0] mb-2">Post a draft invoice on the Sales page. Its journal voucher appears here once it is posted; click the voucher number to see the debits, credits and sign-off.</div>
+      <div className="text-[12px] text-[#475E75] mb-2">Post a draft invoice on the Sales page. Its journal voucher appears here once it is posted; click the voucher number to see the debits, credits and sign-off.</div>
       <ListReport listKey="mfg-sales-invoices" rows={rows} columns={columns} rowKey={(r) => r.id} exportName="sales-invoices" emptyText="No invoice has been raised from a delivery yet." />
     </Panel>
   );

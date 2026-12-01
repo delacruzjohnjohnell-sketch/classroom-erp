@@ -51,16 +51,16 @@ const PRIMERS: Record<DeskKey, { steps: string[]; terms: { term: string; text: s
 export default function DeskPrimer({ desk }: { desk: DeskKey }) {
   const p = PRIMERS[desk];
   return (
-    <details className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#C8D3E0]">
+    <details className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#223548]">
       <summary className="cursor-pointer font-semibold select-none">How this desk works (read this first)</summary>
       <ol className="list-decimal pl-5 mt-3 flex flex-col gap-1">{p.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       {p.terms.map((t) => (
-        <div key={t.term} className="mt-3 rounded-md border-l-4 px-3 py-2" style={{ borderColor: "#6B4FD8", background: "rgba(107, 79, 216,0.08)" }}>
+        <div key={t.term} className="mt-3 rounded-md border px-3 py-2" style={{ borderColor: "rgba(107,79,216,0.45)", background: "rgba(107, 79, 216,0.08)" }}>
           <div className="font-semibold">What is {t.term}?</div>
-          <div className="text-[#A3B1C2] mt-0.5">{t.text}</div>
+          <div className="text-[#354A5F] mt-0.5">{t.text}</div>
         </div>
       ))}
-      <div className="mt-3 text-[12px] text-[#7F8EA0]"><b>Remember:</b> {p.rule}</div>
+      <div className="mt-3 text-[12px] text-[#475E75]"><b>Remember:</b> {p.rule}</div>
     </details>
   );
 }

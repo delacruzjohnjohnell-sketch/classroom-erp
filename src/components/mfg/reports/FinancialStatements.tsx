@@ -99,19 +99,19 @@ export default function FinancialStatements({ kind, company, preparedBy }: { kin
           </>
         ) : <div><Label>As at</Label><input className="input" type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} /></div>}
         {kind !== "trial" && kind !== "cashflow" && (
-          <label className="text-[12.5px] text-[#A3B1C2] flex items-center gap-2 pb-2.5"><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} />
+          <label className="text-[12.5px] text-[#354A5F] flex items-center gap-2 pb-2.5"><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} />
             {kind === "position" ? "Compare with the end of the previous month" : "Compare with the period just before"}</label>
         )}
       </div>
       {built && kind !== "income" && (
-        <div className="flex items-center gap-2 text-[12.5px] mb-2" style={{ color: built.ok ? "#22D3C5" : "#FF6B7A" }}>
+        <div className="flex items-center gap-2 text-[12.5px] mb-2" style={{ color: built.ok ? "#22D3C5" : "#D23B45" }}>
           {built.ok ? <CheckCircle2 size={14} /> : <AlertTriangle size={14} />} {built.ok ? built.okText : built.badText}
         </div>
       )}
       {built ? (
         <ReportSheet company={company} title={title} period={period} columns={built.columns} lines={built.lines} notes={notes} exportName={title.toLowerCase().replace(/\s+/g, "-")}
           csv={toCsvRows(built.lines, built.columns)} preparedBy={preparedBy} />
-      ) : <div className="py-10 text-center text-[13px] text-[#7F8EA0]">Loading…</div>}
+      ) : <div className="py-10 text-center text-[13px] text-[#475E75]">Loading…</div>}
     </div>
   );
 }

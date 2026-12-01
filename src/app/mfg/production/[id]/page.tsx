@@ -204,7 +204,7 @@ function OrderBody() {
           {canEdit && ["CONFIRMED", "DELIVERED"].includes(o.status) && <GoldBtn onClick={() => setSettleModal(true)} disabled={busy || waiting > 0.000001} title={waiting > 0.000001 ? "Receive the remaining good units into stock first" : undefined}>Settle order</GoldBtn>}
           {canEdit && o.status === "TECHNICALLY_COMPLETE" && <GoldBtn onClick={() => setDialog("close")} disabled={busy}>Close order</GoldBtn>}
           {canEdit && o.status === "TECHNICALLY_COMPLETE" && <OutlineBtn onClick={() => setReverseTarget({ kind: "settlement", id, label: "the settlement of this order" })} disabled={busy}>Undo settlement</OutlineBtn>}
-          {canEdit && ["CREATED", "PENDING_APPROVAL", "RELEASED"].includes(o.status) && wip === 0 && <OutlineBtn onClick={() => setDialog("cancel")} disabled={busy} style={{ color: "#FF6B7A", borderColor: "rgba(255,107,122,0.5)" }}>Cancel order</OutlineBtn>}
+          {canEdit && ["CREATED", "PENDING_APPROVAL", "RELEASED"].includes(o.status) && wip === 0 && <OutlineBtn onClick={() => setDialog("cancel")} disabled={busy} style={{ color: "#D23B45", borderColor: "rgba(255,107,122,0.5)" }}>Cancel order</OutlineBtn>}
         </div>
       </div>
       {o.status === "PENDING_APPROVAL" && <div className="text-[12.5px] px-3 py-2 rounded-md border border-[rgba(242,177,60,0.4)] bg-[rgba(242,177,60,0.08)]">This order costs more than your company&rsquo;s approval limit, so your teacher must approve it before material can be issued.</div>}
@@ -215,11 +215,11 @@ function OrderBody() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<span>#</span>} label="Planned" value={`${qtyText(o.qty_planned)} ${itemMaster?.base_uom ?? ""}`} />
         <KpiCard icon={<span>✓</span>} label="Good so far" value={qtyText(o.qty_good)} accent="#22D3C5" />
-        <KpiCard icon={<span>✗</span>} label="Scrap" value={qtyText(o.qty_scrap)} accent={Number(o.qty_scrap) > 0 ? "#FF6B7A" : undefined} />
+        <KpiCard icon={<span>✗</span>} label="Scrap" value={qtyText(o.qty_scrap)} accent={Number(o.qty_scrap) > 0 ? "#D23B45" : undefined} />
         <KpiCard icon={<span>▣</span>} label="In stock" value={qtyText(o.qty_received)} />
         <KpiCard icon={<span>₱</span>} label="In process now" value={money(wip)} accent="#F2B13C" />
       </div>
-      <div className="text-[12px] text-[#7F8EA0]">
+      <div className="text-[12px] text-[#475E75]">
         {o.costing_method === "STANDARD" ? `Standard costing: finished goods go into stock at ${unitMoney(o.std_unit_cost)} each (target for the order ${money(planned)}).` : "Actual costing: finished goods go into stock at what the order really cost."}
         {o.bom_snapshot?.bom ? ` Bill of materials ${o.bom_snapshot.bom}${o.bom_snapshot.version ? ` v${o.bom_snapshot.version}` : ""}.` : ""}
       </div>
@@ -234,10 +234,10 @@ function OrderBody() {
                 const short = a && Number(a.short) > 0;
                 return (
                   <tr key={c.id}>
-                    <td>{name(c.item_id)} <span className="text-[#7F8EA0]">({uom(c.item_id)})</span></td>
+                    <td>{name(c.item_id)} <span className="text-[#475E75]">({uom(c.item_id)})</span></td>
                     <td style={{ textAlign: "right" }}>{qtyText(c.qty_required)}</td>
                     <td style={{ textAlign: "right" }}>{qtyText(c.qty_issued)}</td>
-                    <td style={{ textAlign: "right", color: short ? "#FF6B7A" : undefined }}>{qtyText(a?.on_hand ?? 0)}{Number(a?.reserved_by_others) > 0 ? <span className="text-[#7F8EA0]" title="Promised to other released orders"> ({qtyText(a.reserved_by_others)} reserved elsewhere)</span> : null}{short ? ` (short ${qtyText(a.short)})` : ""}</td>
+                    <td style={{ textAlign: "right", color: short ? "#D23B45" : undefined }}>{qtyText(a?.on_hand ?? 0)}{Number(a?.reserved_by_others) > 0 ? <span className="text-[#475E75]" title="Promised to other released orders"> ({qtyText(a.reserved_by_others)} reserved elsewhere)</span> : null}{short ? ` (short ${qtyText(a.short)})` : ""}</td>
                     <td>
                       <input type="checkbox" checked={c.backflush} disabled={!canEdit || !["CREATED", "PENDING_APPROVAL", "RELEASED"].includes(o.status) || busy} aria-label={`Backflush ${name(c.item_id)}`}
                         onChange={(e) => run(() => supabase.rpc("mfg_set_component_backflush", { p_order: id, p_component: c.id, p_flag: e.target.checked }), "Saved.")} />
@@ -255,7 +255,7 @@ function OrderBody() {
             <GoldBtn onClick={issue} disabled={busy}>Issue material to the order</GoldBtn>
           </div>
         )}
-        <div className="text-[11.5px] text-[#7F8EA0] mt-3">Material is taken from the store at the item&rsquo;s {o.costing_method === "STANDARD" ? "standard" : "average"} cost, earliest-expiry lot first. You may issue more than the bill of materials calls for; the extra shows up as a variance. Backflushed components are issued automatically when the last operation is confirmed.</div>
+        <div className="text-[11.5px] text-[#475E75] mt-3">Material is taken from the store at the item&rsquo;s {o.costing_method === "STANDARD" ? "standard" : "average"} cost, earliest-expiry lot first. You may issue more than the bill of materials calls for; the extra shows up as a variance. Backflushed components are issued automatically when the last operation is confirmed.</div>
       </Panel>
 
       <Panel title="Operations">
@@ -307,14 +307,14 @@ function OrderBody() {
                   <div className="text-[13px]">{ELEMENT_LABEL[e]}</div>
                   <div className="h-2.5 rounded-full bg-[#1B2634] overflow-hidden"><div className="h-full rounded-full bg-teal" style={{ width: `${percentOf(byElement.get(e) ?? 0, total)}%` }} /></div>
                   <div className="text-right text-[13px]" style={{ fontVariantNumeric: "tabular-nums" }}>{money(byElement.get(e))}</div>
-                  <div className="text-right text-[12px] text-[#A3B1C2]">{percentOf(byElement.get(e) ?? 0, total)}%</div>
+                  <div className="text-right text-[12px] text-[#354A5F]">{percentOf(byElement.get(e) ?? 0, total)}%</div>
                 </div>
               );
             })}
             <div className="text-[13px] border-t border-hairline pt-2 mt-1">Put into work in process: <b>{money(Array.from(byElement.entries()).filter(([k]) => k !== "RELIEF").reduce((s, [, v]) => s + v, 0))}</b>
               {byElement.get("RELIEF") ? <> · moved to finished goods: <b>{money(-(byElement.get("RELIEF") ?? 0))}</b></> : null} · still in process: <b className="text-gold">{money(wip)}</b></div>
             {(o.status === "DELIVERED" || o.status === "CONFIRMED") && Math.abs(wip) >= 0.01 && (
-              <div className="text-[12px] text-[#A3B1C2]">The {money(wip)} still in process is the difference between what the order really cost and what the good units were credited at. <b>Settle the order</b> to write it off to the variance accounts.</div>
+              <div className="text-[12px] text-[#354A5F]">The {money(wip)} still in process is the difference between what the order really cost and what the good units were credited at. <b>Settle the order</b> to write it off to the variance accounts.</div>
             )}
           </div>
         )}
@@ -332,7 +332,7 @@ function OrderBody() {
                   const left = remaining(Number(x.qty_planned), Number(x.qty_received));
                   return (
                     <tr key={x.id}>
-                      <td>{name(x.item_id)} <span className="text-[#7F8EA0]">({uom(x.item_id)})</span></td>
+                      <td>{name(x.item_id)} <span className="text-[#475E75]">({uom(x.item_id)})</span></td>
                       <td>{x.kind === "COPRODUCT" ? "Co-product" : "By-product"}</td>
                       <td style={{ textAlign: "right" }}>{qtyText(x.cost_share_pct)}%</td>
                       <td style={{ textAlign: "right" }}>{qtyText(x.qty_planned)}</td>
@@ -352,7 +352,7 @@ function OrderBody() {
             </table>
           </div>
           {canEdit && ["PARTIALLY_CONFIRMED", "CONFIRMED", "DELIVERED"].includes(o.status) && <div className="flex items-end gap-3 mt-3"><div><Label>Date</Label><input className="input" type="date" style={{ width: 160 }} value={outDate} onChange={(e) => setOutDate(e.target.value)} /></div></div>}
-          <div className="text-[11.5px] text-[#7F8EA0] mt-3">A co-product takes its share of the order&rsquo;s cost when it goes into stock; a by-product with no share goes in at no cost. Whatever cost is never received is written off when the order is settled.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-3">A co-product takes its share of the order&rsquo;s cost when it goes into stock; a by-product with no share goes in at no cost. Whatever cost is never received is written off when the order is settled.</div>
         </Panel>
       )}
 
@@ -372,7 +372,7 @@ function OrderBody() {
                   return rows.map((r) => (
                     <tr key={r.key}>
                       <td>{r.no}</td><td>{r.what}</td><td>{r.date}</td>
-                      <td className="text-[#A3B1C2]">{r.detail}{r.done ? " · reversed" : ""}</td>
+                      <td className="text-[#354A5F]">{r.detail}{r.done ? " · reversed" : ""}</td>
                       <td style={{ textAlign: "right" }}>{canEdit && r.can && !["TECHNICALLY_COMPLETE", "CLOSED", "CANCELLED"].includes(o.status) && <OutlineBtn type="button" onClick={() => setReverseTarget(r.t)} disabled={busy}>Reverse</OutlineBtn>}</td>
                     </tr>
                   ));
@@ -380,7 +380,7 @@ function OrderBody() {
               </tbody>
             </table>
           </div>
-          <div className="text-[11.5px] text-[#7F8EA0] mt-3">Posted documents are never edited. A mistake is undone with a reversal that posts the opposite stock movement and journal entry. Reversing a confirmation also reverses the materials it backflushed.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-3">Posted documents are never edited. A mistake is undone with a reversal that posts the opposite stock movement and journal entry. Reversing a confirmation also reverses the materials it backflushed.</div>
         </Panel>
       )}
 
@@ -412,7 +412,7 @@ function OrderBody() {
               <div><Label>Date</Label><input className="input" type="date" value={cf.posting_date} onChange={(e) => setCf({ ...cf, posting_date: e.target.value })} /></div>
               {(ops.length === 0 || Number(cf.op_no) === lastOp) && <label className="flex items-center gap-2 text-[13px] pb-2.5"><input type="checkbox" checked={cf.is_final} onChange={(e) => setCf({ ...cf, is_final: e.target.checked })} /> This is the final confirmation</label>}
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">Hours are charged at the work center&rsquo;s planned rates, and overhead is added from the costing sheet. Good units are counted at the last operation. After the final confirmation no more production can be confirmed.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">Hours are charged at the work center&rsquo;s planned rates, and overhead is added from the costing sheet. Good units are counted at the last operation. After the final confirmation no more production can be confirmed.</div>
             <div className="flex gap-2 justify-end mt-5">
               <OutlineBtn type="button" onClick={() => setConfirmModal(false)} disabled={busy}>Cancel</OutlineBtn>
               <GoldBtn type="submit" disabled={busy}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Post confirmation</GoldBtn>
@@ -424,8 +424,8 @@ function OrderBody() {
       {settleModal && (
         <Modal title="Settle this order" onClose={() => setSettleModal(false)}>
           <form onSubmit={settle}>
-            <div className="text-[13px] text-[#C9D4E0]">Settling writes whatever is left in work in process ({money(wip)}) off to the variance accounts, so the order ends with nothing in process. See the variance table on this page for where it goes.</div>
-            <div className="text-[12px] text-[#7F8EA0] mt-1">After settling, no more material or hours can be posted. You can undo the settlement until the order is closed.</div>
+            <div className="text-[13px] text-[#223548]">Settling writes whatever is left in work in process ({money(wip)}) off to the variance accounts, so the order ends with nothing in process. See the variance table on this page for where it goes.</div>
+            <div className="text-[12px] text-[#475E75] mt-1">After settling, no more material or hours can be posted. You can undo the settlement until the order is closed.</div>
             <Label>Settlement date</Label>
             <input className="input" type="date" value={settleDate} onChange={(e) => setSettleDate(e.target.value)} />
             <div className="flex gap-2 justify-end mt-5">

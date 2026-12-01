@@ -49,15 +49,15 @@ function MasterBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Master data</h1>
-        {readOnly && <div className="text-[12px] text-[#7F8EA0] mt-1">You are looking at a student&rsquo;s master data. Only the student can change it.</div>}
+        {readOnly && <div className="text-[12px] text-[#475E75] mt-1">You are looking at a student&rsquo;s master data. Only the student can change it.</div>}
       </div>
 
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map((t) => (
           <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => router.replace(`/mfg/master?tab=${t.id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === t.id ? "text-gold border-[#F2B13C]" : "text-[#A3B1C2] border-transparent hover:text-ink"}`}>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === t.id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
             {t.label}
           </button>
         ))}

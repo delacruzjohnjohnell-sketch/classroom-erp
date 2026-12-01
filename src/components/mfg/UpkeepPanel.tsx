@@ -110,7 +110,7 @@ export default function UpkeepPanel({ readOnly }: { readOnly: boolean }) {
   return (
     <>
       <Panel title="Machines: use, idle time and upkeep">
-        <div className="text-[12px] text-[#7F8EA0] mb-3">
+        <div className="text-[12px] text-[#475E75] mb-3">
           Hours come from the confirmations you post on the shop floor. A <b>preventive service</b> starts the count of machine hours again; a <b>repair</b> is recorded but does not. Link a work centre to one of your
           fixed assets to see what the machine cost, what has been depreciated, and what it is worth in the books. Recording a service is a record only — pay the mechanic through Finance as usual.
         </div>
@@ -133,7 +133,7 @@ export default function UpkeepPanel({ readOnly }: { readOnly: boolean }) {
               <option value="">None</option>
               {assets.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
             </select>
-            {assets.length === 0 && <div className="text-[11.5px] text-[#7F8EA0] mt-1">You have no fixed assets yet. Add the machine under Fixed Assets first.</div>}
+            {assets.length === 0 && <div className="text-[11.5px] text-[#475E75] mt-1">You have no fixed assets yet. Add the machine under Fixed Assets first.</div>}
             <Label>Service every (machine hours, optional)</Label>
             <input className="input" type="number" min={0} step="any" value={planForm.interval} onChange={(e) => setPlanForm({ ...planForm, interval: e.target.value })} placeholder="e.g. 200" />
             <div className="flex gap-2 justify-end mt-5">

@@ -9,15 +9,15 @@ import { toast } from "@/lib/toast";
 import { roleLabel } from "@/lib/mfgTeams";
 import { majorErrors, netIncome, runMfgPracticeChecks, summarizeMfg, type MfgPracticeSet, type MfgSnapshot } from "@/lib/mfgPracticeCheck";
 
-const TEAL = "#22D3C5", RED = "#FF6B7A";
+const TEAL = "#22D3C5", RED = "#D23B45";
 
 function Row({ r }: { r: CheckResult }) {
   return (
     <div className="flex gap-2.5 py-2 border-b border-hairline text-[12.5px]">
       {r.pass ? <CheckCircle2 size={15} color={TEAL} className="mt-0.5 shrink-0" /> : <XCircle size={15} color={RED} className="mt-0.5 shrink-0" />}
       <div className="min-w-0">
-        <div className="font-semibold">{r.label}{r.extra && <span className="ml-2 font-normal text-[#A3B1C2]">(extra account, not scored)</span>}</div>
-        <div className="text-[#A3B1C2] break-words">Expected {r.expected}<br />Found {r.actual}</div>
+        <div className="font-semibold">{r.label}{r.extra && <span className="ml-2 font-normal text-[#354A5F]">(extra account, not scored)</span>}</div>
+        <div className="text-[#354A5F] break-words">Expected {r.expected}<br />Found {r.actual}</div>
         {r.hint && <div className="mt-1" style={{ color: RED }}>{r.hint}</div>}
       </div>
     </div>
@@ -140,11 +140,11 @@ export default function MfgPracticeCheckModal({ tenant, onClose }: { tenant: { i
 
   return (
     <Modal title={`Practice set check — ${tenant.name}`} onClose={onClose} wide>
-      <label className="block text-[11px] font-bold uppercase tracking-wide text-[#7F8EA0] mt-3 mb-1" htmlFor="mfg-practice-set-select">Practice set</label>
+      <label className="block text-[11px] font-bold uppercase tracking-wide text-[#475E75] mt-3 mb-1" htmlFor="mfg-practice-set-select">Practice set</label>
       <select id="mfg-practice-set-select" className="input" value={setId} onChange={(e) => { setPracticeSet(null); setSetId(e.target.value); setShowPassed(false); }}>
         {sets.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
       </select>
-      <div className="text-[12px] text-[#A3B1C2] mt-1.5">{practiceSet?.summary}</div>
+      <div className="text-[12px] text-[#354A5F] mt-1.5">{practiceSet?.summary}</div>
 
       {!results && !error && <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={20} color={TEAL} /></div>}
       {error && <div className="mt-3 text-[13px]" style={{ color: RED }}>{error}</div>}
@@ -152,7 +152,7 @@ export default function MfgPracticeCheckModal({ tenant, onClose }: { tenant: { i
         <>
           <div className="mt-4 mb-3 flex items-baseline gap-3 flex-wrap">
             <div className="text-[22px] font-bold" style={{ color: s.failed === 0 ? TEAL : RED }}>{s.passed} / {s.total}</div>
-            <div className="text-[12.5px] text-[#A3B1C2]">checks passed · {net >= 0 ? "net profit" : "net loss"} so far</div>
+            <div className="text-[12.5px] text-[#354A5F]">checks passed · {net >= 0 ? "net profit" : "net loss"} so far</div>
           </div>
           {s.failed === 0 && <div className="text-[13px] mb-2" style={{ color: TEAL }}>Everything matches the practice set.</div>}
 
@@ -162,18 +162,18 @@ export default function MfgPracticeCheckModal({ tenant, onClose }: { tenant: { i
               {major.major.map((m, i) => (
                 <div key={m.group} className="py-2 border-b border-hairline last:border-b-0 text-[12.5px]">
                   <div className="font-semibold">{i + 1}. {m.group}: {m.label}</div>
-                  <div className="text-[#A3B1C2] break-words">Expected {m.expected}<br />Found {m.actual}</div>
+                  <div className="text-[#354A5F] break-words">Expected {m.expected}<br />Found {m.actual}</div>
                   {m.hint && <div className="mt-1" style={{ color: RED }}>{m.hint}</div>}
-                  {m.more > 0 && <div className="mt-1 text-[#A3B1C2]">{m.more} more in this area.</div>}
+                  {m.more > 0 && <div className="mt-1 text-[#354A5F]">{m.more} more in this area.</div>}
                 </div>
               ))}
-              {major.knockOn > 0 && <div className="mt-2 text-[12px] text-[#A3B1C2]">{major.knockOn} stock or ledger line{major.knockOn === 1 ? "" : "s"} below will most likely fix themselves once these are right.</div>}
+              {major.knockOn > 0 && <div className="mt-2 text-[12px] text-[#354A5F]">{major.knockOn} stock or ledger line{major.knockOn === 1 ? "" : "s"} below will most likely fix themselves once these are right.</div>}
             </div>
           )}
 
           {grouped(failed).map(({ group, rows }) => (
             <div key={group} className="mb-3">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[#7F8EA0] mb-1">Needs attention · {group}</div>
+              <div className="text-[11px] font-bold uppercase tracking-wide text-[#475E75] mb-1">Needs attention · {group}</div>
               {rows.map((r) => <Row key={r.group + r.label} r={r} />)}
             </div>
           ))}
@@ -185,25 +185,25 @@ export default function MfgPracticeCheckModal({ tenant, onClose }: { tenant: { i
           )}
           {showPassed && grouped(passed).map(({ group, rows }) => (
             <div key={group} className="mt-3">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[#7F8EA0] mb-1">{group}</div>
+              <div className="text-[11px] font-bold uppercase tracking-wide text-[#475E75] mb-1">{group}</div>
               {rows.map((r) => <Row key={r.group + r.label} r={r} />)}
             </div>
           ))}
           {card.length > 0 && (
             <div className="mt-5 pt-4 border-t border-hairline">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[#7F8EA0] mb-2">Who posted what (team company)</div>
+              <div className="text-[11px] font-bold uppercase tracking-wide text-[#475E75] mb-2">Who posted what (team company)</div>
               {card.map((m) => (
                 <div key={m.user_id} className="mb-2 text-[12.5px]">
-                  <b>{m.full_name}</b> <span className="text-[#A3B1C2]">· {m.roles.length ? m.roles.map(roleLabel).join(", ") : "no role"}</span>
-                  <div className="text-[#A3B1C2]">{Object.keys(m.counts).length ? Object.entries(m.counts).map(([k, n]) => `${k} ${n}`).join(" · ") : "nothing posted yet"}</div>
+                  <b>{m.full_name}</b> <span className="text-[#354A5F]">· {m.roles.length ? m.roles.map(roleLabel).join(", ") : "no role"}</span>
+                  <div className="text-[#354A5F]">{Object.keys(m.counts).length ? Object.entries(m.counts).map(([k, n]) => `${k} ${n}`).join(" · ") : "nothing posted yet"}</div>
                 </div>
               ))}
             </div>
           )}
           {checkedAt !== undefined && (
             <div className="mt-5 pt-4 border-t border-hairline">
-              <div className="text-[11px] font-bold uppercase tracking-wide text-[#7F8EA0] mb-2">Checked and locked</div>
-              <div className="text-[12.5px] text-[#A3B1C2] mb-2">
+              <div className="text-[11px] font-bold uppercase tracking-wide text-[#475E75] mb-2">Checked and locked</div>
+              <div className="text-[12.5px] text-[#354A5F] mb-2">
                 {checkedAt
                   ? `Checked on ${new Date(checkedAt).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })}. The student(s) can look at everything but cannot change anything.`
                   : "When you mark this company checked, it is locked for its student(s) and the answer key is released to them. You can mark it unchecked to let them edit again."}
@@ -213,8 +213,8 @@ export default function MfgPracticeCheckModal({ tenant, onClose }: { tenant: { i
             </div>
           )}
           <div className="mt-5 pt-4 border-t border-hairline">
-            <div className="text-[11px] font-bold uppercase tracking-wide text-[#7F8EA0] mb-2">Answer key for students</div>
-            <div className="text-[12.5px] text-[#A3B1C2] mb-2">
+            <div className="text-[11px] font-bold uppercase tracking-wide text-[#475E75] mb-2">Answer key for students</div>
+            <div className="text-[12.5px] text-[#354A5F] mb-2">
               Students see nothing until you release it. Then they can open the answer key as a separate read-only company and compare it with their own.
             </div>
             <div className="flex gap-2 flex-wrap items-center">
@@ -224,7 +224,7 @@ export default function MfgPracticeCheckModal({ tenant, onClose }: { tenant: { i
               )}
               <button disabled={relBusy || !rel} onClick={() => release("class", !rel?.class)} className="rounded-md px-3 py-2 text-xs font-semibold border border-hairline disabled:opacity-50"
                 style={{ color: TEAL }}>{rel?.class ? "Take the key back from the whole class" : "Release the key to the whole class"}</button>
-              {rel && <span className="text-[12px] text-[#A3B1C2]">{rel.class ? "Released to the whole class." : rel.owner ? "Released to this company's student(s)." : "Not released."}</span>}
+              {rel && <span className="text-[12px] text-[#354A5F]">{rel.class ? "Released to the whole class." : rel.owner ? "Released to this company's student(s)." : "Not released."}</span>}
             </div>
           </div>
         </>

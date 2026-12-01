@@ -19,7 +19,7 @@ const LINES: Line[] = [
 /** The time-phased picture of one item: one column per time bucket, read top to bottom. */
 export default function PlanGrid({ rows, bucketDays, uom }: { rows: GridRow[]; bucketDays: number; uom: string }) {
   const sorted = [...rows].sort((a, b) => a.bucket_no - b.bucket_no);
-  if (sorted.length === 0) return <div className="text-[12.5px] text-[#7F8EA0] py-4">This item had nothing to plan in the latest run: no demand, no safety stock and nothing on order.</div>;
+  if (sorted.length === 0) return <div className="text-[12.5px] text-[#475E75] py-4">This item had nothing to plan in the latest run: no demand, no safety stock and nothing on order.</div>;
   const opening = Number(sorted[0].projected_start);
   return (
     <div className="overflow-x-auto" role="region" aria-label="Planning grid" tabIndex={0}>
@@ -40,7 +40,7 @@ export default function PlanGrid({ rows, bucketDays, uom }: { rows: GridRow[]; b
                 const v = l.get(r);
                 const strong = l.tone === "plan" && v > 0;
                 return (
-                  <td key={r.bucket_no} style={{ textAlign: "right", fontWeight: strong || l.tone === "stock" ? 600 : 400, color: strong ? "#F2B13C" : v === 0 && l.tone !== "stock" ? "#7F8EA0" : undefined }}>
+                  <td key={r.bucket_no} style={{ textAlign: "right", fontWeight: strong || l.tone === "stock" ? 600 : 400, color: strong ? "#F2B13C" : v === 0 && l.tone !== "stock" ? "#475E75" : undefined }}>
                     {v === 0 && l.tone !== "stock" ? "–" : qtyText(v)}
                   </td>
                 );
@@ -49,7 +49,7 @@ export default function PlanGrid({ rows, bucketDays, uom }: { rows: GridRow[]; b
           ))}
         </tbody>
       </table>
-      <div className="text-[11.5px] text-[#7F8EA0] mt-2">
+      <div className="text-[11.5px] text-[#475E75] mt-2">
         Read each column from the top: what is needed, what is already coming, what stock is left, and what the plan had to add. Stock is never allowed to fall below the safety stock.
       </div>
     </div>

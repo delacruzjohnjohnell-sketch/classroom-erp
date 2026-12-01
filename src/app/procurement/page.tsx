@@ -117,8 +117,8 @@ function ProcurementBody() {
   const docButtons = (kind: DocKind, row: any) => canChange(kind, row.status)
     && !(kind === "po" && receipts.some((r) => r.purchase_order_id === row.id)) && (
     <>
-      <button onClick={() => setEditingDoc({ kind, row })} className="text-[#7F8EA0]" title="Edit"><Pencil size={13} /></button>
-      <button onClick={() => setDeletingDoc({ kind, row })} style={{ color: "#FF6B7A" }} title="Delete"><Trash2 size={13} /></button>
+      <button onClick={() => setEditingDoc({ kind, row })} className="text-[#475E75]" title="Edit"><Pencil size={13} /></button>
+      <button onClick={() => setDeletingDoc({ kind, row })} style={{ color: "#D23B45" }} title="Delete"><Trash2 size={13} /></button>
     </>
   );
 
@@ -148,7 +148,7 @@ function ProcurementBody() {
       <div className="flex gap-1 flex-wrap">
         {TABS.map((t) => (
           <button key={t.key} onClick={() => { setTab(t.key); setQ(""); }}
-            className={`text-[13px] font-semibold px-3 py-1.5 rounded-md ${tab === t.key ? "bg-panel border border-hairline" : "text-[#7F8EA0]"}`}>
+            className={`text-[13px] font-semibold px-3 py-1.5 rounded-md ${tab === t.key ? "bg-panel border border-hairline" : "text-[#475E75]"}`}>
             {t.label}
           </button>
         ))}
@@ -156,14 +156,14 @@ function ProcurementBody() {
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
         <KpiCard icon={<Truck size={16} />} label="Vendors" value={vendors.length} />
-        <KpiCard icon={<Receipt size={16} />} label="Owed (A/P)" value={money(totalOwed)} accent={totalOwed > 0 ? "#FF6B7A" : TEAL} />
+        <KpiCard icon={<Receipt size={16} />} label="Owed (A/P)" value={money(totalOwed)} accent={totalOwed > 0 ? "#D23B45" : TEAL} />
         <KpiCard icon={<Package size={16} />} label="Bills" value={bills.length} />
-        <KpiCard icon={<Receipt size={16} />} label="Pending approval" value={pendingCount} accent={pendingCount > 0 ? "#FF6B7A" : TEAL} />
+        <KpiCard icon={<Receipt size={16} />} label="Pending approval" value={pendingCount} accent={pendingCount > 0 ? "#D23B45" : TEAL} />
       </div>
 
       {tab === "bills" && (
         <Panel title="Approval threshold">
-          <div className="flex items-center gap-3 flex-wrap text-[12.5px] text-[#A3B1C2]">
+          <div className="flex items-center gap-3 flex-wrap text-[12.5px] text-[#354A5F]">
             <span>Invoices and bills over this amount need a teacher&apos;s approval before they post. Leave blank for no limit.</span>
             <input className="input" type="number" style={{ width: 160 }} defaultValue={threshold ?? ""} placeholder="e.g. 50000"
               onBlur={async (e) => {
@@ -192,8 +192,8 @@ function ProcurementBody() {
                   <tr key={v.id}>
                     <td>{v.name}</td><td>{v.contact}</td>
                     <td className="text-right whitespace-nowrap">
-                      <button onClick={() => setEditingVendor(v)} className="text-[#7F8EA0] mr-2" title="Edit vendor"><Pencil size={13} /></button>
-                      <button onClick={() => requestDeleteVendor(v)} style={{ color: "#FF6B7A" }} title="Delete vendor"><Trash2 size={13} /></button>
+                      <button onClick={() => setEditingVendor(v)} className="text-[#475E75] mr-2" title="Edit vendor"><Pencil size={13} /></button>
+                      <button onClick={() => requestDeleteVendor(v)} style={{ color: "#D23B45" }} title="Delete vendor"><Trash2 size={13} /></button>
                     </td>
                   </tr>
                 ))}</tbody>
@@ -286,10 +286,10 @@ function ProcurementBody() {
                           {b.status === "draft" && <TinyBtn onClick={() => setPostingBill(b)}><Check size={12} /> Mark received</TinyBtn>}
                           {docButtons("bill", b)}
                           {b.status === "pending_approval" && profile?.role === "teacher" && <TinyBtn onClick={() => setPostingBill(b)}><Check size={12} /> Approve</TinyBtn>}
-                          {b.status === "pending_approval" && profile?.role !== "teacher" && <span className="text-[11px] text-[#7F8EA0]">Awaiting teacher approval</span>}
+                          {b.status === "pending_approval" && profile?.role !== "teacher" && <span className="text-[11px] text-[#475E75]">Awaiting teacher approval</span>}
                           {b.status === "received" && <TinyBtn onClick={() => setOpenBill(b)}>Details</TinyBtn>}
                           {b.status === "received" && (
-                            <button onClick={() => setVoidingBill(b)} className="text-[11px] text-[#7F8EA0] hover:text-red">Void</button>
+                            <button onClick={() => setVoidingBill(b)} className="text-[11px] text-[#475E75] hover:text-red">Void</button>
                           )}
                         </td>
                       </tr>
@@ -467,7 +467,7 @@ function ReceiptForm({ order, onClose, onSaved }: { order: any; onClose: () => v
       setSubmitting(false);
       if (ok(linesRes)) { onClose(); onSaved(); }
     }}>
-      <div className="text-[12.5px] text-[#A3B1C2] mb-2">Confirm quantities actually received — edit if this is a partial delivery.</div>
+      <div className="text-[12.5px] text-[#354A5F] mb-2">Confirm quantities actually received — edit if this is a partial delivery.</div>
       <Label>Date received</Label>
       <input className="input mb-2" type="date" value={receiptDate} onChange={(e) => setReceiptDate(e.target.value)} required />
       {lines.map((l, i) => (
@@ -510,7 +510,7 @@ function BillDetail({ bill, paid, onPaid, onDueSaved }: { bill: any; paid: numbe
   const balance = Math.max(0, bill.total - paid);
   return (
     <div>
-      <div className="text-[13px] text-[#A3B1C2] mb-3">
+      <div className="text-[13px] text-[#354A5F] mb-3">
         {bill.tax_amount > 0 && <>Subtotal {money(bill.total - bill.tax_amount)} · Tax ({bill.tax_rate}%) {money(bill.tax_amount)} · </>}
         Total {money(bill.total)} · Paid {money(paid)} · Due {bill.due_date || "on receipt"}
       </div>

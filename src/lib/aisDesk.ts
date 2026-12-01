@@ -16,7 +16,7 @@ export const STATUS_TONE: Record<InboxRow["status"], string> = { PENDING: "#F2B1
 
 /** How a row of the inbox is worded: a document nobody decided before the phase closed reads "Not decided", not "Held". */
 export function statusText(r: Pick<InboxRow, "status" | "was_decided">): { label: string; tone: string } {
-  if (r.status === "HELD" && r.was_decided === false) return { label: "Not decided", tone: "#7F8EA0" };
+  if (r.status === "HELD" && r.was_decided === false) return { label: "Not decided", tone: "#475E75" };
   return { label: STATUS_LABEL[r.status], tone: STATUS_TONE[r.status] };
 }
 

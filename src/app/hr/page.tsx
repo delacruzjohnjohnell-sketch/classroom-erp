@@ -18,7 +18,7 @@ import DatePromptDialog from "@/components/DatePrompt";
 import { countReferences } from "@/lib/references";
 import { computePayrollForPeriod, computeHourlyPayrollForPeriod, computePayrollForGross, getPeriodDateRange, type PayrollBreakdown, type PayPeriod } from "@/lib/philippinePayroll";
 
-const TEAL = "#22D3C5", RED = "#FF6B7A";
+const TEAL = "#22D3C5", RED = "#D23B45";
 const TABS = [
   { key: "employees", label: "Employees" },
   { key: "time", label: "Time & Attendance" },
@@ -141,7 +141,7 @@ function HrBody() {
       <div className="flex gap-1 flex-wrap">
         {TABS.map((t) => (
           <button key={t.key} onClick={() => setTab(t.key)}
-            className={`text-[13px] font-semibold px-3 py-1.5 rounded-md ${tab === t.key ? "bg-panel border border-hairline" : "text-[#7F8EA0]"}`}>
+            className={`text-[13px] font-semibold px-3 py-1.5 rounded-md ${tab === t.key ? "bg-panel border border-hairline" : "text-[#475E75]"}`}>
             {t.label}
           </button>
         ))}
@@ -173,7 +173,7 @@ function HrBody() {
                       {e.pay_type === "hourly" ? `${money(e.hourly_rate || 0)}/hr` : money(e.salary)}
                     </td>
                     <td className="text-right whitespace-nowrap">
-                      <button onClick={() => setEditingEmployee(e)} className="text-[#7F8EA0] mr-2" title="Edit employee"><Pencil size={13} /></button>
+                      <button onClick={() => setEditingEmployee(e)} className="text-[#475E75] mr-2" title="Edit employee"><Pencil size={13} /></button>
                       <button onClick={() => requestDeleteEmployee(e)} style={{ color: RED }} title="Delete employee"><Trash2 size={13} /></button>
                     </td>
                   </tr>
@@ -188,7 +188,7 @@ function HrBody() {
         <>
           <div className="flex gap-2"><GoldBtn onClick={() => setModal("time")} disabled={employees.length === 0}><Plus size={14} /> Log hours</GoldBtn></div>
           <Panel title="Time entries">
-            <div className="text-[12px] text-[#7F8EA0] mb-3">
+            <div className="text-[12px] text-[#475E75] mb-3">
               Wired into pay for <strong>hourly</strong> employees — their gross pay each run comes directly from hours logged here.
               Monthly-salaried employees&rsquo; pay stays fixed regardless of logged hours (their entries are attendance records only).
             </div>
@@ -223,10 +223,10 @@ function HrBody() {
                         {l.status === "pending" && profile?.role === "teacher" && (
                           <div className="flex gap-1.5">
                             <TinyBtn onClick={() => setLeaveStatus(l.id, "approved")}><Check size={12} /> Approve</TinyBtn>
-                            <button onClick={() => setLeaveStatus(l.id, "denied")} className="text-[11px] text-[#7F8EA0] flex items-center gap-1"><X size={11} /> Deny</button>
+                            <button onClick={() => setLeaveStatus(l.id, "denied")} className="text-[11px] text-[#475E75] flex items-center gap-1"><X size={11} /> Deny</button>
                           </div>
                         )}
-                        {l.status === "pending" && profile?.role !== "teacher" && <span className="text-[11px] text-[#7F8EA0]">Awaiting teacher review</span>}
+                        {l.status === "pending" && profile?.role !== "teacher" && <span className="text-[11px] text-[#475E75]">Awaiting teacher review</span>}
                       </td>
                     </tr>
                   ))}
@@ -256,7 +256,7 @@ function HrBody() {
                         {l.status === "active" && l.balance_remaining >= l.principal - 0.005 ? (
                           <button onClick={() => setCancellingLoan(l)} style={{ color: RED }} className="text-[11.5px] font-semibold">Cancel loan</button>
                         ) : (
-                          <span className="text-[11px] text-[#7F8EA0]" title="Payroll has already deducted from this loan">In repayment</span>
+                          <span className="text-[11px] text-[#475E75]" title="Payroll has already deducted from this loan">In repayment</span>
                         )}
                       </td>
                     </tr>
@@ -301,7 +301,7 @@ function HrBody() {
                             <tbody>
                               {runLines[r.id].map((line: any) => (
                                 <tr key={line.id}>
-                                  <td>{line.employees?.name} <span className="text-[#7F8EA0]">({line.employees?.employee_number})</span></td>
+                                  <td>{line.employees?.name} <span className="text-[#475E75]">({line.employees?.employee_number})</span></td>
                                   <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>{money(line.net_pay)}</td>
                                   <td>
                                     <Link href={`/hr/payslip/${line.id}`} target="_blank" className="flex items-center gap-1 text-[11.5px] font-semibold text-teal">
@@ -433,15 +433,15 @@ function EmployeeForm({ employee, onClose, onSaved }: { employee?: any; onClose:
         <><Label>Annual salary (₱)</Label><input className="input" type="number" value={salary} onChange={(e) => setSalary(e.target.value)} required /></>
       ) : (
         <><Label>Hourly rate (₱)</Label><input className="input" type="number" step="0.01" value={hourlyRate} onChange={(e) => setHourlyRate(e.target.value)} required />
-        <div className="text-[12px] text-[#7F8EA0] mt-1">Gross pay each run comes directly from hours logged in Time &amp; Attendance for that period.</div></>
+        <div className="text-[12px] text-[#475E75] mt-1">Gross pay each run comes directly from hours logged in Time &amp; Attendance for that period.</div></>
       )}
 
       {employee && (
-        <div className="text-[12px] text-[#7F8EA0] mt-2">
+        <div className="text-[12px] text-[#475E75] mt-2">
           A new salary or rate applies to payroll runs from now on. Runs already posted keep the pay they recorded. To pay a different amount for just one period, type it into that employee&rsquo;s row when you run payroll.
         </div>
       )}
-      <div className="text-[11px] font-bold uppercase tracking-wide text-[#7F8EA0] mt-4 mb-1">Statutory IDs (optional — shown on payslip)</div>
+      <div className="text-[11px] font-bold uppercase tracking-wide text-[#475E75] mt-4 mb-1">Statutory IDs (optional — shown on payslip)</div>
       <div className="grid grid-cols-2 gap-2.5">
         <div><Label>TIN</Label><input className="input" value={tin} onChange={(e) => setTin(e.target.value)} placeholder="000-000-000-000" /></div>
         <div><Label>SSS No.</Label><input className="input" value={sss} onChange={(e) => setSss(e.target.value)} placeholder="00-0000000-0" /></div>
@@ -524,7 +524,7 @@ function LeaveForm({ employees, onClose, onSaved }: { employees: any[]; onClose:
         <div><Label>Start date</Label><input className="input" type="date" value={start} onChange={(e) => setStart(e.target.value)} required /></div>
         <div><Label>End date</Label><input className="input" type="date" value={end} onChange={(e) => setEnd(e.target.value)} required /></div>
       </div>
-      <div className="text-[12px] text-[#7F8EA0] mt-1">{days} day{days !== 1 ? "s" : ""}</div>
+      <div className="text-[12px] text-[#475E75] mt-1">{days} day{days !== 1 ? "s" : ""}</div>
       <Label>Reason (optional)</Label>
       <input className="input" value={reason} onChange={(e) => setReason(e.target.value)} />
       <button type="submit" disabled={submitting} className="primary-btn mt-4">{submitting ? "Submitting…" : "Submit request"}</button>
@@ -563,7 +563,7 @@ function LoanForm({ employees, onClose, onSaved }: { employees: any[]; onClose: 
       </div>
       <Label>Date issued</Label>
       <input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
-      <div className="text-[12px] text-[#7F8EA0] mt-1">Posts Dr Employee Loans Receivable / Cr Cash immediately.</div>
+      <div className="text-[12px] text-[#475E75] mt-1">Posts Dr Employee Loans Receivable / Cr Cash immediately.</div>
       <button type="submit" disabled={submitting} className="primary-btn mt-4">{submitting ? "Issuing…" : "Issue loan"}</button>
       <FormStyles />
     </form>
@@ -634,7 +634,7 @@ function PayrollPreviewModal({ employees, activeLoans, runs, tenantId, onClose, 
 
   return (
     <Modal title="Payroll preview — Philippine statutory deductions" onClose={onClose} wide>
-      <div className="text-[12px] text-[#7F8EA0] mb-3">
+      <div className="text-[12px] text-[#475E75] mb-3">
         Rates approximate 2023–2024 SSS/PhilHealth/Pag-IBIG/BIR tables. Verify against current issuances before real use.
       </div>
       <Label>Pay month</Label>
@@ -646,7 +646,7 @@ function PayrollPreviewModal({ employees, activeLoans, runs, tenantId, onClose, 
         <option value="semi_second">Semi-monthly — 2nd half (statutory + loan deductions applied)</option>
       </select>
 
-      <div className="text-[12px] text-[#A3B1C2] mb-3">
+      <div className="text-[12px] text-[#354A5F] mb-3">
         Covers <strong>{range.start}</strong> to <strong>{range.end}</strong>. The payroll entry is dated <strong>{runDate}</strong>.
       </div>
       {alreadyRun && (
@@ -656,13 +656,13 @@ function PayrollPreviewModal({ employees, activeLoans, runs, tenantId, onClose, 
       )}
 
       {hourlyEmployees.length > 0 && (
-        <div className="text-[12px] text-[#A3B1C2] mb-3">
+        <div className="text-[12px] text-[#354A5F] mb-3">
           Hourly employees&rsquo; gross is pulled from Time &amp; Attendance entries between <strong>{range.start}</strong> and <strong>{range.end}</strong>.
           {loadingHours && " Loading logged hours…"}
         </div>
       )}
 
-      <div className="text-[12px] text-[#7F8EA0] mb-2">
+      <div className="text-[12px] text-[#475E75] mb-2">
         The <strong>Gross</strong> box shows each employee&rsquo;s standing pay for this period. Type a different amount to pay something else <em>this period only</em> (a raise starting this month, a bonus, a correction); contributions and tax are recalculated, and the employee&rsquo;s own record is not changed. Leave it blank to pay the standing rate.
       </div>
       <div style={{ overflowX: "auto" }}>
@@ -677,7 +677,7 @@ function PayrollPreviewModal({ employees, activeLoans, runs, tenantId, onClose, 
               const emp = employees.find((e) => e.id === b.employeeId);
               return (
                 <tr key={b.employeeId}>
-                  <td>{b.employeeName}{emp?.pay_type === "hourly" && <span className="text-[#7F8EA0]"> · {hoursByEmployee[emp.id] || 0} hrs</span>}</td>
+                  <td>{b.employeeName}{emp?.pay_type === "hourly" && <span className="text-[#475E75]"> · {hoursByEmployee[emp.id] || 0} hrs</span>}</td>
                   <td className="text-right" style={{ fontVariantNumeric: "tabular-nums" }}>
                     <input
                       className="input" type="number" min="0" step="0.01"
@@ -703,7 +703,7 @@ function PayrollPreviewModal({ employees, activeLoans, runs, tenantId, onClose, 
       <div className="flex justify-between text-[13.5px] font-bold mt-4 pt-3" style={{ borderTop: "2px solid #223548" }}>
         <span>Total net pay to employees</span><span>{money(totals.netPay)}</span>
       </div>
-      <div className="text-[12px] text-[#A3B1C2] mt-1">
+      <div className="text-[12px] text-[#354A5F] mt-1">
         Plus employer-side SSS/PhilHealth/Pag-IBIG contributions posted as Payroll Tax Expense. Individual payslips are available afterward from Payroll history.
       </div>
       <button onClick={post} disabled={posting || loadingHours} className="primary-btn mt-4">{posting ? "Posting…" : "Confirm & post payroll"}</button>

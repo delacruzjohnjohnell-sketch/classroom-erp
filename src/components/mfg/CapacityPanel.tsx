@@ -64,11 +64,11 @@ export default function CapacityPanel({ tenantId, workCenters, itemName, refresh
               {BUCKET_OPTIONS.map((o) => <option key={o.days} value={o.days}>{o.label}</option>)}
             </select></div>
         </div>
-        <div className="text-[12px] text-[#A3B1C2] mt-3 max-w-[820px]">
+        <div className="text-[12px] text-[#354A5F] mt-3 max-w-[820px]">
           Each order&rsquo;s work (set-up, run time per unit) is spread over the <b>working days</b> between its start and finish, using each work centre&rsquo;s shifts, hours per shift, utilisation and working weekdays, and skipping company holidays. Planned orders count too, so you can see overload <b>before</b> you make them.
           Planning does not fix overload for you: move an order on the Gantt tab, or change the work centre&rsquo;s hours in Master Data.
         </div>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] text-[#7F8EA0] mt-2">
+        <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] text-[#475E75] mt-2">
           {(["ok", "busy", "over"] as const).map((t) => <span key={t}><span style={{ display: "inline-block", width: 10, height: 10, background: LOAD_TONE_COLOR[t], marginRight: 5, borderRadius: 2 }} />{LOAD_TONE_LABEL[t]}{t === "busy" ? " (85 % and up)" : ""}</span>)}
         </div>
       </Panel>
@@ -88,16 +88,16 @@ export default function CapacityPanel({ tenantId, workCenters, itemName, refresh
             <Panel key={wc.id} title={`${wc.code} · ${wc.name}`}>
               <div className="flex flex-wrap items-center gap-3 text-[12.5px] mb-2">
                 <Chip label={LOAD_TONE_LABEL[worst]} tone={worst === "over" ? "bad" : worst === "busy" ? "warn" : worst === "ok" ? "good" : "muted"} />
-                <span className="text-[#A3B1C2]">{wc.shifts} shift{wc.shifts === 1 ? "" : "s"} × {qtyText(wc.hours_per_shift)} h × {qtyText(wc.utilization_pct)} % utilisation</span>
+                <span className="text-[#354A5F]">{wc.shifts} shift{wc.shifts === 1 ? "" : "s"} × {qtyText(wc.hours_per_shift)} h × {qtyText(wc.utilization_pct)} % utilisation</span>
                 <span>Work: <b>{qtyText(s.required)} h</b> of <b>{qtyText(s.available)} h</b></span>
                 {s.peakPct > 0 && <span>Peak: <b>{qtyText(s.peakPct)} %</b></span>}
-                {s.firstOver && <span style={{ color: "#FF6B7A" }}>First overloaded column: {bucketHeading(s.firstOver, Number(bucket))}</span>}
+                {s.firstOver && <span style={{ color: "#D23B45" }}>First overloaded column: {bucketHeading(s.firstOver, Number(bucket))}</span>}
                 <button type="button" className="text-[12px] font-semibold underline" onClick={() => setOpen(open === wc.id ? null : wc.id)}>{open === wc.id ? "Hide orders" : "Which orders?"}</button>
               </div>
               <div className="overflow-x-auto" role="region" aria-label={`Load of ${wc.name}`} tabIndex={0}>
                 <svg width={Math.max(cols * cw + 40, 200)} height={chartH} style={{ fontFamily: MONO, fontSize: 10.5, display: "block" }}>
-                  <line x1={36} x2={cols * cw + 38} y1={y(100)} y2={y(100)} stroke="#FF6B7A" strokeDasharray="4 3" />
-                  <text x={0} y={y(100) + 3} fill="#FF6B7A">100 %</text>
+                  <line x1={36} x2={cols * cw + 38} y1={y(100)} y2={y(100)} stroke="#D23B45" strokeDasharray="4 3" />
+                  <text x={0} y={y(100) + 3} fill="#D23B45">100 %</text>
                   <line x1={36} x2={cols * cw + 38} y1={y(0)} y2={y(0)} stroke="#C3CAD2" />
                   {list.map((r, i) => {
                     const tone = loadTone(Number(r.required_h), Number(r.available_h));
@@ -108,8 +108,8 @@ export default function CapacityPanel({ tenantId, workCenters, itemName, refresh
                         <rect x={4} y={top} width={cw - 10} height={Math.max(y(0) - top, pct > 0 ? 2 : 0)} rx={2} fill={LOAD_TONE_COLOR[tone]}>
                           <title>{`${bucketHeading(r.bucket_start, Number(bucket))}: ${qtyText(r.required_h)} h of ${qtyText(r.available_h)} h (${loadText(r)})`}</title>
                         </rect>
-                        <text x={cw / 2 - 1} y={chartH - 8} textAnchor="middle" fill="#7F8EA0">{bucketHeading(r.bucket_start, Number(bucket)).replace(" 20", " ’")}</text>
-                        {pct > 0 && <text x={cw / 2 - 1} y={Math.max(top - 3, 10)} textAnchor="middle" fill={tone === "over" ? "#FF6B7A" : "#A3B1C2"}>{r.load_pct == null ? "!" : Math.round(pct)}</text>}
+                        <text x={cw / 2 - 1} y={chartH - 8} textAnchor="middle" fill="#475E75">{bucketHeading(r.bucket_start, Number(bucket)).replace(" 20", " ’")}</text>
+                        {pct > 0 && <text x={cw / 2 - 1} y={Math.max(top - 3, 10)} textAnchor="middle" fill={tone === "over" ? "#D23B45" : "#354A5F"}>{r.load_pct == null ? "!" : Math.round(pct)}</text>}
                       </g>
                     );
                   })}
@@ -127,18 +127,18 @@ export default function CapacityPanel({ tenantId, workCenters, itemName, refresh
                           <td style={{ textAlign: "right" }}>{qtyText(r.available_h)}</td>
                           <td style={{ textAlign: "right" }}>{qtyText(r.open_h)}</td>
                           <td style={{ textAlign: "right" }}>{qtyText(r.planned_h)}</td>
-                          <td style={{ textAlign: "right", fontWeight: 600, color: tone === "over" ? "#FF6B7A" : tone === "busy" ? "#F2B13C" : undefined }}>{loadText(r)}</td>
+                          <td style={{ textAlign: "right", fontWeight: 600, color: tone === "over" ? "#D23B45" : tone === "busy" ? "#F2B13C" : undefined }}>{loadText(r)}</td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
-                {list.every((r) => Number(r.required_h) <= 0) && <div className="text-[12px] text-[#7F8EA0] py-2">No work is planned here in this period.</div>}
+                {list.every((r) => Number(r.required_h) <= 0) && <div className="text-[12px] text-[#475E75] py-2">No work is planned here in this period.</div>}
               </div>
               {open === wc.id && (
                 <div className="mt-3">
-                  <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#7F8EA0] mb-1.5">Orders that load this work centre</div>
-                  {sources.length === 0 ? <div className="text-[12px] text-[#7F8EA0]">None.</div> : (
+                  <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#475E75] mb-1.5">Orders that load this work centre</div>
+                  {sources.length === 0 ? <div className="text-[12px] text-[#475E75]">None.</div> : (
                     <table style={{ minWidth: 420, fontSize: 12.5 }}>
                       <thead><tr><th>Type</th><th>Order</th><th>Item</th><th style={{ textAlign: "right" }}>Hours</th><th>Spread over</th></tr></thead>
                       <tbody>

@@ -12,7 +12,7 @@ import { money, todayStr } from "@/lib/types";
 
 const MATCH_WINDOW_DAYS = 3;
 
-const TEAL = "#22D3C5", RED = "#FF6B7A";
+const TEAL = "#22D3C5", RED = "#D23B45";
 
 export default function BankingPage() {
   return <AppShell><BankingBody /></AppShell>;
@@ -150,7 +150,7 @@ function BankingBody() {
                       <td className="text-right" style={{ fontVariantNumeric: "tabular-nums", color: t.amount < 0 ? RED : TEAL }}>{money(t.amount)}</td>
                       <td>
                         <div className="flex items-center gap-2">
-                          <button onClick={() => toggleReconciled(t.id, t.reconciled)} className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: t.reconciled ? TEAL : "#7F8EA0" }}>
+                          <button onClick={() => toggleReconciled(t.id, t.reconciled)} className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: t.reconciled ? TEAL : "#475E75" }}>
                             {t.reconciled ? <CheckCircle2 size={14} /> : <Circle size={14} />} {t.reconciled ? "Reconciled" : "Mark reconciled"}
                           </button>
                           {t.reconciled && t.matched_journal_entry_id && (

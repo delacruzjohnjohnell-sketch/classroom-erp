@@ -169,9 +169,9 @@ export default function ListReport<T>({
 
       {bulkActions && chosen.length > 0 && (
         <div className="flex items-center gap-2 mb-2 text-[12.5px]">
-          <span className="text-[#A3B1C2]">{chosen.length} selected</span>
+          <span className="text-[#354A5F]">{chosen.length} selected</span>
           {bulkActions.map((a) => (
-            <OutlineBtn key={a.label} onClick={() => runBulk(a)} disabled={busy} style={a.danger ? { color: "#FF6B7A", borderColor: "rgba(255,107,122,0.5)" } : undefined}>{a.label}</OutlineBtn>
+            <OutlineBtn key={a.label} onClick={() => runBulk(a)} disabled={busy} style={a.danger ? { color: "#D23B45", borderColor: "rgba(255,107,122,0.5)" } : undefined}>{a.label}</OutlineBtn>
           ))}
         </div>
       )}
@@ -227,7 +227,7 @@ export default function ListReport<T>({
           </table>
         </div>
       )}
-      <div className="text-[11.5px] text-[#7F8EA0] mt-2">{visibleRows.length} of {rows.length}</div>
+      <div className="text-[11.5px] text-[#475E75] mt-2">{visibleRows.length} of {rows.length}</div>
       <FormStyles />
     </div>
   );
@@ -235,7 +235,7 @@ export default function ListReport<T>({
 
 /** A coloured status chip for DRAFT / ACTIVE / OBSOLETE and similar. */
 export function Chip({ label, tone }: { label: string; tone: "good" | "warn" | "muted" | "bad" }) {
-  const color = { good: "#22D3C5", warn: "#F2B13C", muted: "#7F8EA0", bad: "#FF6B7A" }[tone];
+  const color = { good: "#22D3C5", warn: "#F2B13C", muted: "#475E75", bad: "#D23B45" }[tone];
   return (
     <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] border rounded px-2 py-0.5"
       style={{ color, borderColor: `${color}55`, background: `${color}14` }}>

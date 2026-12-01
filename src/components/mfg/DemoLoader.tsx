@@ -24,7 +24,7 @@ export default function DemoLoader() {
 
   return (
     <Panel title="Try it with a demo company">
-      <div className="text-[12.5px] text-[#A3B1C2] max-w-[820px]">
+      <div className="text-[12.5px] text-[#354A5F] max-w-[820px]">
         This company is empty. Load a small wooden-furniture shop in Nueva Ecija to see every screen with real figures: eight items, three work centres, last month’s purchases, production, deliveries and invoices, and this month’s orders in progress.
         Last month is ready for you to close under <b>Period End</b>. Payroll is left for you to run. You can only do this in an empty company.
       </div>

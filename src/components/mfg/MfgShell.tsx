@@ -92,7 +92,7 @@ export function MfgFrame({ children, pathname, fullName, role, tenantName, isTea
       <aside id="app-menu" className={`fixed inset-y-0 left-0 z-40 w-[260px] max-w-[85vw] shrink-0 bg-[#022879] flex flex-col h-[100dvh] transition-transform duration-200 lg:sticky lg:top-0 lg:z-auto lg:w-[236px] lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
         <button type="button" onClick={() => setOpen(false)} className="absolute right-2 top-2 rounded-lg p-2 text-[#C9D6EE] hover:text-white lg:hidden" aria-label="Close menu"><X size={20} /></button>
         <div className="px-5 pt-6 pb-5 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0057D2] flex items-center justify-center shrink-0 shadow-[0_6px_16px_rgba(0, 87, 210,0.45)]">{logo ?? <Factory size={22} color="#fff" />}</div>
+          <div className="w-10 h-10 rounded-xl bg-[#0057D2] flex items-center justify-center shrink-0 shadow-[0_6px_16px_rgba(0,87,210,0.45)]">{logo ?? <Factory size={22} color="#fff" />}</div>
           <div className="leading-tight min-w-0">
             <div className="text-[18px] font-bold text-white truncate">JJ and Co.</div>
             <div className="text-[11.5px] text-[#A9BCE0]">{product}</div>
@@ -113,9 +113,9 @@ export function MfgFrame({ children, pathname, fullName, role, tenantName, isTea
             const active = item.href === "/mfg" ? pathname === "/mfg" : pathname === item.href || pathname.startsWith(item.href + "/");
             return (
               <Link key={item.href} href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[14px] font-semibold transition-colors ${active ? "bg-[#0057D2] text-white shadow-[0_4px_12px_rgba(0, 87, 210,0.4)]" : "text-[#C9D6EE] hover:bg-[rgba(255,255,255,0.07)] hover:text-white"}`}>
+                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-[14px] font-semibold transition-colors ${active ? "bg-white text-[#022879]" : "text-[#C9D6EE] hover:bg-[rgba(255,255,255,0.07)] hover:text-white"}`}>
                 <Icon size={18} /> {item.label}
-                {item.href === "/messages" && unread > 0 && <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF6B7A] text-white text-[11px] font-bold flex items-center justify-center">{unread}</span>}
+                {item.href === "/messages" && unread > 0 && <span className="ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-[#D23B45] text-white text-[11px] font-bold flex items-center justify-center">{unread}</span>}
               </Link>
             );
           })}

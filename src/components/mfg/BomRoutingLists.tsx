@@ -45,7 +45,7 @@ export function BomsTab({ lookups, readOnly }: { lookups: Lookups; readOnly: boo
 
   return (
     <Panel title="Bills of materials">
-      <div className="text-[12px] text-[#7F8EA0] mb-3">What goes into one finished or semi-finished item. Each change is a new version; only an active version can be used for production.</div>
+      <div className="text-[12px] text-[#475E75] mb-3">What goes into one finished or semi-finished item. Each change is a new version; only an active version can be used for production.</div>
       <ListReport listKey="mfg-boms" rows={rows} columns={columns} rowKey={(b) => b.id} exportName="bills-of-materials"
         emptyText="No bills of materials yet. Add your items first, then build the first structure."
         onRowClick={(b) => router.push(`/mfg/master/bom/${b.id}`)}
@@ -76,7 +76,7 @@ export function RoutingsTab({ lookups, readOnly }: { lookups: Lookups; readOnly:
 
   return (
     <Panel title="Routings">
-      <div className="text-[12px] text-[#7F8EA0] mb-3">The steps to make an item: which work center, and how long setup, running and teardown take. Only one routing per item and alternative is active.</div>
+      <div className="text-[12px] text-[#475E75] mb-3">The steps to make an item: which work center, and how long setup, running and teardown take. Only one routing per item and alternative is active.</div>
       <ListReport listKey="mfg-routings" rows={rows} columns={columns} rowKey={(r) => r.id} exportName="routings"
         emptyText="No routings yet. Add work centers first, then describe how an item is made."
         onRowClick={(r) => router.push(`/mfg/master/routing/${r.id}`)}

@@ -113,8 +113,8 @@ export default function VoucherForm({ voucherId, onClose, onSaved }: { voucherId
 
   return (
     <Modal title={number ? `Journal voucher ${number}` : "New journal voucher"} onClose={onClose} wide>
-      <div className="text-[12px] text-[#7F8EA0] -mt-1 mb-2">For adjusting, accrual, depreciation and reclassifying entries. Routine transactions are posted by their own screens (purchasing, inventory, production, sales).</div>
-      {rejectNote && <div className="text-[12.5px] mb-2 px-3 py-2 rounded border border-[#FF6B7A] text-[#FF6B7A]">Sent back by your teacher: {rejectNote}</div>}
+      <div className="text-[12px] text-[#475E75] -mt-1 mb-2">For adjusting, accrual, depreciation and reclassifying entries. Routine transactions are posted by their own screens (purchasing, inventory, production, sales).</div>
+      {rejectNote && <div className="text-[12.5px] mb-2 px-3 py-2 rounded border border-[#D23B45] text-[#D23B45]">Sent back by your teacher: {rejectNote}</div>}
       <div className="grid gap-x-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
         <div><Label>Voucher date</Label><input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
         <div><Label>Accounting period</Label><input className="input" value={date.slice(0, 7)} readOnly aria-label="Accounting period" /></div>
@@ -134,10 +134,10 @@ export default function VoucherForm({ voucherId, onClose, onSaved }: { voucherId
               const ac = byId.get(l.account_id);
               return (
                 <tr key={i}>
-                  <td className="text-[#7F8EA0]">{i + 1}</td>
+                  <td className="text-[#475E75]">{i + 1}</td>
                   <td>
                     <input className="input" list="jv-accounts" value={typed[i] ?? ""} onChange={(e) => pick(i, e.target.value)} placeholder="Type a code or a name…" aria-label={`Account on line ${i + 1}`}
-                      style={{ borderColor: typed[i] && !l.account_id ? "#FF6B7A" : undefined }} />
+                      style={{ borderColor: typed[i] && !l.account_id ? "#D23B45" : undefined }} />
                     {isControlCode(ac?.code) && <div className="text-[10.5px] mt-0.5" style={{ color: "#F2B13C" }}>Control account</div>}
                   </td>
                   <td><input className="input" value={l.description} onChange={(e) => setLine(i, { description: e.target.value })} aria-label={`Description on line ${i + 1}`} /></td>
@@ -145,7 +145,7 @@ export default function VoucherForm({ voucherId, onClose, onSaved }: { voucherId
                   <td><select className="input" value={l.order_id} onChange={(e) => setLine(i, { order_id: e.target.value })} aria-label={`Production order on line ${i + 1}`}><option value="">—</option>{orders.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></td>
                   <td><input className="input" type="number" min={0} step="0.01" style={{ textAlign: "right" }} value={l.debit} onChange={(e) => setLines((p) => p.map((x, j) => (j === i ? typeAmount(x, "debit", e.target.value) : x)))} aria-label={`Debit on line ${i + 1}`} /></td>
                   <td><input className="input" type="number" min={0} step="0.01" style={{ textAlign: "right" }} value={l.credit} onChange={(e) => setLines((p) => p.map((x, j) => (j === i ? typeAmount(x, "credit", e.target.value) : x)))} aria-label={`Credit on line ${i + 1}`} /></td>
-                  <td>{lines.length > 2 && <button type="button" onClick={() => removeLine(i)} aria-label={`Remove line ${i + 1}`} className="text-[#7F8EA0]"><Trash2 size={13} /></button>}</td>
+                  <td>{lines.length > 2 && <button type="button" onClick={() => removeLine(i)} aria-label={`Remove line ${i + 1}`} className="text-[#475E75]"><Trash2 size={13} /></button>}</td>
                 </tr>
               );
             })}
@@ -157,7 +157,7 @@ export default function VoucherForm({ voucherId, onClose, onSaved }: { voucherId
       {(controlUsed || override) && (
         <div className="mt-3 px-3 py-2 rounded border border-hairline text-[12.5px]">
           <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={override} onChange={(e) => setOverride(e.target.checked)} /> System override / audit adjustment</label>
-          <div className="text-[11.5px] text-[#7F8EA0] mt-1 mb-1.5"><AlertTriangle size={11} style={{ display: "inline" }} /> An inventory, work in process, GR/IR, receivable or payable account is run by its own screen, so the sub-ledger and the ledger move together. Use an override only for an audit adjustment. It is logged, and it waits for your teacher&rsquo;s approval.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-1 mb-1.5"><AlertTriangle size={11} style={{ display: "inline" }} /> An inventory, work in process, GR/IR, receivable or payable account is run by its own screen, so the sub-ledger and the ledger move together. Use an override only for an audit adjustment. It is logged, and it waits for your teacher&rsquo;s approval.</div>
           {override && <input className="input" value={overrideReason} onChange={(e) => setOverrideReason(e.target.value)} placeholder="Why? (at least ten characters)" aria-label="Reason for the override" />}
         </div>
       )}
@@ -165,13 +165,13 @@ export default function VoucherForm({ voucherId, onClose, onSaved }: { voucherId
       <div className="sticky bottom-0 mt-4 -mx-1 px-3 py-2.5 rounded-md border border-hairline" style={{ background: "var(--panel, #11161d)" }}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px]" style={{ fontVariantNumeric: "tabular-nums" }}>
           <span>Total debits <b>{money(t.debit)}</b></span><span>Total credits <b>{money(t.credit)}</b></span>
-          <span style={{ color: t.balanced && t.debit > 0 ? "#22D3C5" : "#FF6B7A", fontWeight: 600 }}>Out of balance {money(Math.abs(t.diff))}</span>
+          <span style={{ color: t.balanced && t.debit > 0 ? "#22D3C5" : "#D23B45", fontWeight: 600 }}>Out of balance {money(Math.abs(t.diff))}</span>
           <span className="ml-auto flex gap-2">
             <OutlineBtn type="button" onClick={saveDraft} disabled={busy}>Save draft</OutlineBtn>
             <GoldBtn type="button" onClick={submit} disabled={busy || !verdict.ok} title={verdict.reason ?? undefined}>{override ? "Submit for approval" : "Submit / post voucher"}</GoldBtn>
           </span>
         </div>
-        {!verdict.ok && <div className="text-[11.5px] text-[#7F8EA0] mt-1">{verdict.reason}</div>}
+        {!verdict.ok && <div className="text-[11.5px] text-[#475E75] mt-1">{verdict.reason}</div>}
       </div>
     </Modal>
   );

@@ -79,9 +79,9 @@ function CostingBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Product costing</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[760px]">
           A cost estimate works out what it costs to make a lot of an item: materials from the bill of materials, then labor, machine time and overhead from the routing, all the way down through sub-assemblies.
           {method === "ACTUAL" && " Your company uses actual costing, so estimates here are for planning only."}
           {readOnly && " You are looking at a student’s estimates."}
@@ -109,7 +109,7 @@ function CostingBody() {
               <div><Label>Lot size</Label><input className="input" type="number" min={0} step="any" value={form.lot_size} onChange={(e) => setForm({ ...form, lot_size: e.target.value })} /></div>
               <div><Label>Costing date</Label><input className="input" type="date" value={form.costing_date} onChange={(e) => setForm({ ...form, costing_date: e.target.value })} /></div>
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">
+            <div className="text-[11.5px] text-[#475E75] mt-2">
               Uses the bills of materials and routings that are <b>active on the costing date</b>, and the planned labor and machine rates for that month.
               Setup time is spread over the lot, so a bigger lot costs less per unit.
             </div>

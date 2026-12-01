@@ -13,13 +13,13 @@ export function computePaymentStatus(postedStatus: "draft" | "pending_approval" 
 }
 
 export const STATUS_COLOR: Record<PaymentStatus, string> = {
-  Draft: "#7F8EA0",
-  "Pending Approval": "#FF6B7A",
+  Draft: "#475E75",
+  "Pending Approval": "#D23B45",
   Open: "#F2B13C",
   Partial: "#5AA9FF",
   Paid: "#22D3C5",
-  Overdue: "#FF6B7A",
-  Void: "#7F8EA0",
+  Overdue: "#D23B45",
+  Void: "#475E75",
 };
 
 // Aging buckets for AR/AP reports.

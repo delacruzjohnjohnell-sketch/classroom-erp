@@ -77,7 +77,7 @@ export default function VoucherView({ voucherId, onClose, onChanged }: { voucher
 
   return (
     <Modal title={v ? `${v.voucher_type} ${v.voucher_no}` : "Voucher"} onClose={onClose} wide>
-      {!v ? <div className="py-10 text-center text-[13px] text-[#7F8EA0]">Loading…</div> : (
+      {!v ? <div className="py-10 text-center text-[13px] text-[#475E75]">Loading…</div> : (
         <>
           <ReportSheet company={company} title={v.voucher_type} period={`Voucher no. ${v.voucher_no} · ${longDate(v.voucher_date)}`} exportName={v.voucher_no}
             badge={<span style={{ fontSize: 11.5, fontWeight: 700, color: TONE[v.status], border: `1px solid ${TONE[v.status]}`, borderRadius: 4, padding: "1px 8px" }}>{STATUS_LABEL[v.status]}</span>}
@@ -87,7 +87,7 @@ export default function VoucherView({ voucherId, onClose, onChanged }: { voucher
               { role: "Reviewed / checked by", name: v.signoff.reviewed.name, at: v.signoff.reviewed.at },
               { role: v.kind === "SYSTEM" ? "Approved by" : "Approved / posted by", name: v.signoff.approved.name, at: v.signoff.approved.at },
             ]}
-            actions={!isTeacher && v.can_reverse ? <button type="button" onClick={() => setReversing(true)} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#FF6B7A] border border-hairline rounded px-2.5 py-1.5"><Undo2 size={13} /> Reverse voucher</button>
+            actions={!isTeacher && v.can_reverse ? <button type="button" onClick={() => setReversing(true)} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#D23B45] border border-hairline rounded px-2.5 py-1.5"><Undo2 size={13} /> Reverse voucher</button>
               : canApprove ? (<>
                   <button type="button" onClick={approve} disabled={busy} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#22D3C5] border border-hairline rounded px-2.5 py-1.5"><Check size={13} /> Approve and post</button>
                   <button type="button" onClick={() => setSendBack(true)} disabled={busy} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#F2B13C] border border-hairline rounded px-2.5 py-1.5"><RotateCcw size={13} /> Send back</button>

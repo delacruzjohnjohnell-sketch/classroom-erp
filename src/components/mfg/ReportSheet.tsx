@@ -48,8 +48,8 @@ export default function ReportSheet({ company, title, period, columns, lines, ch
     <div>
       <div className="report-actions flex gap-2 justify-end mb-2 flex-wrap">
         {actions}
-        {csv && <button type="button" onClick={() => download(exportName, csv)} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#A3B1C2] hover:text-ink border border-hairline rounded px-2.5 py-1.5"><Download size={13} /> CSV</button>}
-        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#A3B1C2] hover:text-ink border border-hairline rounded px-2.5 py-1.5"><Printer size={13} /> Print</button>
+        {csv && <button type="button" onClick={() => download(exportName, csv)} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#354A5F] hover:text-ink border border-hairline rounded px-2.5 py-1.5"><Download size={13} /> CSV</button>}
+        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#354A5F] hover:text-ink border border-hairline rounded px-2.5 py-1.5"><Printer size={13} /> Print</button>
       </div>
       <article className="report-sheet" aria-label={title}>
         <header style={{ textAlign: "center", marginBottom: 16 }}>

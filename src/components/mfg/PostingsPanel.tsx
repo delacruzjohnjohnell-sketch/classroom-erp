@@ -58,8 +58,8 @@ export default function PostingsPanel({ sourceIds, reloadKey }: { sourceIds: str
         return (
           <details key={e.id} className="border border-hairline rounded-md" open>
             <summary className="px-3 py-2 text-[12.5px] cursor-pointer flex gap-3 flex-wrap">
-              <span className="text-[#7F8EA0]">{e.entry_date}</span><span>{e.memo}</span>
-              <span className="ml-auto text-[#A3B1C2]">{money(ls.reduce((s, l) => s + Number(l.debit), 0))}</span>
+              <span className="text-[#475E75]">{e.entry_date}</span><span>{e.memo}</span>
+              <span className="ml-auto text-[#354A5F]">{money(ls.reduce((s, l) => s + Number(l.debit), 0))}</span>
               {vouchers[e.id] && (
                 <button type="button" onClick={(ev) => { ev.preventDefault(); setViewing(vouchers[e.id].id); }}
                   className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-gold border border-hairline rounded px-2 py-0.5" aria-label={`View journal voucher ${vouchers[e.id].voucher_no}`}>

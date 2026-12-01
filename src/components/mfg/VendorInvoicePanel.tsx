@@ -170,7 +170,7 @@ export default function VendorInvoicePanel({ reloadKey, onChanged }: { reloadKey
   return (
     <>
       <Panel title="Vendor invoices">
-        <div className="text-[12.5px] text-[#A3B1C2] mb-3 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mb-3 max-w-[760px]">
           The vendor&rsquo;s bill is matched three ways: what you <b>ordered</b>, what <b>arrived</b>, and what the invoice <b>charges</b>. If it agrees within {tolerance}%, it clears GR/IR and you owe the vendor. If not, it is put on hold for your teacher or your Finance manager. Pay it from here once posted.
         </div>
         <ListReport listKey="mfg-vendor-invoices" rows={invoices} columns={columns} rowKey={(v) => v.id} exportName="vendor-invoices"
@@ -208,7 +208,7 @@ export default function VendorInvoicePanel({ reloadKey, onChanged }: { reloadKey
                           <td><input className="input" style={{ width: 90 }} type="number" min={0} step="any" value={v.qty} onChange={(e) => setVals({ ...vals, [r.po_line_id]: { ...v, qty: e.target.value } })} aria-label={`Quantity billed of ${r.description}`} /></td>
                           <td><input className="input" style={{ width: 100 }} type="number" min={0} step="any" value={v.price} onChange={(e) => setVals({ ...vals, [r.po_line_id]: { ...v, price: e.target.value } })} aria-label={`Price billed of ${r.description}`} /></td>
                           <td>
-                            {c.qty <= 0 ? <span className="text-[#7F8EA0] text-[12px]">not billed</span>
+                            {c.qty <= 0 ? <span className="text-[#475E75] text-[12px]">not billed</span>
                               : c.m.ok ? <Chip label="Matches" tone="good" />
                               : <span title={`Quantity ${c.m.qtyPct}% over what is open; price ${c.m.pricePct}% from the order`}><Chip label={c.m.qtyPct > tolerance ? `Qty +${c.m.qtyPct}%` : `Price ${c.m.pricePct > 0 ? "+" : ""}${c.m.pricePct}%`} tone="bad" /></span>}
                           </td>
@@ -219,11 +219,11 @@ export default function VendorInvoicePanel({ reloadKey, onChanged }: { reloadKey
                 </table>
               </div>
             )}
-            {poId && match.length === 0 && <div className="text-[12.5px] text-[#7F8EA0] mt-3">Loading the order…</div>}
+            {poId && match.length === 0 && <div className="text-[12.5px] text-[#475E75] mt-3">Loading the order…</div>}
             {match.length > 0 && (
               <div className="text-[13px] mt-3">
                 Subtotal {money(subtotal)} + VAT {money(tax)} = <b>{money(subtotal + tax)}</b>
-                {anyOut && <div className="text-[12px] mt-1" style={{ color: "#FF6B7A" }}>Something is outside the {tolerance}% tolerance, so this invoice will be put on hold for your teacher.</div>}
+                {anyOut && <div className="text-[12px] mt-1" style={{ color: "#D23B45" }}>Something is outside the {tolerance}% tolerance, so this invoice will be put on hold for your teacher.</div>}
               </div>
             )}
             <div className="flex gap-2 justify-end mt-5">

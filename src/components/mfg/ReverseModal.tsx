@@ -23,8 +23,8 @@ export default function ReverseModal({ title, what, busy, onCancel, onSubmit, ex
   return (
     <Modal title={title} onClose={onCancel}>
       <form onSubmit={submit}>
-        <div className="text-[13px] text-[#C9D4E0]">{what}</div>
-        <div className="text-[12px] text-[#7F8EA0] mt-1">{explain ?? "The original stays on the record. A new reversal document is posted with the opposite stock movement and the opposite journal entry."}</div>
+        <div className="text-[13px] text-[#223548]">{what}</div>
+        <div className="text-[12px] text-[#475E75] mt-1">{explain ?? "The original stays on the record. A new reversal document is posted with the opposite stock movement and the opposite journal entry."}</div>
         <Label>{`Why are you ${verb} it?`}</Label>
         <input className="input" value={reason} onChange={(e) => setReason(e.target.value)} autoFocus />
         <Label>Date</Label>

@@ -148,9 +148,9 @@ function PurchasingBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Purchasing</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[760px]">
           Order materials from a vendor, then receive them into stock. A receipt puts the goods in the store, owes the vendor on the GR/IR (goods received, invoice not yet received) account,
           and under standard costing records the difference between the price you paid and the standard cost as Purchase Price Variance. When the vendor&rsquo;s invoice arrives, enter it below: it is matched with the order and the receipt before you owe anything.
         </div>
@@ -208,7 +208,7 @@ function PurchasingBody() {
       {rcv && (
         <Modal title={`Receive goods — ${rcv.document_number}`} onClose={() => setRcv(null)} wide>
           <form onSubmit={receive}>
-            <div className="text-[12px] text-[#7F8EA0] mt-1">{rcv.vendors?.name}. Enter what actually arrived; you can receive an order in several deliveries.</div>
+            <div className="text-[12px] text-[#475E75] mt-1">{rcv.vendors?.name}. Enter what actually arrived; you can receive an order in several deliveries.</div>
             <Label>Receipt date</Label>
             <input className="input" type="date" style={{ maxWidth: 200 }} value={rcvDate} onChange={(e) => setRcvDate(e.target.value)} />
             <div className="overflow-x-auto mt-3">
@@ -222,7 +222,7 @@ function PurchasingBody() {
                     const set = (patch: Partial<typeof st>) => setRcvLines({ ...rcvLines, [l.id]: { ...st, ...patch } });
                     return (
                       <tr key={l.id}>
-                        <td>{l.description}<div className="text-[11px] text-[#7F8EA0]">{money(l.unit_cost)} each{lineInfo(l)?.pur_uom ? ` · ordered as ${qtyText(lineInfo(l)?.pur_qty ?? 0)} ${lineInfo(l)?.pur_uom} at ${money(lineInfo(l)?.pur_price ?? 0)}` : ""}</div></td>
+                        <td>{l.description}<div className="text-[11px] text-[#475E75]">{money(l.unit_cost)} each{lineInfo(l)?.pur_uom ? ` · ordered as ${qtyText(lineInfo(l)?.pur_qty ?? 0)} ${lineInfo(l)?.pur_uom} at ${money(lineInfo(l)?.pur_price ?? 0)}` : ""}</div></td>
                         <td style={{ textAlign: "right" }}>{qtyText(l.qty)}</td><td style={{ textAlign: "right" }}>{qtyText(got)}</td>
                         <td><input className="input" style={{ width: 90 }} type="number" min={0} step="any" disabled={outstanding(Number(l.qty), got) === 0} value={st.qty} onChange={(e) => set({ qty: e.target.value })} aria-label={`Quantity received of ${l.description}`} /></td>
                         <td>
@@ -235,7 +235,7 @@ function PurchasingBody() {
                           {item?.batch_tracked ? (
                             <div className="flex gap-1"><input className="input" style={{ width: 90 }} placeholder="Lot no." value={st.batch_no} onChange={(e) => set({ batch_no: e.target.value })} />
                               <input className="input" style={{ width: 140 }} type="date" value={st.expiry} onChange={(e) => set({ expiry: e.target.value })} aria-label="Expiry date" /></div>
-                          ) : <span className="text-[#7F8EA0] text-[12px]">not lot-tracked</span>}
+                          ) : <span className="text-[#475E75] text-[12px]">not lot-tracked</span>}
                         </td>
                       </tr>
                     );

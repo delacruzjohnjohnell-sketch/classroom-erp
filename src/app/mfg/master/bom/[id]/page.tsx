@@ -147,16 +147,16 @@ function BomBody() {
         <OutlineBtn onClick={() => router.push("/mfg/master?tab=boms")}><ArrowLeft size={13} /> All BOMs</OutlineBtn>
         <h1 className="text-[20px] font-semibold">{isNew ? "New bill of materials" : `${meta?.document_number} · version ${meta?.version}`}</h1>
         {meta && <Chip label={meta.status} tone={statusTone(meta.status)} />}
-        {parentItem && <span className="text-[12.5px] text-[#A3B1C2]">{parentItem.name} · low-level code {parentItem.low_level_code}</span>}
+        {parentItem && <span className="text-[12.5px] text-[#354A5F]">{parentItem.name} · low-level code {parentItem.low_level_code}</span>}
         <div className="ml-auto flex gap-2 flex-wrap">
           {editable && <GoldBtn onClick={save} disabled={busy || !dirty}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Save draft</GoldBtn>}
           {!isNew && !isTeacher && meta?.status === "DRAFT" && <GoldBtn onClick={() => setConfirm("activate")} disabled={busy || dirty} title={dirty ? "Save your changes first" : undefined}>Activate</GoldBtn>}
           {!isNew && !isTeacher && <OutlineBtn onClick={() => act("copy")} disabled={busy || dirty}><Copy size={13} /> New version</OutlineBtn>}
           {!isNew && !isTeacher && meta?.status !== "OBSOLETE" && meta?.status !== "DRAFT" && <OutlineBtn onClick={() => setConfirm("obsolete")} disabled={busy}>Make obsolete</OutlineBtn>}
-          {!isNew && !isTeacher && meta?.status === "DRAFT" && <OutlineBtn onClick={() => setConfirm("delete")} disabled={busy} style={{ color: "#FF6B7A", borderColor: "rgba(255,107,122,0.5)" }}><Trash2 size={13} /> Delete draft</OutlineBtn>}
+          {!isNew && !isTeacher && meta?.status === "DRAFT" && <OutlineBtn onClick={() => setConfirm("delete")} disabled={busy} style={{ color: "#D23B45", borderColor: "rgba(255,107,122,0.5)" }}><Trash2 size={13} /> Delete draft</OutlineBtn>}
         </div>
       </div>
-      {!editable && !isTeacher && !isNew && <div className="text-[12px] text-[#7F8EA0]">Only a draft can be edited. To change this structure, make a new version.</div>}
+      {!editable && !isTeacher && !isNew && <div className="text-[12px] text-[#475E75]">Only a draft can be edited. To change this structure, make a new version.</div>}
 
       <Panel title="Header">
         <div className="grid gap-x-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
@@ -213,7 +213,7 @@ function BomBody() {
           </table>
         </div>
         {editable && <div className="mt-3"><OutlineBtn onClick={() => { setLines([...lines, blankLine()]); setDirty(true); }}><Plus size={13} /> Add line</OutlineBtn></div>}
-        <div className="text-[11.5px] text-[#7F8EA0] mt-3">
+        <div className="text-[11.5px] text-[#475E75] mt-3">
           Scrap % adds that share on top of the quantity (5% scrap on 4 pieces needs 4.2). A phantom is built on the way and not stocked, so its own parts are needed instead.
           Co-products and by-products are outputs, not requirements; their cost shares split the cost of making them.
           The expected yield is the share of what you start that comes out good: at 90%, making 90 good units means starting 100. It adds to the item&rsquo;s own scrap %.
@@ -228,17 +228,17 @@ function BomBody() {
               <div><Label>On date</Label><input className="input" style={{ width: 160 }} type="date" value={exDate} onChange={(e) => setExDate(e.target.value)} /></div>
               <GoldBtn onClick={explode}>Explode</GoldBtn>
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">Uses the <b>active</b> structure on that date, all the way down, including parts of sub-assemblies. Draft versions are not used.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">Uses the <b>active</b> structure on that date, all the way down, including parts of sub-assemblies. Draft versions are not used.</div>
             {exRows && (
               <table className="mt-3">
                 <thead><tr><th>Item</th><th style={{ textAlign: "right" }}>Needed</th><th>Unit</th><th style={{ textAlign: "right" }}>In stock unit</th><th>Notes</th></tr></thead>
                 <tbody>
                   {exRows.map((r) => (
                     <tr key={r.seq}>
-                      <td style={{ paddingLeft: 10 + r.level * 18 }}>{r.level > 0 && <span className="text-[#7F8EA0]">└ </span>}{item(r.item_id)?.name ?? "—"}</td>
+                      <td style={{ paddingLeft: 10 + r.level * 18 }}>{r.level > 0 && <span className="text-[#475E75]">└ </span>}{item(r.item_id)?.name ?? "—"}</td>
                       <td style={{ textAlign: "right" }}>{n(r.qty)}</td><td>{r.uom}</td>
                       <td style={{ textAlign: "right" }}>{r.level === 0 ? "—" : `${n(r.base_qty)} ${r.base_uom}`}</td>
-                      <td className="text-[12px] text-[#A3B1C2]">{[r.level === 0 ? "the item itself" : "", r.is_phantom ? "phantom" : "", r.has_bom && r.level > 0 ? "made in-house" : "", r.scrap_pct > 0 ? `${n(r.scrap_pct)}% scrap` : ""].filter(Boolean).join(" · ")}</td>
+                      <td className="text-[12px] text-[#354A5F]">{[r.level === 0 ? "the item itself" : "", r.is_phantom ? "phantom" : "", r.has_bom && r.level > 0 ? "made in-house" : "", r.scrap_pct > 0 ? `${n(r.scrap_pct)}% scrap` : ""].filter(Boolean).join(" · ")}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -264,7 +264,7 @@ function BomBody() {
                 </tbody>
               </table>
             ))}
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">This shows where <b>{parentItem?.name}</b> is a component, so you can see what a change to it would reach.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">This shows where <b>{parentItem?.name}</b> is a component, so you can see what a change to it would reach.</div>
           </Panel>
 
           <Panel title="Compare with another version">
@@ -280,7 +280,7 @@ function BomBody() {
                     <tbody>
                       {cmp.map((c, i) => (
                         <tr key={i}>
-                          <td>{c.component_name}{c.kind !== "COMPONENT" ? <span className="text-[#7F8EA0]"> ({BOM_KINDS[c.kind as keyof typeof BOM_KINDS]})</span> : null}</td>
+                          <td>{c.component_name}{c.kind !== "COMPONENT" ? <span className="text-[#475E75]"> ({BOM_KINDS[c.kind as keyof typeof BOM_KINDS]})</span> : null}</td>
                           <td><Chip label={c.change} tone={CHANGE_TONE[c.change as keyof typeof CHANGE_TONE] ?? "muted"} /></td>
                           <td style={{ textAlign: "right" }}>{c.qty_a === null ? "—" : `${n(c.qty_a)} ${c.uom_a}${Number(c.scrap_a) > 0 ? ` (+${n(c.scrap_a)}%)` : ""}`}</td>
                           <td style={{ textAlign: "right" }}>{c.qty_b === null ? "—" : `${n(c.qty_b)} ${c.uom_b}${Number(c.scrap_b) > 0 ? ` (+${n(c.scrap_b)}%)` : ""}`}</td>

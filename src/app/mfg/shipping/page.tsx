@@ -147,7 +147,7 @@ function ShippingBody() {
     { key: "date", label: "Date", value: (r) => r.posting_date, width: 110 },
     { key: "memo", label: "What", value: (r) => r.memo ?? "", width: 260 },
     { key: "rev", label: "", value: (r) => (reversedSet.has(r.id) ? "Reversed" : ""), width: 110,
-      render: (r) => reversedSet.has(r.id) ? <span className="text-[#7F8EA0]">Reversed</span>
+      render: (r) => reversedSet.has(r.id) ? <span className="text-[#475E75]">Reversed</span>
         : canReverse(r, reversedSet) && !readOnly ? <TinyBtn type="button" onClick={(e) => { e.stopPropagation(); setRevDoc(r); }}>Reverse</TinyBtn> : null },
   ];
 
@@ -158,9 +158,9 @@ function ShippingBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Shipping</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[760px]">
           Finished goods leave stock when you <b>deliver</b> them. The delivery posts the cost of goods sold. The <b>invoice</b> posts the sale, the amount the customer owes and the VAT. They are separate steps, so the cost is recorded once, when the goods move.
           {readOnly && " You are looking at a student’s orders."}
         </div>
@@ -174,7 +174,7 @@ function ShippingBody() {
       <Panel title="Deliveries">
         <ListReport listKey="mfg-deliveries" rows={docs} columns={docCols} rowKey={(r) => r.id} exportName="deliveries" emptyText="Nothing has been delivered yet."
           onRowClick={(r) => setShowDoc(showDoc === r.id ? null : r.id)} />
-        {showDoc && <div className="mt-4"><div className="text-[11.5px] uppercase tracking-[0.08em] text-[#7F8EA0] mb-1.5">What this document posted to the books</div><PostingsPanel sourceIds={[showDoc]} /></div>}
+        {showDoc && <div className="mt-4"><div className="text-[11.5px] uppercase tracking-[0.08em] text-[#475E75] mb-1.5">What this document posted to the books</div><PostingsPanel sourceIds={[showDoc]} /></div>}
       </Panel>
 
       <SalesInvoicesPanel reloadKey={orders.length + delivered.length} />
@@ -190,7 +190,7 @@ function ShippingBody() {
                     const left = remaining(Number(l.qty), delivered[l.id] ?? 0);
                     return (
                       <tr key={l.id}>
-                        <td>{itemName(l)}{!l.item_id && <div className="text-[11px] text-[#7F8EA0]">A service: nothing to ship, invoiced in full.</div>}</td>
+                        <td>{itemName(l)}{!l.item_id && <div className="text-[11px] text-[#475E75]">A service: nothing to ship, invoiced in full.</div>}</td>
                         <td style={{ textAlign: "right" }}>{money(l.unit_price)}</td>
                         <td style={{ textAlign: "right" }}>{qtyText(l.qty)}</td>
                         <td style={{ textAlign: "right" }}>{l.item_id ? qtyText(delivered[l.id] ?? 0) : "—"}</td>
@@ -214,7 +214,7 @@ function ShippingBody() {
                 <div><Label>Invoice due</Label><input className="input" type="date" value={due} onChange={(e) => setDue(e.target.value)} /></div>
               </div>
             )}
-            <div className="text-[11.5px] text-[#7F8EA0] mt-3">Goods are taken from the store at the item&rsquo;s cost, earliest-expiry lot first. The invoice covers what has been delivered and not yet invoiced; post the draft invoice on the Sales page.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-3">Goods are taken from the store at the item&rsquo;s cost, earliest-expiry lot first. The invoice covers what has been delivered and not yet invoiced; post the draft invoice on the Sales page.</div>
             <div className="flex gap-2 justify-end mt-5 flex-wrap">
               <OutlineBtn type="button" onClick={() => setOpen(null)} disabled={busy}>Close</OutlineBtn>
               {canShip && sums.sent > sums.billed + 0.000001 && <OutlineBtn type="button" onClick={invoice} disabled={busy}>Create invoice for what was delivered</OutlineBtn>}

@@ -38,7 +38,7 @@ export default function DeadStockPanel({ items }: { items: MasterItem[] }) {
 
   return (
     <Panel title="Slow-moving and dead stock">
-      <div className="text-[12px] text-[#7F8EA0] mb-2">Items you hold that have not been issued to production or delivered to a customer for the number of days below. Money sitting in stock that does not move is a cost of its own.</div>
+      <div className="text-[12px] text-[#475E75] mb-2">Items you hold that have not been issued to production or delivered to a customer for the number of days below. Money sitting in stock that does not move is a cost of its own.</div>
       <div className="flex items-end gap-2 mb-3">
         <div><Label>Idle for at least (days)</Label><input className="input" style={{ width: 120 }} type="number" min={0} step={1} value={days} onChange={(e) => setDays(e.target.value)} /></div>
       </div>

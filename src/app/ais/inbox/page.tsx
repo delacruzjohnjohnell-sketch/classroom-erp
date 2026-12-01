@@ -57,9 +57,9 @@ function Inbox_() {
   return (
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1100px] flex flex-col gap-5">
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Accounting seat · {inst.topic ?? "Practice set"}</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Accounting seat · {inst.topic ?? "Practice set"}</div>
         <h1 className="text-[20px] font-bold mt-1">{inst.title}</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[780px]">{inst.summary}</div>
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[780px]">{inst.summary}</div>
       </div>
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
@@ -69,7 +69,7 @@ function Inbox_() {
         <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
-      <div className="text-[12px] text-[#7F8EA0]">
+      <div className="text-[12px] text-[#475E75]">
         {inst.mode === "IMMEDIATE"
           ? "Practice round: you see whether each decision was right straight away, and a wrong journal for a valid document is refused."
           : "Graded round: every decision is final and posts as you chose. Nothing is revealed until you close the Accounting phase."}
@@ -83,7 +83,7 @@ function Inbox_() {
             {rows.map((r) => (
               <tr key={r.id} onClick={() => router.push(`/ais/inbox/${r.id}`)} style={{ cursor: "pointer" }}>
                 <td>{r.seq}</td>
-                <td><b>{r.title}</b>{r.wrong_attempts > 0 && r.status === "PENDING" && <span className="text-[11px] text-[#FF6B7A]"> · {r.wrong_attempts} refused {r.wrong_attempts === 1 ? "try" : "tries"}</span>}</td>
+                <td><b>{r.title}</b>{r.wrong_attempts > 0 && r.status === "PENDING" && <span className="text-[11px] text-[#D23B45]"> · {r.wrong_attempts} refused {r.wrong_attempts === 1 ? "try" : "tries"}</span>}</td>
                 <td>{r.doc_date}</td>
                 <td><span className="text-[11.5px] font-semibold" style={{ color: statusText(r).tone }}>● {statusText(r).label}</span></td>
                 {showPoints && <td style={{ textAlign: "right" }}>{r.points === null ? "" : `${r.points} / ${r.max_points}`}</td>}
@@ -93,13 +93,13 @@ function Inbox_() {
         </table>
         <div className="flex gap-2 mt-4 flex-wrap">
           {open && next && <GoldBtn onClick={() => router.push(`/ais/inbox/${next}`)}>Review the next document</GoldBtn>}
-          {open && <button onClick={() => setClosing(true)} className="border border-hairline rounded-md px-3 py-1.5 text-[12.5px] text-[#A3B1C2]">Close the Accounting phase…</button>}
+          {open && <button onClick={() => setClosing(true)} className="border border-hairline rounded-md px-3 py-1.5 text-[12.5px] text-[#354A5F]">Close the Accounting phase…</button>}
         </div>
       </Panel>
 
       {!open && (
         <Panel title="The Accounting phase is closed">
-          <div className="text-[12.5px] text-[#A3B1C2]">
+          <div className="text-[12.5px] text-[#354A5F]">
             The books are locked through {inst.lock_date ?? "the end of the period"}. Everything you posted is now the population the Audit seat will test. Wrongly posted documents are for the Audit seat to find.
           </div>
         </Panel>

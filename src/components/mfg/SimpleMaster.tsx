@@ -116,7 +116,7 @@ export default function SimpleMaster({
 
   return (
     <Panel title={title}>
-      {hint && <div className="text-[12px] text-[#7F8EA0] mb-3">{hint}</div>}
+      {hint && <div className="text-[12px] text-[#475E75] mb-3">{hint}</div>}
       <ListReport
         listKey={`master-${table}`} rows={all} columns={cols} rowKey={(r) => String(r[keyCol])} exportName={table.replace("mfg_", "")}
         toolbar={!readOnly ? <GoldBtn onClick={() => open(null)}><Plus size={13} /> {addLabel}</GoldBtn> : undefined}
@@ -164,7 +164,7 @@ export default function SimpleMaster({
                     )}
                   </>
                 )}
-                {f.help && <div className="text-[11.5px] text-[#7F8EA0] mt-1">{f.help}</div>}
+                {f.help && <div className="text-[11.5px] text-[#475E75] mt-1">{f.help}</div>}
               </div>
             ))}
             <div className="flex gap-2 justify-end mt-5">

@@ -43,11 +43,11 @@ export default function DatePromptDialog({
 
   return (
     <Modal title={title} onClose={onCancel}>
-      {message && <div className="text-[13px] text-[#A3B1C2] leading-relaxed mt-2">{message}</div>}
+      {message && <div className="text-[13px] text-[#354A5F] leading-relaxed mt-2">{message}</div>}
       <Label>{label}</Label>
       <input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
       {locked && (
-        <div className="text-[12px] mt-2" style={{ color: "#FF6B7A" }}>
+        <div className="text-[12px] mt-2" style={{ color: "#D23B45" }}>
           The books are locked through {lockedThrough}, so nothing can be dated on or before that day. Pick a later date, or move the lock under Financials → Journal entries.
         </div>
       )}
@@ -55,7 +55,7 @@ export default function DatePromptDialog({
         <OutlineBtn onClick={onCancel} disabled={busy}>Cancel</OutlineBtn>
         <GoldBtn
           disabled={busy || !date || locked}
-          style={danger ? { background: "#FF6B7A", color: "#04121A", borderColor: "#FF6B7A" } : undefined}
+          style={danger ? { background: "#D23B45", color: "#04121A", borderColor: "#D23B45" } : undefined}
           onClick={async () => {
             setBusy(true);
             try { await onConfirm(date); } finally { setBusy(false); }

@@ -66,13 +66,13 @@ export default function PracticeSetsPanel({ sets, onChanged }: { sets: SetRow[];
   if (state === undefined) return <div className="py-6 flex justify-center"><Loader2 className="animate-spin" size={18} color={VIOLET} /></div>;
   return (
     <div className="flex flex-col gap-3">
-      <div className="text-[12.5px] text-[#A3B1C2] max-w-[780px]">
+      <div className="text-[12.5px] text-[#354A5F] max-w-[780px]">
         Put the students in teams first (the AIS companies above: add an Accounting student and an Audit student). Then open a set: any member of a team can start it, and the whole
         team works on it in the company you made, with numbers of its own. <b>Practice</b> explains each answer straight away; <b>Graded</b> shows results only after the Audit closes.
         Close it to stop new starts. A team that already has a set needs your &ldquo;Start a new round&rdquo; for another.
       </div>
       {state === null && <div className="rounded-lg bg-amber-50 p-3 text-[12.5px] text-amber-900">The sets can&rsquo;t be opened to the class until the database update 0088 is applied.</div>}
-      {rows.length === 0 ? <div className="text-[12.5px] text-[#7F8EA0]">No practice set yet.</div> : (
+      {rows.length === 0 ? <div className="text-[12.5px] text-[#475E75]">No practice set yet.</div> : (
         <table>
           <thead><tr><th>Set</th><th style={{ textAlign: "right" }}>Documents</th><th>Mode</th><th>Books lock on</th><th>For the class</th><th /></tr></thead>
           <tbody>
@@ -81,7 +81,7 @@ export default function PracticeSetsPanel({ sets, onChanged }: { sets: SetRow[];
               const changed = isOpen && st && (st.mode !== d.mode || (st.lock ?? "") !== d.lock);
               return (
                 <tr key={x.id}>
-                  <td><b>{x.title}</b><div className="text-[11px] text-[#7F8EA0]">{x.topic} · {x.id}{!x.installed ? " · ships with the app, not installed yet" : ""}</div></td>
+                  <td><b>{x.title}</b><div className="text-[11px] text-[#475E75]">{x.topic} · {x.id}{!x.installed ? " · ships with the app, not installed yet" : ""}</div></td>
                   <td style={{ textAlign: "right" }}>{x.txns}</td>
                   <td>
                     <select className="input" value={d.mode} onChange={(e) => setDraft(x.id, { mode: e.target.value as Mode })} disabled={state === null} aria-label={`Mode for ${x.title}`}>
@@ -90,8 +90,8 @@ export default function PracticeSetsPanel({ sets, onChanged }: { sets: SetRow[];
                   </td>
                   <td><input className="input" type="date" value={d.lock} onChange={(e) => setDraft(x.id, { lock: e.target.value })} disabled={state === null} aria-label={`Lock date for ${x.title}`} /></td>
                   <td>
-                    {isOpen ? <b style={{ color: "#2E9E5B" }}>Open</b> : <span className="text-[#7F8EA0]">{x.installed ? "Closed" : "Not installed"}</span>}
-                    {st && st.started > 0 && <div className="text-[11px] text-[#7F8EA0]">{st.started} team{st.started === 1 ? "" : "s"} started</div>}
+                    {isOpen ? <b style={{ color: "#2E9E5B" }}>Open</b> : <span className="text-[#475E75]">{x.installed ? "Closed" : "Not installed"}</span>}
+                    {st && st.started > 0 && <div className="text-[11px] text-[#475E75]">{st.started} team{st.started === 1 ? "" : "s"} started</div>}
                   </td>
                   <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                     {isOpen ? (

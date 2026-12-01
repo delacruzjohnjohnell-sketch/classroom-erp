@@ -24,7 +24,7 @@ function RoleBoxes({ value, onChange, disabled }: { value: TeamRole[]; onChange:
       {ROLES.map((r) => (
         <label key={r.key} className="flex items-start gap-2 text-[12.5px]" title={r.does}>
           <input type="checkbox" className="mt-0.5" checked={value.includes(r.key)} disabled={disabled} onChange={() => onChange(toggleRole(value, r.key))} />
-          <span><b>{r.label}</b><span className="block text-[11px] text-[#7F8EA0]">{r.does}</span></span>
+          <span><b>{r.label}</b><span className="block text-[11px] text-[#475E75]">{r.does}</span></span>
         </label>
       ))}
     </div>
@@ -116,17 +116,17 @@ export default function TeamsPage() {
       <div className="flex items-center justify-between px-6 py-4 bg-panel border-b border-hairline">
         <div>
           <div className="font-serif text-lg font-bold">Manufacturing team companies</div>
-          <div className="text-xs text-[#7F8EA0]">Teacher · {profile.full_name}</div>
+          <div className="text-xs text-[#475E75]">Teacher · {profile.full_name}</div>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => router.push("/mfg/compare")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]">Class comparison</button>
-          <button onClick={() => router.push("/teacher")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><ArrowLeft size={15} /> Class overview</button>
-          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><LogOut size={14} /> Sign out</button>
+          <button onClick={() => router.push("/mfg/compare")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]">Class comparison</button>
+          <button onClick={() => router.push("/teacher")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><ArrowLeft size={15} /> Class overview</button>
+          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><LogOut size={14} /> Sign out</button>
         </div>
       </div>
 
       <div className="px-1 py-2 sm:px-6 sm:py-6 max-w-[1000px] w-full mx-auto flex flex-col gap-5">
-        <div className="text-[12.5px] text-[#A3B1C2] max-w-[780px]">
+        <div className="text-[12.5px] text-[#354A5F] max-w-[780px]">
           Each student runs their own <b>solo company</b> first, and sets it up themselves. A <b>team company</b> is made here, by you: you add the students and give each one or more roles.
           Everyone in the team sees the whole set of books, but each role can post only in its own area, and nobody approves a voucher they prepared. You stay the final override.
         </div>
@@ -154,7 +154,7 @@ export default function TeamsPage() {
 
         <Panel title="The roles">
           <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
-            {ROLES.map((r) => <div key={r.key} className="text-[12.5px]"><b>{r.label}</b><div className="text-[#7F8EA0] text-[11.5px]">{r.does}</div></div>)}
+            {ROLES.map((r) => <div key={r.key} className="text-[12.5px]"><b>{r.label}</b><div className="text-[#475E75] text-[11.5px]">{r.does}</div></div>)}
           </div>
         </Panel>
       </div>
@@ -168,7 +168,7 @@ export default function TeamsPage() {
             <select className="input" value={costing} onChange={(e) => setCosting(e.target.value as "STANDARD" | "ACTUAL")}>
               <option value="STANDARD">Standard costing</option><option value="ACTUAL">Actual (moving average) costing</option>
             </select>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">The company starts with the same chart of accounts and master data as a student&rsquo;s own. You are not a member of it; add the students on the next step.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">The company starts with the same chart of accounts and master data as a student&rsquo;s own. You are not a member of it; add the students on the next step.</div>
             <div className="flex gap-2 justify-end mt-5"><OutlineBtn type="button" onClick={() => setCreating(false)} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="submit" disabled={busy || !name.trim()}>Create</GoldBtn></div>
           </form>
         </Modal>
@@ -176,11 +176,11 @@ export default function TeamsPage() {
 
       {manage && (
         <Modal title={`${manage.name} — members and roles`} onClose={() => setManage(null)} wide>
-          {roster.length === 0 && <div className="text-[12.5px] text-[#7F8EA0] mb-3">No members yet. Add students below.</div>}
+          {roster.length === 0 && <div className="text-[12.5px] text-[#475E75] mb-3">No members yet. Add students below.</div>}
           {roster.map((m) => (
             <div key={m.user_id} className="border border-hairline rounded-md p-3 mb-3">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <div className="text-[13px] font-semibold">{m.full_name ?? "Student"} <span className="text-[11.5px] font-normal text-[#7F8EA0]">· {rolesText(m.roles)}</span></div>
+                <div className="text-[13px] font-semibold">{m.full_name ?? "Student"} <span className="text-[11.5px] font-normal text-[#475E75]">· {rolesText(m.roles)}</span></div>
                 <div className="flex gap-1.5">
                   <TinyBtn type="button" disabled={busy} onClick={() => saveMember(m.user_id)}>Save roles</TinyBtn>
                   <TinyBtn type="button" disabled={busy} onClick={() => removeMember(m)} aria-label={`Remove ${m.full_name ?? "student"}`}><Trash2 size={11} /></TinyBtn>

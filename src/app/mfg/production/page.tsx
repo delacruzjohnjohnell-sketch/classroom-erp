@@ -86,9 +86,9 @@ function ProductionBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Production</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[760px]">
           A production order turns materials into finished goods. Issue the materials, confirm the work and the hours, then receive the good units into stock; each step posts to work in process, and whatever is left over when it is done is the variance.
           {readOnly && " You are looking at a student’s orders."}
         </div>
@@ -113,7 +113,7 @@ function ProductionBody() {
               <div><Label>Finishes (optional)</Label><input className="input" type="date" value={form.planned_end} onChange={(e) => setForm({ ...form, planned_end: e.target.value })} /></div>
             </div>
             <label className="flex items-center gap-2 text-[13px] mt-3.5"><input type="checkbox" checked={form.backflush} onChange={(e) => setForm({ ...form, backflush: e.target.checked })} /> Backflush materials (take them out of stock automatically when the work is confirmed)</label>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">The order copies the active bill of materials and routing on the start date, and the item&rsquo;s standard cost, so later changes don&rsquo;t move an order that has started.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">The order copies the active bill of materials and routing on the start date, and the item&rsquo;s standard cost, so later changes don&rsquo;t move an order that has started.</div>
             <div className="flex gap-2 justify-end mt-5">
               <OutlineBtn type="button" onClick={() => setModal(false)} disabled={busy}>Cancel</OutlineBtn>
               <GoldBtn type="submit" disabled={busy}>Create order</GoldBtn>

@@ -88,10 +88,10 @@ export default function InventoryReports({ kind, company, preparedBy }: { kind: 
             </select></div>
         )}
         {dates}
-        {kind === "stockcard" && <label className="text-[12.5px] text-[#A3B1C2] flex items-center gap-2 pb-2.5"><input type="checkbox" checked={withWip} onChange={(e) => setWithWip(e.target.checked)} /> Include the shop floor</label>}
+        {kind === "stockcard" && <label className="text-[12.5px] text-[#354A5F] flex items-center gap-2 pb-2.5"><input type="checkbox" checked={withWip} onChange={(e) => setWithWip(e.target.checked)} /> Include the shop floor</label>}
       </div>
 
-      {kind === "stockcard" && (!item ? <div className="py-10 text-center text-[13px] text-[#7F8EA0]">Choose an item to see its stock card.</div> : card && (
+      {kind === "stockcard" && (!item ? <div className="py-10 text-center text-[13px] text-[#475E75]">Choose an item to see its stock card.</div> : card && (
         <ReportSheet company={company} title="Stock Card" period={`${name(item)} (${unit(item)}) — ${shortDate(from)} to ${shortDate(to)}`} unitNote="(Quantities in the item’s unit; values in Philippine peso)" exportName="stock-card" preparedBy={preparedBy}
           csv={[["Date", "Document", "Type", "Details", "Location", "In", "Out", "Unit cost", "Value in", "Value out", "Balance qty", "Balance value"],
             ...card.map((r) => [r.posting_date, r.document_number ?? "", r.doc_type ?? "", r.memo ?? "", r.location ?? "", csvN(r.qty_in), csvN(r.qty_out), csvN(r.unit_cost), csvN(r.value_in), csvN(r.value_out), csvN(r.balance_qty), csvN(r.balance_value)])]}

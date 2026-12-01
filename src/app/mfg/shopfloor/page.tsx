@@ -150,7 +150,7 @@ function ShopFloorBody() {
     { key: "h", label: "Hours", value: (r) => Number(r.hours), align: "right", width: 80, render: (r) => qtyText(r.hours) },
     { key: "note", label: "Note", value: (r) => r.note ?? "", width: 240 },
     { key: "st", label: "Status", value: (r) => (r.voided_at ? "Voided" : "Counts"), filter: true, width: 150,
-      render: (r) => r.voided_at ? <span title={r.void_reason ?? ""} className="text-[#7F8EA0]">Voided{r.void_reason ? `: ${r.void_reason}` : ""}</span> : !readOnly ? <span onClick={(e) => e.stopPropagation()}><TinyBtn type="button" disabled={busy} onClick={() => setVoiding(r)}>Void</TinyBtn></span> : "Counts" },
+      render: (r) => r.voided_at ? <span title={r.void_reason ?? ""} className="text-[#475E75]">Voided{r.void_reason ? `: ${r.void_reason}` : ""}</span> : !readOnly ? <span onClick={(e) => e.stopPropagation()}><TinyBtn type="button" disabled={busy} onClick={() => setVoiding(r)}>Void</TinyBtn></span> : "Counts" },
   ];
 
   if (loading) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#F2B13C" /></div>;
@@ -158,9 +158,9 @@ function ShopFloorBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: MONO }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: MONO }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Shop floor</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[800px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[800px]">
           The <b>dispatch list</b> tells each work centre what to run next: most urgent orders first, then the earliest due date. A step is <b>ready</b> only for the units the step before has finished.
           <b> OEE</b> shows how well each work centre used its time: how much it was available, how fast it ran, and how many of its units were good.
           {readOnly && " You are looking at a student’s shop floor."}
@@ -169,7 +169,7 @@ function ShopFloorBody() {
 
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
         <KpiCard icon={<ListChecks size={14} />} label="Operations ready to run" value={ready} accent="#5AA9FF" />
-        <KpiCard icon={<AlertTriangle size={14} />} label="Late operations" value={late} accent={late ? "#FF6B7A" : "#22D3C5"} />
+        <KpiCard icon={<AlertTriangle size={14} />} label="Late operations" value={late} accent={late ? "#D23B45" : "#22D3C5"} />
         <KpiCard icon={<Clock size={14} />} label="Stopped in the last 7 days" value={`${qtyText(downWeek)} h`} accent="#F2B13C" />
         <KpiCard icon={<Gauge size={14} />} label={`OEE, last ${weeks} weeks`} value={pct(allOee.oee)} accent={OEE_TONE_COLOR[oeeTone(allOee.oee)]} />
       </div>
@@ -177,7 +177,7 @@ function ShopFloorBody() {
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/shopfloor?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#A3B1C2] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 
@@ -191,11 +191,11 @@ function ShopFloorBody() {
                 <option value="">All work centres</option>
                 {centres.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
               </select></div>
-            <div className="text-[11.5px] text-[#7F8EA0] pb-2.5">Only released orders appear, and only operations that still have units to make. Priority 1 is the most urgent; 5 is the usual.</div>
+            <div className="text-[11.5px] text-[#475E75] pb-2.5">Only released orders appear, and only operations that still have units to make. Priority 1 is the most urgent; 5 is the usual.</div>
           </div>
           <ListReport listKey="mfg-dispatch" rows={shown} columns={dispatchCols} rowKey={(r) => `${r.order_id}:${r.op_no}`} exportName="dispatch-list"
             emptyText="Nothing to run. Release a production order, and its operations appear here at their work centres." />
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">“Confirm” opens the order, where you record units made, scrap and hours for the operation.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">“Confirm” opens the order, where you record units made, scrap and hours for the operation.</div>
         </Panel>
       )}
 
@@ -207,13 +207,13 @@ function ShopFloorBody() {
                 <select className="input" value={weeks} onChange={(e) => setWeeks(e.target.value)}>
                   <option value="4">4 weeks</option><option value="8">8 weeks</option><option value="13">13 weeks</option>
                 </select></div>
-              <div className="text-[11.5px] text-[#7F8EA0] pb-2.5">One column per week, weeks start on Monday.</div>
+              <div className="text-[11.5px] text-[#475E75] pb-2.5">One column per week, weeks start on Monday.</div>
             </div>
-            <div className="text-[12px] text-[#A3B1C2] mt-3 max-w-[860px]">
+            <div className="text-[12px] text-[#354A5F] mt-3 max-w-[860px]">
               <b>Availability</b> = (planned time − stoppages − set-up) ÷ planned time. <b>Performance</b> = the hours the units should have taken ÷ the machine hours actually run. <b>Quality</b> = good units ÷ all units made.
               <b> OEE</b> is the three multiplied. Planned stops (breaks, planned maintenance) are taken off the planned time. Time when nothing was scheduled is not counted as a loss.
             </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] text-[#7F8EA0] mt-2">
+            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] text-[#475E75] mt-2">
               {(["world", "typical", "low"] as const).map((t) => <span key={t}><span style={{ display: "inline-block", width: 10, height: 10, background: OEE_TONE_COLOR[t], marginRight: 5, borderRadius: 2 }} />{OEE_TONE_LABEL[t]}</span>)}
             </div>
           </Panel>
@@ -236,20 +236,20 @@ function ShopFloorBody() {
                 <Panel key={wc.id} title={`${wc.code} · ${wc.name}`}>
                   <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
                     <div>
-                      <div className="text-[11px] uppercase tracking-[0.08em] text-[#7F8EA0]" style={{ fontFamily: MONO }}>OEE</div>
+                      <div className="text-[11px] uppercase tracking-[0.08em] text-[#475E75]" style={{ fontFamily: MONO }}>OEE</div>
                       <div className="text-[34px] font-semibold leading-none" style={{ color: OEE_TONE_COLOR[tone], fontFamily: MONO }}>{pct(o.oee)}</div>
-                      <div className="text-[11.5px] text-[#7F8EA0] mt-1">{OEE_TONE_LABEL[tone]}</div>
+                      <div className="text-[11.5px] text-[#475E75] mt-1">{OEE_TONE_LABEL[tone]}</div>
                     </div>
                     {([["Availability", o.availability], ["Performance", o.performance], ["Quality", o.quality]] as const).map(([label, v]) => (
                       <div key={label}>
-                        <div className="text-[11px] uppercase tracking-[0.08em] text-[#7F8EA0]" style={{ fontFamily: MONO }}>{label}</div>
+                        <div className="text-[11px] uppercase tracking-[0.08em] text-[#475E75]" style={{ fontFamily: MONO }}>{label}</div>
                         <div className="text-[20px] font-semibold" style={{ fontFamily: MONO }}>{pct(v)}</div>
                         {label === "Performance" && v !== null && v > 1.0001 && <div className="text-[11px]" style={{ color: "#F2B13C" }}>Above 100 %: check the standard times</div>}
                       </div>
                     ))}
                   </div>
-                  {loss && <div className="text-[12.5px] mt-3"><b>Biggest loss:</b> {LOSS_LABEL[loss.kind]} — about {qtyText(loss.hours)} h. <span className="text-[#7F8EA0]">{LOSS_HELP[loss.kind]}</span></div>}
-                  {t.good + t.scrap === 0 && <div className="text-[12.5px] text-[#7F8EA0] mt-3">Nothing was confirmed on this work centre in this period.</div>}
+                  {loss && <div className="text-[12.5px] mt-3"><b>Biggest loss:</b> {LOSS_LABEL[loss.kind]} — about {qtyText(loss.hours)} h. <span className="text-[#475E75]">{LOSS_HELP[loss.kind]}</span></div>}
+                  {t.good + t.scrap === 0 && <div className="text-[12.5px] text-[#475E75] mt-3">Nothing was confirmed on this work centre in this period.</div>}
 
                   <div className="overflow-x-auto mt-3" role="region" aria-label={`OEE by week for ${wc.name}`} tabIndex={0}>
                     <svg width={Math.max(list.length * cw + 40, 200)} height={chartH} style={{ fontFamily: MONO, fontSize: 10.5, display: "block" }}>
@@ -262,8 +262,8 @@ function ShopFloorBody() {
                         return (
                           <g key={r.bucket_no} transform={`translate(${38 + i * cw}, 0)`}>
                             {v !== null && <rect x={6} y={top} width={cw - 14} height={Math.max(y(0) - top, 2)} rx={2} fill={OEE_TONE_COLOR[oeeTone(v)]}><title>{`${bucketHeading(r.bucket_start, 7)}: OEE ${pct(v)}`}</title></rect>}
-                            <text x={cw / 2 - 1} y={chartH - 8} textAnchor="middle" fill="#7F8EA0">{bucketHeading(r.bucket_start, 7)}</text>
-                            {v !== null && <text x={cw / 2 - 1} y={Math.max(top - 3, 10)} textAnchor="middle" fill="#A3B1C2">{Math.round(v * 100)}</text>}
+                            <text x={cw / 2 - 1} y={chartH - 8} textAnchor="middle" fill="#475E75">{bucketHeading(r.bucket_start, 7)}</text>
+                            {v !== null && <text x={cw / 2 - 1} y={Math.max(top - 3, 10)} textAnchor="middle" fill="#354A5F">{Math.round(v * 100)}</text>}
                           </g>
                         );
                       })}
@@ -286,7 +286,7 @@ function ShopFloorBody() {
                       </tbody>
                     </table>
                   </div>
-                  {byCat.length > 0 && <div className="text-[12px] text-[#A3B1C2] mt-2">Logged stoppages in this period: {byCat.map((x) => `${x.label} ${qtyText(x.hours)} h`).join(" · ")}</div>}
+                  {byCat.length > 0 && <div className="text-[12px] text-[#354A5F] mt-2">Logged stoppages in this period: {byCat.map((x) => `${x.label} ${qtyText(x.hours)} h`).join(" · ")}</div>}
                 </Panel>
               );
             })}
@@ -315,14 +315,14 @@ function ShopFloorBody() {
                 <input className="input" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder="What happened" />
                 <div className="flex gap-3 items-center mt-3 flex-wrap">
                   <GoldBtn type="submit" disabled={busy}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Log it</GoldBtn>
-                  <span className="text-[11.5px] text-[#7F8EA0]">{DOWNTIME_CATEGORIES.find(([k]) => k === form.category)?.[2]}</span>
+                  <span className="text-[11.5px] text-[#475E75]">{DOWNTIME_CATEGORIES.find(([k]) => k === form.category)?.[2]}</span>
                 </div>
               </form>
             </Panel>
           )}
           <Panel title="Stoppages">
             <ListReport listKey="mfg-downtime" rows={downtime} columns={downCols} rowKey={(r) => r.id} exportName="downtime" emptyText="No stoppages logged." />
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">Entries are never edited. A mistake is voided with a reason and then no longer counts toward availability.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">Entries are never edited. A mistake is voided with a reason and then no longer counts toward availability.</div>
           </Panel>
         </>
       )}

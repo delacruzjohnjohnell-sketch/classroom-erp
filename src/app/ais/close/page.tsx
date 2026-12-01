@@ -59,9 +59,9 @@ function Close() {
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1200px] flex flex-col gap-5">
       <FormStyles />
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Accounting seat · Period-end close</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Accounting seat · Period-end close</div>
         <h1 className="text-[20px] font-bold mt-1">Close the books and read the statements</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[860px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[860px]">
           Everything the other desks posted is in the ledger. Before the statements are final you record two <b>adjusting entries</b> (an estimate and an accrual) and then the <b>closing entries</b>.
           The trial balance, income statement and balance sheet below update live, so you can see what each step changes. They run through {f.through}.
         </div>
@@ -71,11 +71,11 @@ function Close() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<CheckCircle2 size={14} />} label="Close steps done" value={`${done} of ${st.tasks.length}`} accent="#22D3C5" />
         <KpiCard icon={<FileText size={14} />} label="Net income" value={money(n(f.income.net_income))} accent="#F2B13C" />
-        <KpiCard icon={<Scale size={14} />} label="Balance sheet" value={f.balance.balanced ? "Balances" : "Out of balance"} accent={f.balance.balanced ? "#22D3C5" : "#FF6B7A"} />
+        <KpiCard icon={<Scale size={14} />} label="Balance sheet" value={f.balance.balanced ? "Balances" : "Out of balance"} accent={f.balance.balanced ? "#22D3C5" : "#D23B45"} />
         <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
-      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#A3B1C2]">The Accounting phase is closed, so this page is read-only now.</div>}
+      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#354A5F]">The Accounting phase is closed, so this page is read-only now.</div>}
 
       <Panel title="Period-end steps (in order)">
         <table>
@@ -147,7 +147,7 @@ function Close() {
         <Panel title={`How you did: ${score.points} of ${score.max}`}>
           <table>
             <thead><tr><th>Step</th><th>Points</th><th>Result</th><th>The reasoning</th></tr></thead>
-            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#A3B1C2" }}>{r.why}</td></tr>))}</tbody>
+            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#354A5F" }}>{r.why}</td></tr>))}</tbody>
           </table>
         </Panel>
       )}

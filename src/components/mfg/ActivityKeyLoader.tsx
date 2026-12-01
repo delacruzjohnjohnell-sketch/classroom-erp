@@ -46,7 +46,7 @@ export default function ActivityKeyLoader() {
     <>
       {ACTIVITIES.filter((a) => available.includes(a.id)).map((a) => (
         <Panel key={a.id} title={`${a.name} answer key`}>
-          <div className="text-[12.5px] text-[#A3B1C2] max-w-[820px]">
+          <div className="text-[12.5px] text-[#354A5F] max-w-[820px]">
             Your teacher has released the answer key for <b>{a.name} Manufacturing</b>. It opens as a separate, read-only company called <i>{a.name} answer key</i>:
             {" "}{a.what}, done exactly as the exercise says, with the months closed. Use the company switcher at the top to move between your own company
             and the key, and compare the items, standard costs, stock, vouchers, reports and the trial balance. Your own company is never changed, and you cannot post in the key.

@@ -131,13 +131,13 @@ function EstimateBody() {
         <KpiCard icon={<span>%</span>} label="Carried by this item" value={`${Number(e.main_share_pct)}%`} />
       </div>
       {Number(e.main_share_pct) < 100 && (
-        <div className="text-[12px] text-[#A3B1C2]">The other {100 - Number(e.main_share_pct)}% of the lot&rsquo;s cost belongs to its co-products and by-products, which are listed below with their own unit costs.</div>
+        <div className="text-[12px] text-[#354A5F]">The other {100 - Number(e.main_share_pct)}% of the lot&rsquo;s cost belongs to its co-products and by-products, which are listed below with their own unit costs.</div>
       )}
       {!standard && <div className="text-[12.5px] px-3 py-2 rounded-md border border-[rgba(242,177,60,0.4)] bg-[rgba(242,177,60,0.08)]">Your company uses actual costing, so this estimate is for planning only. It can&rsquo;t be marked or released.</div>}
 
       {hasWarnings && (
         <Panel title="Warnings">
-          <div className="text-[12px] text-[#7F8EA0] mb-2">The estimate was still worked out, but these gaps mean it is not complete. Fix them, then make a new estimate.</div>
+          <div className="text-[12px] text-[#475E75] mb-2">The estimate was still worked out, but these gaps mean it is not complete. Fix them, then make a new estimate.</div>
           <ul className="flex flex-col gap-1.5">
             {e.warnings.map((w, i) => <li key={i} className="flex gap-2 text-[13px]"><AlertTriangle size={14} className="shrink-0 mt-0.5" color="#F2B13C" />{w}</li>)}
           </ul>
@@ -152,7 +152,7 @@ function EstimateBody() {
                 <div className="text-[13px]">{ELEMENT_LABEL[t.element]}</div>
                 <div className="h-2.5 rounded-full bg-[#1B2634] overflow-hidden"><div className="h-full rounded-full" style={{ width: `${percentOf(t.amount, grand)}%`, background: BAR[t.element] }} /></div>
                 <div className="text-right text-[13px]" style={{ fontVariantNumeric: "tabular-nums" }}>{money(t.amount)}</div>
-                <div className="text-right text-[12px] text-[#A3B1C2]">{percentOf(t.amount, grand)}%</div>
+                <div className="text-right text-[12px] text-[#354A5F]">{percentOf(t.amount, grand)}%</div>
               </div>
             ))}
           </div>
@@ -165,7 +165,7 @@ function EstimateBody() {
           <tbody>
             {items.map((i) => (
               <tr key={i.item_id}>
-                <td style={{ paddingLeft: 10 + i.level * 18 }}>{i.level > 0 && <span className="text-[#7F8EA0]">└ </span>}{name(i.item_id)}{i.item_id === e.item_id ? <span className="text-[#7F8EA0]"> (the item itself)</span> : null}</td>
+                <td style={{ paddingLeft: 10 + i.level * 18 }}>{i.level > 0 && <span className="text-[#475E75]">└ </span>}{name(i.item_id)}{i.item_id === e.item_id ? <span className="text-[#475E75]"> (the item itself)</span> : null}</td>
                 <td style={{ textAlign: "right" }}>{Number(i.qty).toLocaleString("en-PH", { maximumFractionDigits: 4 })}</td>
                 <td style={{ textAlign: "right" }}>{unitMoney(i.unit_cost)}</td>
                 <td style={{ textAlign: "right" }}>{money(i.total_cost)}</td>
@@ -200,13 +200,13 @@ function EstimateBody() {
         <Panel title="Release">
           <div className="grid gap-x-3" style={{ gridTemplateColumns: "minmax(180px, 220px) 1fr", alignItems: "end" }}>
             <div><Label>New costs start on</Label><input className="input" type="date" value={date} onChange={(ev) => setDate(ev.target.value)} /></div>
-            <div className="text-[12px] text-[#7F8EA0] pb-2">Releasing makes these the standard costs for every item above and revalues stock you already hold on that date.</div>
+            <div className="text-[12px] text-[#475E75] pb-2">Releasing makes these the standard costs for every item above and revalues stock you already hold on that date.</div>
           </div>
           {explain && (
             <div className="mt-4">
-              <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#7F8EA0] mb-1.5" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Journal entry this will post</div>
+              <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#475E75] mb-1.5" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Journal entry this will post</div>
               {entry.length === 0 ? (
-                <div className="text-[13px] text-[#A3B1C2]">None. You hold no stock of these items yet, so there is nothing to revalue; only the standard costs change.</div>
+                <div className="text-[13px] text-[#354A5F]">None. You hold no stock of these items yet, so there is nothing to revalue; only the standard costs change.</div>
               ) : (
                 <table>
                   <thead><tr><th>Account</th><th style={{ textAlign: "right" }}>Debit</th><th style={{ textAlign: "right" }}>Credit</th><th>In plain words</th></tr></thead>
@@ -215,7 +215,7 @@ function EstimateBody() {
                       <tr key={l.account_key}>
                         <td>{acct(l.account_key)}</td>
                         <td style={{ textAlign: "right" }}>{l.debit ? money(l.debit) : ""}</td><td style={{ textAlign: "right" }}>{l.credit ? money(l.credit) : ""}</td>
-                        <td className="text-[12px] text-[#A3B1C2]">{sentenceFor(l, acct(l.account_key))}</td>
+                        <td className="text-[12px] text-[#354A5F]">{sentenceFor(l, acct(l.account_key))}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -226,7 +226,7 @@ function EstimateBody() {
         </Panel>
       )}
 
-      {e.status === "RELEASED" && e.release_entry_id && <div className="text-[12.5px] text-[#A3B1C2]">This release posted a revaluation entry to the general ledger (see Finance → Journal).</div>}
+      {e.status === "RELEASED" && e.release_entry_id && <div className="text-[12.5px] text-[#354A5F]">This release posted a revaluation entry to the general ledger (see Finance → Journal).</div>}
 
       {confirm === "mark" && <ConfirmDialog title="Mark this cost" confirmLabel="Mark" busy={busy} onConfirm={() => act("mark")} onCancel={() => setConfirm(null)}
         message="Marking saves these costs as the future standard cost of each item, ready to release. Nothing in your books changes yet. Marking another estimate of the same item replaces this one." />}

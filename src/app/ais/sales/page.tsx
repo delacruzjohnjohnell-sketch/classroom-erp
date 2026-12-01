@@ -84,9 +84,9 @@ function Sales() {
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1200px] flex flex-col gap-5">
       <FormStyles />
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Accounting seat · Revenue cycle workbench</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Accounting seat · Revenue cycle workbench</div>
         <h1 className="text-[20px] font-bold mt-1">Sales desk</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[860px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[860px]">
           Work the customer cards in order. For each purchase order: <b>enter it</b>, <b>run the credit check</b> (against what the customer already owes), <b>approve or reject</b> anything the check holds, <b>ship</b>, then <b>bill</b>. For each remittance advice: <b>record the cash</b>.
           Every step posts a real entry to the ledger. Some cards hide a problem: stopping a bad order is worth as much as processing a good one.
         </div>
@@ -100,8 +100,8 @@ function Sales() {
         <KpiCard icon={<Receipt size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
-      {checkNote && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#C8D3E0]" role="status">{checkNote} <button className="underline ml-2 text-[#7F8EA0]" onClick={() => setCheckNote(null)}>Dismiss</button></div>}
-      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#A3B1C2]">The Accounting phase is closed, so the Sales desk is read-only now.</div>}
+      {checkNote && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#223548]" role="status">{checkNote} <button className="underline ml-2 text-[#475E75]" onClick={() => setCheckNote(null)}>Dismiss</button></div>}
+      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#354A5F]">The Accounting phase is closed, so the Sales desk is read-only now.</div>}
 
       <Panel title="Customer cards (work these in order)">
         <table>
@@ -112,16 +112,16 @@ function Sales() {
               return (
                 <tr key={t.id}>
                   <td>{t.seq}</td>
-                  <td><b>{t.kind === "ORDER" ? "Purchase order" : "Remittance advice"}</b><div className="text-[11px] text-[#7F8EA0]">{t.ref_no} · {t.doc_date}</div></td>
+                  <td><b>{t.kind === "ORDER" ? "Purchase order" : "Remittance advice"}</b><div className="text-[11px] text-[#475E75]">{t.ref_no} · {t.doc_date}</div></td>
                   <td>{t.customer}</td>
                   <td style={{ fontSize: 12 }}>
                     {t.kind === "ORDER" ? <>{t.qty} × {t.item} at {money(t.po_price)}</> : <>Customer paid {money(t.amount)}</>}
-                    {t.note && <div className="text-[11px] text-[#A3B1C2] mt-0.5">{t.note}</div>}
+                    {t.note && <div className="text-[11px] text-[#354A5F] mt-0.5">{t.note}</div>}
                   </td>
                   <td style={{ fontSize: 12 }}>
                     {t.status === "NEW" && <span style={{ color: "#F2B13C" }}>● Not started</span>}
                     {t.status === "ORDERED" && o && <span style={{ color: ORDER_TONE[o.status] }}>● {ORDER_LABEL[o.status]}</span>}
-                    {t.status === "REJECTED" && <span style={{ color: "#7F8EA0" }}>● Rejected</span>}
+                    {t.status === "REJECTED" && <span style={{ color: "#475E75" }}>● Rejected</span>}
                     {t.status === "DONE" && <span style={{ color: "#22D3C5" }}>● {t.kind === "ORDER" ? "Billed" : "Cash recorded"}</span>}
                   </td>
                   <td style={{ whiteSpace: "nowrap" }}>
@@ -139,7 +139,7 @@ function Sales() {
       {st.orders.some((o) => o.status === "HELD") && (
         <Panel title="Held by the credit check">
           {st.orders.filter((o) => o.status === "HELD").map((o) => (
-            <div key={o.id} className="text-[12.5px] text-[#C8D3E0] mb-2"><b>SO-{o.seq} · {o.customer}</b> ({money(o.gross)}): {o.hold_reason}. {approvalNote(o, st.solo)}</div>
+            <div key={o.id} className="text-[12.5px] text-[#223548] mb-2"><b>SO-{o.seq} · {o.customer}</b> ({money(o.gross)}): {o.hold_reason}. {approvalNote(o, st.solo)}</div>
           ))}
         </Panel>
       )}
@@ -150,15 +150,15 @@ function Sales() {
             <thead><tr><th>Customer</th><th style={{ textAlign: "right" }}>Limit</th><th style={{ textAlign: "right" }}>Owes</th><th style={{ textAlign: "right" }}>Credit left</th></tr></thead>
             <tbody>{st.customers.map((c) => (
               <tr key={c.id}><td>{c.name}</td><td style={{ textAlign: "right" }}>{money(c.credit_limit)}</td><td style={{ textAlign: "right" }}>{money(c.balance)}</td>
-                <td style={{ textAlign: "right", color: c.available < 0 ? "#FF6B7A" : undefined }}>{money(c.available)}</td></tr>
+                <td style={{ textAlign: "right", color: c.available < 0 ? "#D23B45" : undefined }}>{money(c.available)}</td></tr>
             ))}</tbody>
           </table>
-          <div className="text-[11px] text-[#7F8EA0] mt-2">Aging as of {st.as_of}: {money(st.customers.reduce((s, c) => s + c.aging.current, 0))} current, {money(st.customers.reduce((s, c) => s + c.aging.d31 + c.aging.d61 + c.aging.d90, 0))} older than 30 days.</div>
+          <div className="text-[11px] text-[#475E75] mt-2">Aging as of {st.as_of}: {money(st.customers.reduce((s, c) => s + c.aging.current, 0))} current, {money(st.customers.reduce((s, c) => s + c.aging.d31 + c.aging.d61 + c.aging.d90, 0))} older than 30 days.</div>
         </Panel>
         <Panel title="Price list and stock">
           <table>
             <thead><tr><th>Item</th><th style={{ textAlign: "right" }}>List price</th><th style={{ textAlign: "right" }}>In stock</th></tr></thead>
-            <tbody>{st.items.map((i) => (<tr key={i.id}><td>{i.name}<div className="text-[11px] text-[#7F8EA0]">{i.sku}</div></td><td style={{ textAlign: "right" }}>{money(i.list_price)}</td><td style={{ textAlign: "right" }}>{i.on_hand}</td></tr>))}</tbody>
+            <tbody>{st.items.map((i) => (<tr key={i.id}><td>{i.name}<div className="text-[11px] text-[#475E75]">{i.sku}</div></td><td style={{ textAlign: "right" }}>{money(i.list_price)}</td><td style={{ textAlign: "right" }}>{i.on_hand}</td></tr>))}</tbody>
           </table>
         </Panel>
       </div>
@@ -168,10 +168,10 @@ function Sales() {
           <table>
             <thead><tr><th>Order</th><th>Customer</th><th style={{ textAlign: "right" }}>Net</th><th style={{ textAlign: "right" }}>VAT</th><th style={{ textAlign: "right" }}>Total</th><th>Invoice</th><th style={{ textAlign: "right" }}>Paid</th><th>Status</th></tr></thead>
             <tbody>{st.orders.map((o) => (
-              <tr key={o.id}><td>SO-{o.seq}<div className="text-[11px] text-[#7F8EA0]">{o.qty} × {o.item}</div></td><td>{o.customer}</td>
+              <tr key={o.id}><td>SO-{o.seq}<div className="text-[11px] text-[#475E75]">{o.qty} × {o.item}</div></td><td>{o.customer}</td>
                 <td style={{ textAlign: "right" }}>{money(o.net)}</td><td style={{ textAlign: "right" }}>{money(o.vat)}</td><td style={{ textAlign: "right" }}>{money(o.gross)}</td>
                 <td>{o.invoice_no ?? ""}</td><td style={{ textAlign: "right" }}>{o.paid ? money(o.paid) : ""}</td>
-                <td style={{ color: ORDER_TONE[o.status], fontSize: 12 }}>{ORDER_LABEL[o.status]}{o.self_approved && <div className="text-[11px] text-[#FF6B7A]">approved by the same person who entered it</div>}{o.decision_note && <div className="text-[11px] text-[#7F8EA0]">{o.decision_note}</div>}</td></tr>
+                <td style={{ color: ORDER_TONE[o.status], fontSize: 12 }}>{ORDER_LABEL[o.status]}{o.self_approved && <div className="text-[11px] text-[#D23B45]">approved by the same person who entered it</div>}{o.decision_note && <div className="text-[11px] text-[#475E75]">{o.decision_note}</div>}</td></tr>
             ))}</tbody>
           </table>
         )}
@@ -181,7 +181,7 @@ function Sales() {
         <Panel title={`How you did: ${score.points} of ${score.max}`}>
           <table>
             <thead><tr><th>Card</th><th>Points</th><th>Result</th><th>What the card was hiding</th></tr></thead>
-            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#A3B1C2" }}>{r.why}</td></tr>))}</tbody>
+            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#354A5F" }}>{r.why}</td></tr>))}</tbody>
           </table>
         </Panel>
       )}
@@ -215,9 +215,9 @@ function EnterOrder({ task, st, onClose, onDone }: { task: WbTask; st: State; on
   return (
     <Modal title={`Enter the order from ${task.ref_no}`} onClose={onClose}>
       <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(107, 79, 216,0.08)" }}>
-        <b>{task.customer}</b> · {task.ref_no} · {task.doc_date}<div>{task.qty} × {task.item} at {money(task.po_price)} each</div>{task.note && <div className="text-[#A3B1C2] mt-1">{task.note}</div>}
+        <b>{task.customer}</b> · {task.ref_no} · {task.doc_date}<div>{task.qty} × {task.item} at {money(task.po_price)} each</div>{task.note && <div className="text-[#354A5F] mt-1">{task.note}</div>}
       </div>
-      <div className="text-[12px] text-[#A3B1C2]">Copy what the purchase order says. The system compares the price to the approved price list.</div>
+      <div className="text-[12px] text-[#354A5F]">Copy what the purchase order says. The system compares the price to the approved price list.</div>
       <Label>Customer</Label>
       <select className="input" value={customer} onChange={(e) => setCustomer(e.target.value)}><option value="">Choose…</option>{st.customers.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
       <Label>Item</Label>
@@ -243,7 +243,7 @@ function RecordCash({ task, st, onClose, onDone }: { task: WbTask; st: State; on
   return (
     <Modal title={`Record the cash from ${task.ref_no}`} onClose={onClose}>
       <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(107, 79, 216,0.08)" }}>
-        <b>{task.customer}</b> · {task.ref_no} · {task.doc_date}<div>Amount received: {money(task.amount)}</div>{task.note && <div className="text-[#A3B1C2] mt-1">{task.note}</div>}
+        <b>{task.customer}</b> · {task.ref_no} · {task.doc_date}<div>Amount received: {money(task.amount)}</div>{task.note && <div className="text-[#354A5F] mt-1">{task.note}</div>}
       </div>
       <Label>Invoice being paid</Label>
       <select className="input" value={order} onChange={(e) => setOrder(e.target.value)}>
@@ -267,8 +267,8 @@ function Decide({ order, kind, solo, onClose, onDone }: { order: WbOrder; kind: 
   };
   return (
     <Modal title={`${kind === "approve" ? "Approve" : "Reject"} SO-${order.seq} · ${order.customer}`} onClose={onClose}>
-      {order.hold_reason && <div className="text-[12.5px] text-[#C8D3E0] mb-2">{order.hold_reason}</div>}
-      {kind === "approve" && <div className="text-[12px] text-[#A3B1C2] mb-2">{approvalNote(order, solo)}</div>}
+      {order.hold_reason && <div className="text-[12.5px] text-[#223548] mb-2">{order.hold_reason}</div>}
+      {kind === "approve" && <div className="text-[12px] text-[#354A5F] mb-2">{approvalNote(order, solo)}</div>}
       <Label>{kind === "approve" ? "Why is this release justified? (at least ten characters)" : "Why are you rejecting it? (at least ten characters)"}</Label>
       <textarea className="input" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
       <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={onClose} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="button" onClick={save} disabled={busy || reason.trim().length < 10}>{kind === "approve" ? "Approve" : "Reject"}</GoldBtn></div>

@@ -121,21 +121,21 @@ function SettingsBody() {
     <>
       <Panel title="Company settings">
         <div className="grid gap-x-6 gap-y-2 text-[13px]" style={{ gridTemplateColumns: "minmax(160px, 220px) 1fr" }}>
-          <span className="text-[#7F8EA0]">Costing method</span><span className="font-semibold">{COSTING_LABEL[settings.costing_method]}</span>
-          <span className="text-[#7F8EA0]">Fiscal year starts</span><span className="font-semibold">{settings.fiscal_year_start}</span>
-          <span className="text-[#7F8EA0]">Variances at period end</span><span className="font-semibold">{CLOSE_LABEL[settings.variance_close_method]}</span>
-          <span className="text-[#7F8EA0]">Over/under-applied overhead</span><span className="font-semibold">{CLOSE_LABEL[settings.oh_close_method]}</span>
-          <span className="text-[#7F8EA0]">“Show journal entry” panel</span><span className="font-semibold">{settings.explain_postings ? "On" : "Off"}</span>
-          <span className="text-[#7F8EA0]">Vendor invoice tolerance</span><span className="font-semibold">{settings.match_tolerance_pct}% — an invoice that differs from the order or the receipt by more is held for the teacher</span>
-          <span className="text-[#7F8EA0]">Stock may go below zero</span><span className="font-semibold">{settings.allow_negative_stock ? "Yes — allowed by your teacher" : "No — an issue with too little stock is refused"}</span>
+          <span className="text-[#475E75]">Costing method</span><span className="font-semibold">{COSTING_LABEL[settings.costing_method]}</span>
+          <span className="text-[#475E75]">Fiscal year starts</span><span className="font-semibold">{settings.fiscal_year_start}</span>
+          <span className="text-[#475E75]">Variances at period end</span><span className="font-semibold">{CLOSE_LABEL[settings.variance_close_method]}</span>
+          <span className="text-[#475E75]">Over/under-applied overhead</span><span className="font-semibold">{CLOSE_LABEL[settings.oh_close_method]}</span>
+          <span className="text-[#475E75]">“Show journal entry” panel</span><span className="font-semibold">{settings.explain_postings ? "On" : "Off"}</span>
+          <span className="text-[#475E75]">Vendor invoice tolerance</span><span className="font-semibold">{settings.match_tolerance_pct}% — an invoice that differs from the order or the receipt by more is held for the teacher</span>
+          <span className="text-[#475E75]">Stock may go below zero</span><span className="font-semibold">{settings.allow_negative_stock ? "Yes — allowed by your teacher" : "No — an issue with too little stock is refused"}</span>
         </div>
-        {!isTeacher && <div className="text-[12px] text-[#7F8EA0] mt-3">Your teacher controls these settings so every company is graded the same way.</div>}
+        {!isTeacher && <div className="text-[12px] text-[#475E75] mt-3">Your teacher controls these settings so every company is graded the same way.</div>}
       </Panel>
 
       {isTeacher && (
         <>
           <Panel title="Change the costing method (teacher)">
-            <div className="text-[12px] text-[#7F8EA0] mb-2">Allowed only when no production orders are open and every posted entry sits inside a locked period. The change is written to the audit log.</div>
+            <div className="text-[12px] text-[#475E75] mb-2">Allowed only when no production orders are open and every posted entry sits inside a locked period. The change is written to the audit log.</div>
             <div className="flex gap-2 flex-wrap items-center">
               <select className="input" style={{ width: 240 }} value={costing} onChange={(e) => setCosting(e.target.value as Settings["costing_method"])}>
                 <option value="STANDARD">Standard costing</option>
@@ -147,7 +147,7 @@ function SettingsBody() {
           </Panel>
 
           <Panel title="Negative stock (teacher)">
-            <div className="text-[12px] text-[#7F8EA0] mb-2">Normally issuing more than is in the store is refused. Allow it to show students what happens when stock is issued before it is received; the stock count then goes below zero until it is corrected.</div>
+            <div className="text-[12px] text-[#475E75] mb-2">Normally issuing more than is in the store is refused. Allow it to show students what happens when stock is issued before it is received; the stock count then goes below zero until it is corrected.</div>
             <label className="flex items-center gap-2 text-[13px]">
               <input type="checkbox" checked={settings.allow_negative_stock} disabled={busy} onChange={(e) => toggleNegative(e.target.checked)} />
               Allow stock to go below zero in this company
@@ -155,7 +155,7 @@ function SettingsBody() {
           </Panel>
 
           <Panel title="Vendor invoice tolerance (teacher)">
-            <div className="text-[12px] text-[#7F8EA0] mb-2">Every vendor invoice is matched with the purchase order and the goods received. A price or quantity that differs by more than this percentage puts the invoice on hold until you release it.</div>
+            <div className="text-[12px] text-[#475E75] mb-2">Every vendor invoice is matched with the purchase order and the goods received. A price or quantity that differs by more than this percentage puts the invoice on hold until you release it.</div>
             <div className="flex gap-2 flex-wrap items-center">
               <input className="input" type="number" min={0} max={50} step="0.01" style={{ width: 120 }} value={tol} onChange={(e) => setTol(e.target.value)} aria-label="Tolerance in percent" />
               <span className="text-[13px]">percent</span>
@@ -188,7 +188,7 @@ function SettingsBody() {
       )}
 
       <Panel title="Which account each posting uses">
-        <div className="text-[12px] text-[#7F8EA0] mb-2">
+        <div className="text-[12px] text-[#475E75] mb-2">
           Posting functions look accounts up here instead of hard-coding account numbers.
           {isTeacher ? " As the teacher you can point a posting at a different account of the right type; every change is written to the history below." : " Your teacher can change these; you can see which account each posting will use."}
         </div>
@@ -230,7 +230,7 @@ function SettingsBody() {
                 <tr key={r.id}>
                   <td className="whitespace-nowrap">{new Date(r.created_at).toLocaleString("en-PH")}</td>
                   <td>{r.event.replace(/_/g, " ")}</td>
-                  <td className="text-[12px] text-[#A3B1C2]">{Object.entries(r.detail ?? {}).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `${k.replace(/_/g, " ")}: ${String(v)}`).join(" · ")}</td>
+                  <td className="text-[12px] text-[#354A5F]">{Object.entries(r.detail ?? {}).filter(([, v]) => v !== null && v !== undefined).map(([k, v]) => `${k.replace(/_/g, " ")}: ${String(v)}`).join(" · ")}</td>
                 </tr>
               ))}
             </tbody>

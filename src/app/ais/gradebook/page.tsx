@@ -76,11 +76,11 @@ export default function AisGradebookPage() {
       <div className="flex items-center justify-between px-6 py-4 bg-panel border-b border-hairline">
         <div>
           <div className="font-serif text-lg font-bold">AIS class gradebook</div>
-          <div className="text-xs text-[#7F8EA0]">Teacher · {profile.full_name}</div>
+          <div className="text-xs text-[#475E75]">Teacher · {profile.full_name}</div>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => router.push("/ais/teams")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><ArrowLeft size={15} /> AIS companies</button>
-          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><LogOut size={14} /> Sign out</button>
+          <button onClick={() => router.push("/ais/teams")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><ArrowLeft size={15} /> AIS companies</button>
+          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><LogOut size={14} /> Sign out</button>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ export default function AisGradebookPage() {
                 const dp = pct(r.desk_points, r.desk_max), ap = pct(r.audit_points, r.audit_max);
                 return (
                   <tr key={r.tenant_id}>
-                    <td><b>{r.company}</b><div className="text-[11px] text-[#7F8EA0]">{r.mode === "IMMEDIATE" ? "practice round" : "graded round"}</div></td>
+                    <td><b>{r.company}</b><div className="text-[11px] text-[#475E75]">{r.mode === "IMMEDIATE" ? "practice round" : "graded round"}</div></td>
                     <td style={{ fontSize: 12 }}>{r.members.length === 0 ? "—" : r.members.map((m) => `${m.name} (${m.seats.length ? m.seats.map((s) => s.toLowerCase()).join(" + ") : "no seat"})`).join(", ")}</td>
                     <td>{PHASE_LABEL[r.phase]}</td>
                     <td style={{ textAlign: "right" }}>{r.desk_decided}/{r.desk_total}</td>
@@ -123,7 +123,7 @@ export default function AisGradebookPage() {
               })}</tbody>
             </table>
           )}
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">The Audit score is shown from the moment the Accounting phase closes, as it stands; the student sees theirs when they close the audit. Open a company on the AIS companies page for its full answer key.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">The Audit score is shown from the moment the Accounting phase closes, as it stands; the student sees theirs when they close the audit. Open a company on the AIS companies page for its full answer key.</div>
         </Panel>
 
         <Panel title="Which planted exceptions does the class find?">
@@ -132,13 +132,13 @@ export default function AisGradebookPage() {
               <thead><tr><th>Type of exception</th><th style={{ textAlign: "right" }}>Planted</th><th style={{ textAlign: "right" }}>Found</th><th style={{ textAlign: "right" }}>Wrong type</th><th style={{ textAlign: "right" }}>Missed</th><th style={{ textAlign: "right" }}>Detection rate</th></tr></thead>
               <tbody>{det.map((d) => {
                 const r = detectionRate(d);
-                return <tr key={d.exception_type}><td><b>{d.label}</b><div className="text-[11px] text-[#7F8EA0]">in {d.companies_n} compan{d.companies_n === 1 ? "y" : "ies"}</div></td>
+                return <tr key={d.exception_type}><td><b>{d.label}</b><div className="text-[11px] text-[#475E75]">in {d.companies_n} compan{d.companies_n === 1 ? "y" : "ies"}</div></td>
                   <td style={{ textAlign: "right" }}>{d.planted_n}</td><td style={{ textAlign: "right" }}>{d.found_n}</td><td style={{ textAlign: "right" }}>{d.wrong_type_n}</td><td style={{ textAlign: "right" }}>{d.missed_n}</td>
                   <td style={cell(r)}>{r === null ? "" : `${Math.round(r * 100)}%`}</td></tr>;
               })}</tbody>
             </table>
           )}
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">A low rate means the class does not yet know how to spot this kind of exception: a good topic for the next lesson.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">A low rate means the class does not yet know how to spot this kind of exception: a good topic for the next lesson.</div>
         </Panel>
 
         <Panel title="Which documents fooled the class at the desk?">

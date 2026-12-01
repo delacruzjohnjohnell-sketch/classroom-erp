@@ -14,7 +14,7 @@ import { useUnreadMessages } from "@/lib/useUnreadMessages";
 import { computeMetrics, type EntryWithLines } from "@/lib/metrics";
 import { runMfgPracticeChecks, summarizeMfg, type MfgPracticeSet, type MfgSnapshot } from "@/lib/mfgPracticeCheck";
 
-const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#FF6B7A", INK = "#334155";
+const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#D23B45", INK = "#334155";
 
 type MfgProgress = { setName: string; passed: number; total: number; closed: number };
 
@@ -219,7 +219,7 @@ export default function TeacherPage() {
       <div className="flex items-center justify-between px-6 py-4 bg-panel border-b border-hairline">
         <div>
           <div className="font-serif text-lg font-bold">Class overview</div>
-          <div className="text-xs text-[#7F8EA0]">Teacher · {profile.full_name}</div>
+          <div className="text-xs text-[#475E75]">Teacher · {profile.full_name}</div>
         </div>
         <div className="flex items-center gap-2">
           <button onClick={() => router.push("/choose")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#0057D2" }}>
@@ -235,7 +235,7 @@ export default function TeacherPage() {
             <MessageSquare size={15} /> Messages
             {unreadMessages > 0 && <span className="min-w-[18px] h-[18px] px-1 rounded-full text-white text-[10.5px] font-bold flex items-center justify-center" style={{ background: RED }}>{unreadMessages}</span>}
           </button>
-          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]">
+          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]">
             <LogOut size={15} /> Sign out
           </button>
         </div>
@@ -258,7 +258,7 @@ export default function TeacherPage() {
               {([["ALL", "All", summaries.length], ["STANDARD", "Standard ERP", countFor("STANDARD")], ["MANUFACTURING", "Manufacturing ERP", countFor("MANUFACTURING")]] as const).map(([key, label, n]) => (
                 <button key={key} onClick={() => setEditionFilter(key)}
                   className="font-mono text-[11.5px] uppercase tracking-[0.08em] rounded-md px-3 py-1.5 border transition-colors"
-                  style={{ color: editionFilter === key ? (key === "MANUFACTURING" ? "#F2B13C" : "#22D3C5") : "#7F8EA0",
+                  style={{ color: editionFilter === key ? (key === "MANUFACTURING" ? "#F2B13C" : "#22D3C5") : "#475E75",
                     borderColor: editionFilter === key ? (key === "MANUFACTURING" ? "rgba(242,177,60,0.6)" : "rgba(34,211,197,0.6)") : "#243140",
                     background: editionFilter === key ? (key === "MANUFACTURING" ? "rgba(242,177,60,0.1)" : "rgba(34,211,197,0.1)") : "transparent" }}>
                   {label} · {n}
@@ -274,7 +274,7 @@ export default function TeacherPage() {
 
             {editionFilter !== "STANDARD" && mfgSorted.length > 0 && (
               <Panel title={`Manufacturing ERP · ${mfgActive.length}`}>
-                <div className="grid items-center gap-2 px-3.5 pb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-[#7F8EA0]" style={{ gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1.5fr) 80px 110px 100px 130px" }}>
+                <div className="grid items-center gap-2 px-3.5 pb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-[#475E75]" style={{ gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1.5fr) 80px 110px 100px 130px" }}>
                   <div>Company</div><div>Practice set check</div><div>Months closed</div><div>Net income</div><div>Last entry</div><div />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -286,17 +286,17 @@ export default function TeacherPage() {
                       <div key={tenant.id} className="grid items-center gap-2 px-3.5 py-2.5 rounded-md border border-hairline bg-paper text-[12.5px]" style={{ gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1.5fr) 80px 110px 100px 130px" }}>
                         <button onClick={() => open(tenant.id)} className="flex items-center gap-1 min-w-0 text-left font-bold text-[13.5px]"><span className="truncate">{tenant.name}</span><ChevronRight size={14} color={INK} /></button>
                         <div className="min-w-0">
-                          {entryCount === 0 ? <span className="text-[#7F8EA0]">Not started</span>
-                            : pr === undefined ? <span className="text-[#7F8EA0]">checking…</span>
-                            : pr === null ? <span className="text-[#7F8EA0]">no check</span>
+                          {entryCount === 0 ? <span className="text-[#475E75]">Not started</span>
+                            : pr === undefined ? <span className="text-[#475E75]">checking…</span>
+                            : pr === null ? <span className="text-[#475E75]">no check</span>
                             : (<>
                               <div className="flex items-center gap-2"><div className="h-1.5 flex-1 rounded-full bg-[#D9DEE3] overflow-hidden"><div className="h-full rounded-full" style={{ width: `${Math.round(ratio * 100)}%`, background: ratio === 1 ? TEAL : GOLD }} /></div><b style={{ color: ratio === 1 ? TEAL : INK }}>{pr.passed}/{pr.total}</b></div>
-                              <div className="text-[11px] text-[#7F8EA0] truncate">{pr.setName}</div>
+                              <div className="text-[11px] text-[#475E75] truncate">{pr.setName}</div>
                             </>)}
                         </div>
                         <div className="font-semibold">{pr ? pr.closed : "—"}</div>
                         <div className="font-semibold" style={{ color: (metrics?.netIncome || 0) >= 0 ? TEAL : RED }}>{money(metrics?.netIncome || 0)}</div>
-                        <div className="text-[#7F8EA0]">{lastEntry ?? "—"}</div>
+                        <div className="text-[#475E75]">{lastEntry ?? "—"}</div>
                         <div className="flex gap-1.5 justify-end">
                           <button onClick={() => setChecking({ id: tenant.id, name: tenant.name })} title="Check practice set" className="flex items-center gap-1 border border-hairline rounded-md px-2 py-1.5 text-[11.5px] font-semibold text-teal bg-panel"><ClipboardCheck size={13} /> Check</button>
                           <button onClick={() => setResetting({ id: tenant.id, name: tenant.name })} title="Reset to an empty Manufacturing company" className="border border-hairline rounded-md px-2 py-1.5 bg-panel" style={{ color: GOLD }}><RotateCcw size={13} /></button>
@@ -308,7 +308,7 @@ export default function TeacherPage() {
                 </div>
                 {mfgArchived.length > 0 && (
                   <div className="mt-3 border-t border-hairline pt-3">
-                    <button onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived} className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-[#7F8EA0]">
+                    <button onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived} className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-[#475E75]">
                       <ChevronRight size={14} style={{ transform: showArchived ? "rotate(90deg)" : undefined }} /> Archived (checked) · {mfgArchived.length}
                     </button>
                     {showArchived && (
@@ -318,8 +318,8 @@ export default function TeacherPage() {
                           return (
                             <div key={tenant.id} className="flex flex-wrap items-center gap-3 px-3.5 py-2 rounded-md border border-hairline bg-paper text-[12.5px]">
                               <button onClick={() => open(tenant.id)} className="flex items-center gap-1 min-w-0 text-left font-semibold text-[13px]"><span className="truncate">{tenant.name}</span><ChevronRight size={14} color={INK} /></button>
-                              <span className="text-[#7F8EA0]">{pr ? `${pr.passed}/${pr.total} · ${pr.setName}` : ""}</span>
-                              <span className="ml-auto text-[#7F8EA0]">Checked {new Date(checkedAt[tenant.id]).toLocaleDateString("en-PH", { dateStyle: "medium" })}</span>
+                              <span className="text-[#475E75]">{pr ? `${pr.passed}/${pr.total} · ${pr.setName}` : ""}</span>
+                              <span className="ml-auto text-[#475E75]">Checked {new Date(checkedAt[tenant.id]).toLocaleDateString("en-PH", { dateStyle: "medium" })}</span>
                               <button disabled={unarchiving === tenant.id} onClick={() => unarchive(tenant.id)} title="Mark unchecked: unlocks the company and moves it back to the active list" className="border border-hairline rounded-md px-2 py-1.5 text-[11.5px] font-semibold bg-panel disabled:opacity-50" style={{ color: GOLD }}>Move back (unlock)</button>
                             </div>
                           );
@@ -333,7 +333,7 @@ export default function TeacherPage() {
 
             {editionFilter !== "MANUFACTURING" && stdSorted.length > 0 && (
               <Panel title={`Standard ERP · ${stdSorted.length}`}>
-                <div className="grid items-center gap-2 px-3.5 pb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-[#7F8EA0]" style={{ gridTemplateColumns: "minmax(0,1.5fr) 110px 110px 70px 100px 100px" }}>
+                <div className="grid items-center gap-2 px-3.5 pb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-[#475E75]" style={{ gridTemplateColumns: "minmax(0,1.5fr) 110px 110px 70px 100px 100px" }}>
                   <div>Company</div><div>Revenue</div><div>Net income</div><div>Entries</div><div>Last entry</div><div />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -342,8 +342,8 @@ export default function TeacherPage() {
                       <button onClick={() => open(tenant.id)} className="flex items-center gap-1 min-w-0 text-left font-bold text-[13.5px]"><span className="truncate">{tenant.name}</span><ChevronRight size={14} color={INK} /></button>
                       <div className="font-semibold" style={{ color: TEAL }}>{money(metrics?.revenue || 0)}</div>
                       <div className="font-semibold" style={{ color: (metrics?.netIncome || 0) >= 0 ? TEAL : RED }}>{money(metrics?.netIncome || 0)}</div>
-                      <div>{entryCount === 0 ? <span className="text-[#7F8EA0]">none</span> : entryCount}</div>
-                      <div className="text-[#7F8EA0]">{lastEntry ?? "—"}</div>
+                      <div>{entryCount === 0 ? <span className="text-[#475E75]">none</span> : entryCount}</div>
+                      <div className="text-[#475E75]">{lastEntry ?? "—"}</div>
                       <div className="flex gap-1.5 justify-end">
                         <button onClick={() => setChecking({ id: tenant.id, name: tenant.name })} title="Check practice set" className="flex items-center gap-1 border border-hairline rounded-md px-2 py-1.5 text-[11.5px] font-semibold text-teal bg-panel"><ClipboardCheck size={13} /> Check</button>
                         <button onClick={() => setDeleting({ id: tenant.id, name: tenant.name })} title="Delete company" className="border border-hairline rounded-md px-2 py-1.5 bg-panel" style={{ color: RED }}><Trash2 size={13} /></button>

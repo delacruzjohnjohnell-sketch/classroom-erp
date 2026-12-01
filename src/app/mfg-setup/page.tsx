@@ -91,13 +91,13 @@ export default function MfgSetupPage() {
           <div className="w-11 h-11 rounded-lg flex items-center justify-center border" style={{ color: AMBER, borderColor: "rgba(242,177,60,0.55)", background: "rgba(242,177,60,0.1)" }}><Factory size={20} /></div>
           <div>
             <div className="font-mono text-[15px] font-bold">Set up your Manufacturing company</div>
-            <div className="text-[12px] text-[#7F8EA0]">JJ and Co. Manufacturing ERP · step {step + 1} of 3</div>
+            <div className="text-[12px] text-[#475E75]">JJ and Co. Manufacturing ERP · step {step + 1} of 3</div>
           </div>
         </div>
 
         {!open ? (
           <div>
-            <div className="text-[13px] text-[#A3B1C2] leading-relaxed">Your teacher hasn&rsquo;t opened the Manufacturing ERP yet. It will appear here as soon as they do.</div>
+            <div className="text-[13px] text-[#354A5F] leading-relaxed">Your teacher hasn&rsquo;t opened the Manufacturing ERP yet. It will appear here as soon as they do.</div>
             <button onClick={() => router.replace("/choose")} className="primary-btn mt-5"><ArrowLeft size={14} /> Back to the ERP chooser</button>
           </div>
         ) : (
@@ -108,13 +108,13 @@ export default function MfgSetupPage() {
                 <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Nueva Ecija Wooden Furniture Co." autoFocus />
                 <Label>Fiscal year starts</Label>
                 <input className="input" type="date" value={fiscalYearStart} onChange={(e) => setFiscalYearStart(e.target.value)} />
-                <div className="text-[12px] text-[#7F8EA0] mt-1.5">Your accounting periods are calendar months counted from this date. This is separate from your Standard ERP company — nothing you post in one appears in the other.</div>
+                <div className="text-[12px] text-[#475E75] mt-1.5">Your accounting periods are calendar months counted from this date. This is separate from your Standard ERP company — nothing you post in one appears in the other.</div>
               </div>
             )}
 
             {step === 1 && (
               <div className="flex flex-col gap-2.5">
-                <div className="text-[12.5px] text-[#A3B1C2]">How should your products be costed? Your teacher can change this later, only between periods.</div>
+                <div className="text-[12.5px] text-[#354A5F]">How should your products be costed? Your teacher can change this later, only between periods.</div>
                 {COSTING.map((c) => (
                   <button key={c.key} type="button" onClick={() => setCosting(c.key)}
                     className="text-left rounded-lg p-3.5 border transition-colors"
@@ -123,7 +123,7 @@ export default function MfgSetupPage() {
                       <div className="font-semibold text-[13.5px]">{c.title}</div>
                       {costing === c.key && <Check size={15} color={AMBER} />}
                     </div>
-                    <div className="text-[12px] text-[#A3B1C2] mt-1 leading-relaxed">{c.text}</div>
+                    <div className="text-[12px] text-[#354A5F] mt-1 leading-relaxed">{c.text}</div>
                   </button>
                 ))}
               </div>
@@ -131,24 +131,24 @@ export default function MfgSetupPage() {
 
             {step === 2 && (
               <div>
-                <div className="text-[12.5px] text-[#A3B1C2] mb-3">Review, then create. A manufacturing chart of accounts (41 accounts, including Raw Materials, Work in Process, Finished Goods, GR/IR and the variance accounts) is set up for you.</div>
+                <div className="text-[12.5px] text-[#354A5F] mb-3">Review, then create. A manufacturing chart of accounts (41 accounts, including Raw Materials, Work in Process, Finished Goods, GR/IR and the variance accounts) is set up for you.</div>
                 <div className="grid gap-x-5 gap-y-1.5 text-[13px]" style={{ gridTemplateColumns: "130px 1fr" }}>
-                  <span className="text-[#7F8EA0]">Company</span><span className="font-semibold">{name.trim() || "—"}</span>
-                  <span className="text-[#7F8EA0]">Fiscal year starts</span><span className="font-semibold">{fiscalYearStart}</span>
-                  <span className="text-[#7F8EA0]">Costing</span><span className="font-semibold">{costing === "STANDARD" ? "Standard costing" : "Actual costing"}</span>
+                  <span className="text-[#475E75]">Company</span><span className="font-semibold">{name.trim() || "—"}</span>
+                  <span className="text-[#475E75]">Fiscal year starts</span><span className="font-semibold">{fiscalYearStart}</span>
+                  <span className="text-[#475E75]">Costing</span><span className="font-semibold">{costing === "STANDARD" ? "Standard costing" : "Actual costing"}</span>
                 </div>
               </div>
             )}
 
-            {error && <div className="text-[12.5px] mt-3" style={{ color: "#FF6B7A" }}>{error}</div>}
+            {error && <div className="text-[12.5px] mt-3" style={{ color: "#D23B45" }}>{error}</div>}
 
             <div className="flex gap-2 mt-6">
-              {step > 0 && <button type="button" onClick={() => { setError(""); setStep(step - 1); }} disabled={busy} className="flex items-center gap-1.5 border border-hairline rounded-lg px-3.5 text-[13px] text-[#A3B1C2]"><ArrowLeft size={14} /> Back</button>}
+              {step > 0 && <button type="button" onClick={() => { setError(""); setStep(step - 1); }} disabled={busy} className="flex items-center gap-1.5 border border-hairline rounded-lg px-3.5 text-[13px] text-[#354A5F]"><ArrowLeft size={14} /> Back</button>}
               {step < 2
                 ? <button type="button" onClick={next} className="primary-btn">Next <ArrowRight size={14} /></button>
                 : <button type="button" onClick={create} disabled={busy} className="primary-btn">{busy ? "Creating…" : "Create my Manufacturing company"}</button>}
             </div>
-            <button type="button" onClick={() => router.replace("/choose")} className="block mx-auto mt-4 text-[12px] text-[#7F8EA0] hover:text-ink">Cancel and go back</button>
+            <button type="button" onClick={() => router.replace("/choose")} className="block mx-auto mt-4 text-[12px] text-[#475E75] hover:text-ink">Cancel and go back</button>
           </>
         )}
         <FormStyles />

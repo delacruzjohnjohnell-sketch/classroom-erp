@@ -93,9 +93,9 @@ function Review() {
 
   return (
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1250px] flex flex-col gap-4">
-      <button onClick={() => router.push("/ais/inbox")} className="flex items-center gap-1.5 text-[12.5px] text-[#A3B1C2] w-fit"><ArrowLeft size={14} /> Back to the inbox</button>
+      <button onClick={() => router.push("/ais/inbox")} className="flex items-center gap-1.5 text-[12.5px] text-[#354A5F] w-fit"><ArrowLeft size={14} /> Back to the inbox</button>
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Document {data.seq} · dated {data.doc_date}</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Document {data.seq} · dated {data.doc_date}</div>
         <h1 className="text-[20px] font-bold mt-1">{data.title}</h1>
         <div className="text-[12px] mt-1 font-semibold" style={{ color: STATUS_TONE[data.status] }}>● {STATUS_LABEL[data.status]}</div>
       </div>
@@ -103,14 +103,14 @@ function Review() {
       <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(380px, 1fr))", alignItems: "start" }}>
         {/* ---------- the packet ---------- */}
         <div className="flex flex-col gap-3">
-          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#7F8EA0]">The document packet — read every page before you decide</div>
+          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#475E75]">The document packet — read every page before you decide</div>
           {data.packet.docs.map((d, i) => (
             <div key={i} className="rounded-lg border border-hairline bg-panel overflow-hidden">
               <div className="px-4 py-2 text-[12px] font-semibold border-b border-hairline" style={{ background: "rgba(107, 79, 216,0.1)", color: "#C8B6FF" }}>{d.type}</div>
               <table style={{ margin: 0 }}>
                 <tbody>
                   {orderFields(d.fields).map(([k, v]) => (
-                    <tr key={k}><td style={{ width: "42%", color: "#7F8EA0", fontSize: 12 }}>{k}</td><td style={{ fontSize: 12.5 }}>{v}</td></tr>
+                    <tr key={k}><td style={{ width: "42%", color: "#475E75", fontSize: 12 }}>{k}</td><td style={{ fontSize: 12.5 }}>{v}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -123,7 +123,7 @@ function Review() {
           {decided ? (
             <Panel title="Your decision">
               <div className="text-[13px]"><b>{data.decision === "POST" ? "You posted this document." : "You held this document."}</b></div>
-              {data.decision === "HOLD" && <div className="text-[12.5px] text-[#A3B1C2] mt-1">Control you named: {controls.find((c) => c.tag === data.failed_control)?.label ?? data.failed_control}</div>}
+              {data.decision === "HOLD" && <div className="text-[12.5px] text-[#354A5F] mt-1">Control you named: {controls.find((c) => c.tag === data.failed_control)?.label ?? data.failed_control}</div>}
               {data.decision === "POST" && data.lines && (
                 <table className="mt-2">
                   <thead><tr><th>Account</th><th style={{ textAlign: "right" }}>Debit</th><th style={{ textAlign: "right" }}>Credit</th></tr></thead>
@@ -135,12 +135,12 @@ function Review() {
                   <b>{result.points} of {result.max_points} points.</b> {result.detail}
                 </div>
               )}
-              {result && (result.points === undefined || result.points === null) && <div className="mt-3 text-[12px] text-[#7F8EA0]">Recorded. Your score appears when you close the Accounting phase.</div>}
+              {result && (result.points === undefined || result.points === null) && <div className="mt-3 text-[12px] text-[#475E75]">Recorded. Your score appears when you close the Accounting phase.</div>}
               {review && review.visible && (
                 <div className="mt-4 rounded-md border p-3 text-[12.5px]" style={{ borderColor: "rgba(107, 79, 216,0.45)", background: "rgba(107, 79, 216,0.06)" }}>
                   <div className="font-semibold mb-1">Why: what the documents showed</div>
                   <div className="mb-1.5">The right decision was <b>{review.key_decision === "POST" ? "to post it" : `to hold it: ${review.failed_label ?? review.failed_control}`}</b>.
-                    {review.correct_decision === false && <span style={{ color: "#FF6B7A" }}> {review.key_decision === "HOLD" ? "A control had failed; the document should not have been posted." : "It was a valid document and should have been posted."}</span>}
+                    {review.correct_decision === false && <span style={{ color: "#D23B45" }}> {review.key_decision === "HOLD" ? "A control had failed; the document should not have been posted." : "It was a valid document and should have been posted."}</span>}
                     {review.your_decision === "HOLD" && review.key_decision === "HOLD" && review.your_control_label && review.your_control_label !== review.failed_label && <span> You named “{review.your_control_label}”.</span>}</div>
                   {review.explanation && <div className="text-[#3F4B5E] mb-2">{review.explanation}</div>}
                   {review.key_journal && review.key_journal.length > 0 && (
@@ -149,10 +149,10 @@ function Review() {
                       <tbody>{review.key_journal.map((l, i) => <tr key={i}><td>{l.acct} {l.name}</td><td style={{ textAlign: "right" }}>{Number(l.debit) ? money(Number(l.debit)) : ""}</td><td style={{ textAlign: "right" }}>{Number(l.credit) ? money(Number(l.credit)) : ""}</td></tr>)}</tbody>
                     </table>
                   )}
-                  <div className="text-[#7F8EA0]">{review.points} of {review.max} points. {review.detail}</div>
+                  <div className="text-[#475E75]">{review.points} of {review.max} points. {review.detail}</div>
                 </div>
               )}
-              {review && !review.visible && <div className="mt-3 text-[12px] text-[#7F8EA0]">{review.message}</div>}
+              {review && !review.visible && <div className="mt-3 text-[12px] text-[#475E75]">{review.message}</div>}
               <div className="flex gap-2 mt-4">
                 {next ? <GoldBtn onClick={() => router.push(`/ais/inbox/${next}`)}>Next document</GoldBtn>
                       : <OutlineBtn onClick={() => router.push("/ais/inbox")}>Back to the inbox</OutlineBtn>}
@@ -178,7 +178,7 @@ function Review() {
                       {lines.map((l, i) => (
                         <tr key={i}>
                           <td><input className="input" list="ais-accounts" value={l.acct} placeholder="code, e.g. 1100" onChange={(e) => setLine(i, { acct: e.target.value })} />
-                            {l.acct && <div className="text-[10.5px] text-[#7F8EA0] mt-0.5">{codeName(l.acct) || "not in the chart of accounts"}</div>}</td>
+                            {l.acct && <div className="text-[10.5px] text-[#475E75] mt-0.5">{codeName(l.acct) || "not in the chart of accounts"}</div>}</td>
                           <td><input className="input" style={{ textAlign: "right" }} inputMode="decimal" value={l.debit} onChange={(e) => setLine(i, { debit: e.target.value })} /></td>
                           <td><input className="input" style={{ textAlign: "right" }} inputMode="decimal" value={l.credit} onChange={(e) => setLine(i, { credit: e.target.value })} /></td>
                           <td>{lines.length > 2 && <button type="button" aria-label="Remove line" onClick={() => setLines((ls) => ls.filter((_, k) => k !== i))}><Trash2 size={12} /></button>}</td>
@@ -202,13 +202,13 @@ function Review() {
                     <option value="">Choose the control…</option>
                     {groups.map((g) => <optgroup key={g.category} label={g.category}>{g.items.map((c) => <option key={c.tag} value={c.tag}>{c.label}</option>)}</optgroup>)}
                   </select>
-                  {picked && <div className="text-[12px] text-[#A3B1C2] mt-2">{picked.description}</div>}
+                  {picked && <div className="text-[12px] text-[#354A5F] mt-2">{picked.description}</div>}
                   <div className="mt-3"><GoldBtn onClick={submit} disabled={busy || !control}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Hold this document</GoldBtn></div>
                 </>
               )}
 
-              {!choice && <div className="text-[12.5px] text-[#7F8EA0]">Compare the documents on the left. Do they agree with each other and carry the right approvals? Then choose to post or hold.</div>}
-              <div className="text-[11.5px] text-[#7F8EA0] mt-4">A decision is final. Posting writes to the ledger; holding keeps it out.</div>
+              {!choice && <div className="text-[12.5px] text-[#475E75]">Compare the documents on the left. Do they agree with each other and carry the right approvals? Then choose to post or hold.</div>}
+              <div className="text-[11.5px] text-[#475E75] mt-4">A decision is final. Posting writes to the ledger; holding keeps it out.</div>
             </Panel>
           )}
         </div>

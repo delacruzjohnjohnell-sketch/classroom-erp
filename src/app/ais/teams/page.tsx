@@ -33,7 +33,7 @@ function SeatBoxes({ value, onChange, disabled }: { value: Seat[]; onChange: (v:
       {SEATS.map((s) => (
         <label key={s.key} className="flex items-start gap-2 text-[12.5px]" title={s.does}>
           <input type="checkbox" className="mt-0.5" checked={value.includes(s.key)} disabled={disabled} onChange={() => onChange(toggleSeat(value, s.key))} />
-          <span><b>{s.label}</b><span className="block text-[11px] text-[#7F8EA0]">{s.does}</span></span>
+          <span><b>{s.label}</b><span className="block text-[11px] text-[#475E75]">{s.does}</span></span>
         </label>
       ))}
     </div>
@@ -214,19 +214,19 @@ export default function AisTeamsPage() {
       <div className="flex items-center justify-between px-6 py-4 bg-panel border-b border-hairline">
         <div>
           <div className="font-serif text-lg font-bold">Accounting Information Systems companies</div>
-          <div className="text-xs text-[#7F8EA0]">Teacher · {profile.full_name}</div>
+          <div className="text-xs text-[#475E75]">Teacher · {profile.full_name}</div>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => setBulk(true)} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><Plus size={15} /> Create companies from a list</button>
-          <button onClick={() => router.push("/teacher/scores")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]">Class scores (Excel)</button>
-          <button onClick={() => router.push("/ais/gradebook")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]">Class gradebook</button>
-          <button onClick={() => router.push("/choose")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><ArrowLeft size={15} /> Choose ERP</button>
-          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><LogOut size={14} /> Sign out</button>
+          <button onClick={() => setBulk(true)} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><Plus size={15} /> Create companies from a list</button>
+          <button onClick={() => router.push("/teacher/scores")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]">Class scores (Excel)</button>
+          <button onClick={() => router.push("/ais/gradebook")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]">Class gradebook</button>
+          <button onClick={() => router.push("/choose")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><ArrowLeft size={15} /> Choose ERP</button>
+          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><LogOut size={14} /> Sign out</button>
         </div>
       </div>
 
       <div className="px-1 py-2 sm:px-6 sm:py-6 max-w-[1000px] w-full mx-auto flex flex-col gap-5">
-        <div className="text-[12.5px] text-[#A3B1C2] max-w-[780px]">
+        <div className="text-[12.5px] text-[#354A5F] max-w-[780px]">
           An AIS company is a firm whose books students work on. You create it, add students and give each the <b>Accounting</b> seat, the <b>Audit</b> seat, or both.
           Open the AIS edition for students on the Choose ERP page first, or you cannot add anyone. You stay the final override and never hold a seat.
         </div>
@@ -262,7 +262,7 @@ export default function AisTeamsPage() {
 
         <Panel title="The seats">
           <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
-            {SEATS.map((s) => <div key={s.key} className="text-[12.5px]"><b>{s.label}</b><div className="text-[#7F8EA0] text-[11.5px]">{s.does}</div></div>)}
+            {SEATS.map((s) => <div key={s.key} className="text-[12.5px]"><b>{s.label}</b><div className="text-[#475E75] text-[11.5px]">{s.does}</div></div>)}
           </div>
         </Panel>
       </div>
@@ -276,7 +276,7 @@ export default function AisTeamsPage() {
               <div><Label>Accounting seat (optional)</Label><select className="input" value={pairA} onChange={(e) => setPairA(e.target.value)}><option value="">Add later…</option>{students.map((st) => <option key={st.id} value={st.id}>{st.full_name ?? "Student"}</option>)}</select></div>
               <div><Label>Audit seat (optional)</Label><select className="input" value={pairU} onChange={(e) => setPairU(e.target.value)}><option value="">Add later…</option>{students.map((st) => <option key={st.id} value={st.id}>{st.full_name ?? "Student"}</option>)}</select></div>
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-1">Two different students: the auditor must be independent of the person who posted. You can allow one student to do both later (solo practice).</div>
+            <div className="text-[11.5px] text-[#475E75] mt-1">Two different students: the auditor must be independent of the person who posted. You can allow one student to do both later (solo practice).</div>
             <Label>Practice set (optional)</Label>
             <select className="input" value={newSet} onChange={(e) => setNewSet(e.target.value)}><option value="">Assign later…</option>{sets.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
             {newSet && (
@@ -286,7 +286,7 @@ export default function AisTeamsPage() {
                 <div><Label>Seed (optional)</Label><input className="input" inputMode="numeric" value={newSeed} placeholder="random" onChange={(e) => setNewSeed(e.target.value)} /></div>
               </div>
             )}
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">The company starts with a merchandising chart of accounts and an empty ledger. You are not a member of it. The AIS edition must be open (Choose ERP page) before students can be seated.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">The company starts with a merchandising chart of accounts and an empty ledger. You are not a member of it. The AIS edition must be open (Choose ERP page) before students can be seated.</div>
             <div className="flex gap-2 justify-end mt-5"><OutlineBtn type="button" onClick={() => setCreating(false)} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="submit" disabled={busy || !name.trim()}>Create</GoldBtn></div>
           </form>
         </Modal>
@@ -295,7 +295,7 @@ export default function AisTeamsPage() {
       {teamModal && <NewTeamModal defaultName={nextTeamName((companies ?? []).map((c) => c.name))} fiscalStart={yearStart()} onClose={() => setTeamModal(false)} onCreated={loadCompanies} />}
       {importing && (
         <Modal title="Import a practice set" onClose={() => setImporting(false)} wide>
-          <div className="text-[12px] text-[#7F8EA0] mb-2">Paste the contents of the set&rsquo;s .json file (for example <code>supabase/seed/ais_set_sinag_revenue.json</code>). A set that has already been assigned to a company cannot be replaced; import it under a new id instead.</div>
+          <div className="text-[12px] text-[#475E75] mb-2">Paste the contents of the set&rsquo;s .json file (for example <code>supabase/seed/ais_set_sinag_revenue.json</code>). A set that has already been assigned to a company cannot be replaced; import it under a new id instead.</div>
           <textarea className="input" style={{ minHeight: 260, fontFamily: "monospace", fontSize: 11.5 }} value={jsonText} onChange={(e) => setJsonText(e.target.value)} placeholder='{ "id": "...", "title": "...", "txns": [ ... ] }' />
           <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={() => setImporting(false)} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="button" onClick={importSet} disabled={busy || !jsonText.trim()}>Import</GoldBtn></div>
         </Modal>
@@ -308,7 +308,7 @@ export default function AisTeamsPage() {
       )}
       {restarting && manage && (
         <Modal title="Start a new round" onClose={() => setRestarting(false)}>
-          <div className="text-[12.5px] text-[#A3B1C2] mb-2">This makes a new company with the same members and seats, and assigns the practice set again with fresh numbers. The current company stays as the record of this round.</div>
+          <div className="text-[12.5px] text-[#354A5F] mb-2">This makes a new company with the same members and seats, and assigns the practice set again with fresh numbers. The current company stays as the record of this round.</div>
           <Label>Practice set</Label>
           <select className="input" value={newSet} onChange={(e) => setNewSet(e.target.value)}>{sets.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select>
           <div className="grid gap-2 mt-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
@@ -325,9 +325,9 @@ export default function AisTeamsPage() {
           <div className="text-[12.5px] mb-3"><b>{auditRev.points} of {auditRev.max} points.</b> {auditRev.found} of {auditRev.planted} planted exceptions found with the right type, {auditRev.wrong_type} under the wrong type, {auditRev.missed} missed, {auditRev.false_positives} reported that were not planted. (This is the score as it stands now; the student sees it when they close the audit.)</div>
           <table>
             <thead><tr><th>Planted</th><th>Entry</th><th>Result</th></tr></thead>
-            <tbody>{auditRev.details.map((d, i) => <tr key={i}><td><b>{d.type.replace(/_/g, " ").toLowerCase()}</b></td><td style={{ fontSize: 12 }}>{d.memo}</td><td style={{ color: d.status === "found" ? "#22D3C5" : d.status === "wrong_type" ? "#F2B13C" : "#FF6B7A" }}>{d.status === "found" ? "Found" : d.status === "wrong_type" ? "Wrong type" : "Missed"}{d.reversed ? " · reversed" : ""}</td></tr>)}</tbody>
+            <tbody>{auditRev.details.map((d, i) => <tr key={i}><td><b>{d.type.replace(/_/g, " ").toLowerCase()}</b></td><td style={{ fontSize: 12 }}>{d.memo}</td><td style={{ color: d.status === "found" ? "#22D3C5" : d.status === "wrong_type" ? "#F2B13C" : "#D23B45" }}>{d.status === "found" ? "Found" : d.status === "wrong_type" ? "Wrong type" : "Missed"}{d.reversed ? " · reversed" : ""}</td></tr>)}</tbody>
           </table>
-          {auditRev.false_positive_details.length > 0 && <div className="mt-3 text-[12px]"><b>Reported, but not planted</b>{auditRev.false_positive_details.map((d, i) => <div key={i} className="text-[#A3B1C2]">{d.memo ?? "(no entry)"}: {d.condition}</div>)}</div>}
+          {auditRev.false_positive_details.length > 0 && <div className="mt-3 text-[12px]"><b>Reported, but not planted</b>{auditRev.false_positive_details.map((d, i) => <div key={i} className="text-[#354A5F]">{d.memo ?? "(no entry)"}: {d.condition}</div>)}</div>}
           <div className="flex justify-end mt-4"><OutlineBtn type="button" onClick={() => setAuditRev(null)}>Close</OutlineBtn></div>
         </Modal>
       )}
@@ -340,7 +340,7 @@ export default function AisTeamsPage() {
               {review.map((r) => (
                 <tr key={r.seq}>
                   <td>{r.seq}</td>
-                  <td><b>{r.title}</b><div className="text-[11px] text-[#7F8EA0]">{r.key.explanation}</div>{r.detail && <div className="text-[11px] text-[#A3B1C2]">{r.detail}{r.wrong_attempts > 0 ? ` (${r.wrong_attempts} refused tries)` : ""}</div>}</td>
+                  <td><b>{r.title}</b><div className="text-[11px] text-[#475E75]">{r.key.explanation}</div>{r.detail && <div className="text-[11px] text-[#354A5F]">{r.detail}{r.wrong_attempts > 0 ? ` (${r.wrong_attempts} refused tries)` : ""}</div>}</td>
                   <td>{r.key.decision}{r.key.failed_control ? ` · ${r.key.failed_control}` : ""}</td>
                   <td>{r.decision ? `${r.decision}${r.failed_control ? " · " + r.failed_control : ""}` : r.status === "PENDING" ? "not decided" : r.status}</td>
                   <td style={{ textAlign: "right" }}>{r.points ?? ""}</td>
@@ -359,7 +359,7 @@ export default function AisTeamsPage() {
             {inst ? (
               <div className="text-[12.5px]">
                 <b>{sets.find((x) => x.id === inst.set_id)?.title ?? inst.set_id}</b>
-                <div className="text-[#7F8EA0]">{inst.mode === "IMMEDIATE" ? "Practice round" : "Graded round"} · {inst.phase === "ACCOUNTING" ? "Accounting phase open" : "Accounting phase closed"} · seed {inst.seed}{inst.lock_date ? ` · books lock on ${inst.lock_date}` : ""}</div>
+                <div className="text-[#475E75]">{inst.mode === "IMMEDIATE" ? "Practice round" : "Graded round"} · {inst.phase === "ACCOUNTING" ? "Accounting phase open" : "Accounting phase closed"} · seed {inst.seed}{inst.lock_date ? ` · books lock on ${inst.lock_date}` : ""}</div>
                 <div className="mt-2"><TinyBtn type="button" onClick={() => { setNewSet(inst.set_id); setNewMode(inst.mode); setRestarting(true); }}>Start a new round…</TinyBtn>{" "}{inst.phase === "ACCOUNTING" && <><TinyBtn type="button" onClick={() => setResetting(true)}>Reset the desks…</TinyBtn>{" "}</>}<TinyBtn type="button" onClick={openReview}>Accounting: answer key and results</TinyBtn>{" "}<TinyBtn type="button" onClick={openAuditReview}>Audit: planted exceptions and results</TinyBtn></div>
               </div>
             ) : (
@@ -376,7 +376,7 @@ export default function AisTeamsPage() {
                   <div><Label>Lock the books on</Label><input className="input" type="date" value={aLock} onChange={(e) => setALock(e.target.value)} /></div>
                   <div><Label>Seed (optional)</Label><input className="input" inputMode="numeric" value={aSeed} placeholder="random" onChange={(e) => setASeed(e.target.value)} /></div>
                 </div>
-                <div className="text-[11px] text-[#7F8EA0] mt-1">Same seed, same numbers. Give two companies the same seed for a class-wide worked example. Locking the books closes the period when the Accounting phase ends.</div>
+                <div className="text-[11px] text-[#475E75] mt-1">Same seed, same numbers. Give two companies the same seed for a class-wide worked example. Locking the books closes the period when the Accounting phase ends.</div>
                 <div className="mt-2"><GoldBtn type="button" onClick={assign} disabled={busy || !aSet}>Assign this set</GoldBtn></div>
               </div>
             )}
@@ -391,11 +391,11 @@ export default function AisTeamsPage() {
             <label className="flex items-start gap-2 text-[12.5px]"><input type="radio" className="mt-0.5" checked={sod === "ALLOW_LOGGED"} disabled={busy} onChange={() => saveSod("ALLOW_LOGGED")} />
               <span><b>Allow but log</b> (graded rounds): the violation goes through and is recorded, so the Audit seat has something to find.</span></label>
           </div>
-          {roster.length === 0 && <div className="text-[12.5px] text-[#7F8EA0] mb-3">No members yet. Add students below.</div>}
+          {roster.length === 0 && <div className="text-[12.5px] text-[#475E75] mb-3">No members yet. Add students below.</div>}
           {roster.map((m) => (
             <div key={m.user_id} className="border border-hairline rounded-md p-3 mb-3">
               <div className="flex items-center justify-between gap-2 mb-2">
-                <div className="text-[13px] font-semibold">{m.full_name ?? "Student"} <span className="text-[11.5px] font-normal text-[#7F8EA0]">· {seatsText(m.seats)}</span></div>
+                <div className="text-[13px] font-semibold">{m.full_name ?? "Student"} <span className="text-[11.5px] font-normal text-[#475E75]">· {seatsText(m.seats)}</span></div>
                 <div className="flex gap-1.5">
                   <TinyBtn type="button" disabled={busy} onClick={() => saveMember(m.user_id)}>Save seats</TinyBtn>
                   <TinyBtn type="button" disabled={busy} onClick={() => removeMember(m)} aria-label={`Remove ${m.full_name ?? "student"}`}><Trash2 size={11} /></TinyBtn>

@@ -113,7 +113,7 @@ export default function ItemsTab({ lookups, reload, readOnly }: { lookups: Looku
 
   return (
     <Panel title="Items">
-      <div className="text-[12px] text-[#7F8EA0] mb-3">Every raw material, part and finished good you make or buy. Stock quantities and costs arrive in later phases; here you describe how each item is planned.</div>
+      <div className="text-[12px] text-[#475E75] mb-3">Every raw material, part and finished good you make or buy. Stock quantities and costs arrive in later phases; here you describe how each item is planned.</div>
       <ListReport
         listKey="mfg-items" rows={lookups.items} columns={columns} rowKey={(m) => m.item_id} exportName="items"
         emptyText="No items yet. Add your first raw material or product."
@@ -161,13 +161,13 @@ export default function ItemsTab({ lookups, reload, readOnly }: { lookups: Looku
               <div><Label>Planned price (₱)</Label>{numIn("planned_price")}</div>
               <div><Label>…for this many units</Label>{numIn("price_unit", "1")}</div>
             </div>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-1">What you expect to pay for a bought item, used in cost estimates (₱50 for 100 nails = price 50, units 100). The standard cost itself is set only when a cost estimate is released.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-1">What you expect to pay for a bought item, used in cost estimates (₱50 for 100 nails = price 50, units 100). The standard cost itself is set only when a cost estimate is released.</div>
             <Label>Buy it in (optional)</Label>
             <select className="input" value={purUom} onChange={(e) => setPurUom(e.target.value)} disabled={!modal.item}>
               <option value="">{String(f.base_uom || "the stocking unit")} (same as stocking)</option>
               {lookups.uoms.filter((u) => u.code !== String(f.base_uom)).map((u) => <option key={u.code} value={u.code}>{u.code} — {u.name}</option>)}
             </select>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-1">{modal.item ? "If you buy this item by the box or the roll, choose that unit. It needs a conversion to the stocking unit under Unit conversions. Purchase orders then take quantity and price in that unit; stock, receipts and invoices stay in the stocking unit." : "Save the item first, then edit it to choose a purchasing unit."}</div>
+            <div className="text-[11.5px] text-[#475E75] mt-1">{modal.item ? "If you buy this item by the box or the roll, choose that unit. It needs a conversion to the stocking unit under Unit conversions. Purchase orders then take quantity and price in that unit; stock, receipts and invoices stay in the stocking unit." : "Save the item first, then edit it to choose a purchasing unit."}</div>
             <Label>Usual storage location</Label>
             <select className="input" value={String(f.default_location_id ?? "")} onChange={(e) => set({ default_location_id: e.target.value })}>
               <option value="">None</option>

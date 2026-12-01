@@ -92,7 +92,7 @@ function InventoryBody() {
     { key: "memo", label: "What", value: (d) => d.memo ?? "", width: 280 },
     { key: "books", label: "Books", value: (d) => (d.journal_entry_id ? "Posted" : "No entry"), width: 100 },
     { key: "rev", label: "", value: (d) => (reversedSet.has(d.id) ? "Reversed" : d.reversal_of ? "Reversal" : ""), width: 110,
-      render: (d) => reversedSet.has(d.id) ? <span className="text-[#7F8EA0]">Reversed</span>
+      render: (d) => reversedSet.has(d.id) ? <span className="text-[#475E75]">Reversed</span>
         : canReverse(d, reversedSet) && !readOnly ? <TinyBtn type="button" onClick={(e) => { e.stopPropagation(); setRevDoc(d); }}>Reverse</TinyBtn> : null },
   ];
 
@@ -134,23 +134,23 @@ function InventoryBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Inventory</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[760px]">
           Every movement of stock is a document, and every document that changes what you own is posted to the books at the same moment. Documents can&rsquo;t be edited afterwards — a mistake is corrected with a new document.
         </div>
       </div>
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/inventory?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#A3B1C2] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 
       {tab === "stock" && (
         <Panel title="Stock on hand">
           <ListReport listKey="mfg-stock" rows={rows} columns={columns} rowKey={(r) => r.id} exportName="stock" emptyText="No stock yet. Receive goods against a purchase order, or enter an opening balance under “Adjust and transfer”." />
-          <div className="text-[13px] mt-3">Total value: <b className="text-gold">{money(total)}</b> <span className="text-[#7F8EA0]">({method === "STANDARD" ? "at standard cost" : "at moving average cost"})</span></div>
+          <div className="text-[13px] mt-3">Total value: <b className="text-gold">{money(total)}</b> <span className="text-[#475E75]">({method === "STANDARD" ? "at standard cost" : "at moving average cost"})</span></div>
         </Panel>
       )}
 
@@ -161,7 +161,7 @@ function InventoryBody() {
         <Panel title="Stock documents">
           <ListReport listKey="mfg-docs" rows={docs} columns={docCols} rowKey={(d) => d.id} exportName="stock-documents" emptyText="No stock documents yet."
             onRowClick={(d) => setOpenDoc(openDoc === d.id ? null : d.id)} />
-          {openDoc && <div className="mt-4"><div className="text-[11.5px] uppercase tracking-[0.08em] text-[#7F8EA0] mb-1.5">What this document posted to the books</div><PostingsPanel sourceIds={[openDoc]} /></div>}
+          {openDoc && <div className="mt-4"><div className="text-[11.5px] uppercase tracking-[0.08em] text-[#475E75] mb-1.5">What this document posted to the books</div><PostingsPanel sourceIds={[openDoc]} /></div>}
         </Panel>
       )}
 
@@ -171,7 +171,7 @@ function InventoryBody() {
         <>
           <Panel title="Opening balance or stock count">
             <form onSubmit={doAdjust}>
-              <div className="text-[12px] text-[#7F8EA0] mb-1">An <b>opening balance</b> brings stock you already had into the books (the other side goes to Owner&rsquo;s Equity). A <b>stock count</b> corrects the book quantity to what you counted; the difference goes to Inventory Count Differences.</div>
+              <div className="text-[12px] text-[#475E75] mb-1">An <b>opening balance</b> brings stock you already had into the books (the other side goes to Owner&rsquo;s Equity). A <b>stock count</b> corrects the book quantity to what you counted; the difference goes to Inventory Count Differences.</div>
               <div className="grid gap-x-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
                 <div><Label>What</Label><select className="input" value={adj.reason} onChange={(e) => setAdj({ ...adj, reason: e.target.value })}><option value="OPENING">Opening balance</option><option value="COUNT">Stock count difference</option></select></div>
                 <div><Label>Item</Label><select className="input" value={adj.item_id} onChange={(e) => setAdj({ ...adj, item_id: e.target.value })}><option value="">Choose…</option>{stocked.map((i) => <option key={i.item_id} value={i.item_id}>{i.sku} — {i.name}</option>)}</select></div>
@@ -187,7 +187,7 @@ function InventoryBody() {
           </Panel>
           <Panel title="Move stock between locations">
             <form onSubmit={doTransfer}>
-              <div className="text-[12px] text-[#7F8EA0] mb-1">Moving stock changes where it is, not what you own, so nothing is posted to the books.</div>
+              <div className="text-[12px] text-[#475E75] mb-1">Moving stock changes where it is, not what you own, so nothing is posted to the books.</div>
               <div className="grid gap-x-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
                 <div><Label>Item</Label><select className="input" value={trf.item_id} onChange={(e) => setTrf({ ...trf, item_id: e.target.value })}><option value="">Choose…</option>{stocked.map((i) => <option key={i.item_id} value={i.item_id}>{i.sku} — {i.name}</option>)}</select></div>
                 <div><Label>From</Label><select className="input" value={trf.from_id} onChange={(e) => setTrf({ ...trf, from_id: e.target.value })}><option value="">Choose…</option>{lk.locations.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></div>

@@ -78,9 +78,9 @@ function Audit() {
   return (
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1250px] flex flex-col gap-5">
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Audit seat</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Audit seat</div>
         <h1 className="text-[20px] font-bold mt-1 flex items-center gap-2"><FileSearch size={20} color={VIOLET} /> Audit room</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[820px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[820px]">
           The Accounting seat has closed the books through {ov.lock_date ?? "the period end"}. Your job is to test what was posted, document your work, report what is wrong and reverse entries that should not stand. Planted exceptions are hidden in the ledger: find as many as you can, and report only what you can support.
         </div>
       </div>
@@ -96,7 +96,7 @@ function Audit() {
       <div className="flex gap-1.5 flex-wrap border-b border-hairline pb-2">
         {TABS.map((t) => (
           <button key={t} onClick={() => setTab(t)} className="px-3 py-1.5 rounded-md text-[12.5px] font-semibold border"
-            style={{ color: tab === t ? VIOLET : "#7F8EA0", borderColor: tab === t ? "rgba(107, 79, 216,0.6)" : "#243140", background: tab === t ? "rgba(107, 79, 216,0.1)" : "transparent" }}>{t}</button>
+            style={{ color: tab === t ? VIOLET : "#475E75", borderColor: tab === t ? "rgba(107, 79, 216,0.6)" : "#243140", background: tab === t ? "rgba(107, 79, 216,0.1)" : "transparent" }}>{t}</button>
         ))}
       </div>
 
@@ -145,13 +145,13 @@ function LedgerTab({ open, onReport }: { open: boolean; onReport: (entryId: stri
       <div className="mb-3"><GoldBtn onClick={search}>Search</GoldBtn></div>
       {rows === null ? <div className="py-6 flex justify-center"><Loader2 className="animate-spin" size={18} color={VIOLET} /></div> : rows.length === 0 ? <Empty>No entries match.</Empty> : (
         <>
-          <div className="text-[11.5px] text-[#7F8EA0] mb-1">{rows.length} entries shown (up to 300). Click one to vouch it to its documents.</div>
+          <div className="text-[11.5px] text-[#475E75] mb-1">{rows.length} entries shown (up to 300). Click one to vouch it to its documents.</div>
           <table>
             <thead><tr><th>Document date</th><th>Posted</th><th>Entry</th><th style={{ textAlign: "right" }}>Amount</th><th /></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.entry_id} onClick={() => openVouch(r.entry_id)} style={{ cursor: "pointer" }}>
-                  <td>{r.entry_date}</td><td>{r.posted_day}</td><td>{r.memo}{r.reversed && <span className="text-[11px] text-[#FF6B7A]"> · reversed</span>}</td>
+                  <td>{r.entry_date}</td><td>{r.posted_day}</td><td>{r.memo}{r.reversed && <span className="text-[11px] text-[#D23B45]"> · reversed</span>}</td>
                   <td style={{ textAlign: "right" }}>{money(r.amount)}</td>
                   <td>{open && <TinyBtn type="button" onClick={(e) => { e.stopPropagation(); onReport(r.entry_id, r.memo); }}>Report</TinyBtn>}</td>
                 </tr>
@@ -162,13 +162,13 @@ function LedgerTab({ open, onReport }: { open: boolean; onReport: (entryId: stri
       )}
       {vouch && (
         <Modal title={vouch.memo} onClose={() => setVouch(null)} wide>
-          <div className="text-[12px] text-[#7F8EA0] mb-2">Document date {vouch.entry_date} · posted {new Date(vouch.posted_at).toLocaleString("en-PH", { timeZone: "Asia/Manila" })} · source: {vouch.source === "DESK" ? "posted from a document at the Accounting desk" : vouch.source === "REVERSAL" ? "an audit reversal" : "the sales population"}</div>
+          <div className="text-[12px] text-[#475E75] mb-2">Document date {vouch.entry_date} · posted {new Date(vouch.posted_at).toLocaleString("en-PH", { timeZone: "Asia/Manila" })} · source: {vouch.source === "DESK" ? "posted from a document at the Accounting desk" : vouch.source === "REVERSAL" ? "an audit reversal" : "the sales population"}</div>
           {vouch.packet ? vouch.packet.docs.map((d, i) => (
             <div key={i} className="rounded-lg border border-hairline bg-panel overflow-hidden mb-2">
               <div className="px-3 py-1.5 text-[12px] font-semibold border-b border-hairline" style={{ background: "rgba(107, 79, 216,0.1)", color: "#C8B6FF" }}>{d.type}</div>
-              <table style={{ margin: 0 }}><tbody>{Object.entries(d.fields).map(([k, v]) => <tr key={k}><td style={{ width: "42%", color: "#7F8EA0", fontSize: 12 }}>{k}</td><td style={{ fontSize: 12.5 }}>{v}</td></tr>)}</tbody></table>
+              <table style={{ margin: 0 }}><tbody>{Object.entries(d.fields).map(([k, v]) => <tr key={k}><td style={{ width: "42%", color: "#475E75", fontSize: 12 }}>{k}</td><td style={{ fontSize: 12.5 }}>{v}</td></tr>)}</tbody></table>
             </div>
-          )) : <div className="text-[12.5px] text-[#A3B1C2] mb-2">{vouch.note}</div>}
+          )) : <div className="text-[12.5px] text-[#354A5F] mb-2">{vouch.note}</div>}
           <table><thead><tr><th>Account</th><th style={{ textAlign: "right" }}>Debit</th><th style={{ textAlign: "right" }}>Credit</th></tr></thead>
             <tbody>{vouch.lines.map((l, i) => <tr key={i}><td>{l.acct} {l.name}</td><td style={{ textAlign: "right" }}>{Number(l.debit) ? money(Number(l.debit)) : ""}</td><td style={{ textAlign: "right" }}>{Number(l.credit) ? money(Number(l.credit)) : ""}</td></tr>)}</tbody></table>
           <div className="flex gap-2 justify-end mt-4">
@@ -211,7 +211,7 @@ function TestsTab({ open, onReport }: { open: boolean; onReport: (entryId: strin
       </Panel>
       <div className="flex flex-col gap-4" style={{ gridColumn: "span 2" }}>
         <Panel title={sel.label}>
-          <div className="text-[12.5px] text-[#A3B1C2] mb-3">{sel.what}</div>
+          <div className="text-[12.5px] text-[#354A5F] mb-3">{sel.what}</div>
           {sel.params.length > 0 && (
             <div className="grid gap-2 mb-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))" }}>
               {sel.params.map((p) => <div key={p.key}><Label>{p.label}</Label><input className="input" inputMode="decimal" value={vals[p.key] ?? String(p.default)} onChange={(e) => setVals({ ...vals, [p.key]: e.target.value })} /></div>)}
@@ -230,7 +230,7 @@ function TestsTab({ open, onReport }: { open: boolean; onReport: (entryId: strin
                   <td style={{ textAlign: "right", color: d.look ? "#F2B13C" : undefined }}>{d.diffPts > 0 ? "+" : ""}{d.diffPts} pts</td><td>{d.look ? "worth a look" : ""}</td></tr>
               ))}</tbody>
             </table>
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">Benford shows where to dig. Find the entries behind a surprising digit with the Ledger tab, then run the other tests.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">Benford shows where to dig. Find the entries behind a surprising digit with the Ledger tab, then run the other tests.</div>
           </Panel>
         )}
 
@@ -245,7 +245,7 @@ function TestsTab({ open, onReport }: { open: boolean; onReport: (entryId: strin
                 ))}</tbody>
               </table>
             )}
-            <div className="text-[11.5px] text-[#7F8EA0] mt-2">A flag is a lead, not a conclusion. Some flagged entries are perfectly normal (a customer paying a round amount, for instance); reporting something that is fine counts against you.</div>
+            <div className="text-[11.5px] text-[#475E75] mt-2">A flag is a lead, not a conclusion. Some flagged entries are perfectly normal (a customer paying a round amount, for instance); reporting something that is fine counts against you.</div>
           </Panel>
         )}
       </div>
@@ -283,7 +283,7 @@ function SamplingTab({ open, samples, onChanged, onReport }: { open: boolean; sa
     <div className="flex flex-col gap-4">
       {open && (
         <Panel title="Draw a sample">
-          <div className="text-[12.5px] text-[#A3B1C2] mb-3">The same seed always draws the same sample, so your work can be re-performed. <b>Random</b> gives every entry the same chance. <b>Monetary-unit</b> sampling gives every peso the same chance, so large entries are picked more often.</div>
+          <div className="text-[12.5px] text-[#354A5F] mb-3">The same seed always draws the same sample, so your work can be re-performed. <b>Random</b> gives every entry the same chance. <b>Monetary-unit</b> sampling gives every peso the same chance, so large entries are picked more often.</div>
           <div className="grid gap-2 mb-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
             <div><Label>Method</Label><select className="input" value={method} onChange={(e) => setMethod(e.target.value as "RANDOM" | "MUS")}><option value="RANDOM">Random</option><option value="MUS">Monetary unit</option></select></div>
             {method === "RANDOM" ? <div><Label>Sample size</Label><input className="input" inputMode="numeric" value={n} onChange={(e) => setN(e.target.value)} /></div>
@@ -309,8 +309,8 @@ function SamplingTab({ open, samples, onChanged, onReport }: { open: boolean; sa
           <table>
             <thead><tr><th>Entry</th><th style={{ textAlign: "right" }}>Amount</th><th>Result</th><th /></tr></thead>
             <tbody>{items.map((it) => (
-              <tr key={it.item_id}><td>{it.entry_date} · {it.memo}<div className="text-[11px] text-[#7F8EA0]">{it.selection_reason}</div></td><td style={{ textAlign: "right" }}>{money(it.amount)}</td>
-                <td>{it.result ? <b style={{ color: it.result === "PASS" ? "#22D3C5" : "#FF6B7A" }}>{it.result}</b> : "not tested"}{it.note ? <div className="text-[11px] text-[#7F8EA0]">{it.note}</div> : null}</td>
+              <tr key={it.item_id}><td>{it.entry_date} · {it.memo}<div className="text-[11px] text-[#475E75]">{it.selection_reason}</div></td><td style={{ textAlign: "right" }}>{money(it.amount)}</td>
+                <td>{it.result ? <b style={{ color: it.result === "PASS" ? "#22D3C5" : "#D23B45" }}>{it.result}</b> : "not tested"}{it.note ? <div className="text-[11px] text-[#475E75]">{it.note}</div> : null}</td>
                 <td style={{ whiteSpace: "nowrap" }}>{open && <><TinyBtn type="button" onClick={() => mark(it, "PASS")}>Pass</TinyBtn>{" "}<TinyBtn type="button" onClick={() => { setExc(it); setExcNote(""); }}>Exception</TinyBtn>{" "}{it.result === "EXCEPTION" && <TinyBtn type="button" onClick={() => onReport(it.entry_id, it.memo)}>Report</TinyBtn>}</>}</td></tr>
             ))}</tbody>
           </table>
@@ -318,7 +318,7 @@ function SamplingTab({ open, samples, onChanged, onReport }: { open: boolean; sa
       )}
       {exc && (
         <Modal title="Mark as an exception" onClose={() => setExc(null)}>
-          <div className="text-[12.5px] text-[#A3B1C2] mb-2">{exc.memo}</div>
+          <div className="text-[12.5px] text-[#354A5F] mb-2">{exc.memo}</div>
           <Label>What was wrong with this entry?</Label>
           <textarea className="input" rows={3} value={excNote} onChange={(e) => setExcNote(e.target.value)} />
           <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={() => setExc(null)}>Cancel</OutlineBtn><GoldBtn type="button" onClick={async () => { const it = exc; setExc(null); await mark(it, "EXCEPTION", excNote.trim()); }}>Mark exception</GoldBtn></div>
@@ -345,13 +345,13 @@ function WorkpapersTab({ open, wps, samples, onChanged }: { open: boolean; wps: 
   };
   return (
     <Panel title="Workpapers">
-      <div className="text-[12.5px] text-[#A3B1C2] mb-3">A workpaper records what you set out to do, what you did and what you concluded, so another auditor could follow it. Sign it when it is complete: a signed workpaper cannot be changed.</div>
+      <div className="text-[12.5px] text-[#354A5F] mb-3">A workpaper records what you set out to do, what you did and what you concluded, so another auditor could follow it. Sign it when it is complete: a signed workpaper cannot be changed.</div>
       {open && <div className="mb-3"><GoldBtn onClick={() => setEdit({ ref_no: `A-${wps.length + 1}`, title: "", objective: "", procedure_text: "", conclusion: "", sample_id: null })}><Plus size={14} /> New workpaper</GoldBtn></div>}
       {wps.length === 0 ? <Empty>No workpapers yet.</Empty> : (
         <table>
           <thead><tr><th>Ref</th><th>Title</th><th>Status</th><th /></tr></thead>
           <tbody>{wps.map((w) => (
-            <tr key={w.id}><td><b>{w.ref_no}</b></td><td>{w.title}<div className="text-[11.5px] text-[#7F8EA0]">{w.conclusion}</div></td><td style={{ color: w.status === "SIGNED" ? "#22D3C5" : "#F2B13C" }}>{w.status === "SIGNED" ? "Signed" : "Draft"}</td>
+            <tr key={w.id}><td><b>{w.ref_no}</b></td><td>{w.title}<div className="text-[11.5px] text-[#475E75]">{w.conclusion}</div></td><td style={{ color: w.status === "SIGNED" ? "#22D3C5" : "#F2B13C" }}>{w.status === "SIGNED" ? "Signed" : "Draft"}</td>
               <td style={{ whiteSpace: "nowrap" }}><TinyBtn type="button" onClick={() => setEdit(w)}>{w.status === "SIGNED" || !open ? "View" : "Open"}</TinyBtn>{open && w.status === "DRAFT" && <>{" "}<TinyBtn type="button" onClick={() => sign(w)}>Sign</TinyBtn></>}</td></tr>
           ))}</tbody>
         </table>
@@ -391,7 +391,7 @@ function FindingsTab({ open, finds, lock, typeLabel, wps, onNew, onChanged }: { 
   };
   return (
     <Panel title="Findings">
-      <div className="text-[12.5px] text-[#A3B1C2] mb-3">A finding states the <b>condition</b> (what you found), the <b>criteria</b> (what it should have been), the <b>cause</b>, the <b>effect</b> and your <b>recommendation</b>. If a wrongly posted entry should not stand, reverse it from here. The reversal is dated after the closed period.</div>
+      <div className="text-[12.5px] text-[#354A5F] mb-3">A finding states the <b>condition</b> (what you found), the <b>criteria</b> (what it should have been), the <b>cause</b>, the <b>effect</b> and your <b>recommendation</b>. If a wrongly posted entry should not stand, reverse it from here. The reversal is dated after the closed period.</div>
       {open && <div className="mb-3"><GoldBtn onClick={onNew}><Plus size={14} /> New finding</GoldBtn></div>}
       {finds.length === 0 ? <Empty>No findings yet.</Empty> : (
         <table>
@@ -405,7 +405,7 @@ function FindingsTab({ open, finds, lock, typeLabel, wps, onNew, onChanged }: { 
       )}
       {rev && (
         <Modal title="Reverse the entry" onClose={() => setRev(null)}>
-          <div className="text-[12.5px] text-[#A3B1C2] mb-2">This posts an equal and opposite entry that cancels the original. Both stay in the ledger. The period through {lock ?? "the close"} is closed, so date it after that.</div>
+          <div className="text-[12.5px] text-[#354A5F] mb-2">This posts an equal and opposite entry that cancels the original. Both stay in the ledger. The period through {lock ?? "the close"} is closed, so date it after that.</div>
           <Label>Reversal date</Label><input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           <Label>Reason (at least ten characters)</Label><textarea className="input" rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
           <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={() => setRev(null)} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="button" onClick={reverse} disabled={busy || reason.trim().length < 10}>Post the reversal</GoldBtn></div>
@@ -435,7 +435,7 @@ function FindingModal({ form, types, wps, onClose, onSaved }: { form: FindingFor
   };
   return (
     <Modal title="Report a finding" onClose={onClose} wide>
-      {f.entryId ? <div className="text-[11.5px] text-[#7F8EA0] mb-1">About one ledger entry.</div> : <div className="text-[11.5px] text-[#7F8EA0] mb-1">Not tied to one entry (for example a gap in the sequence).</div>}
+      {f.entryId ? <div className="text-[11.5px] text-[#475E75] mb-1">About one ledger entry.</div> : <div className="text-[11.5px] text-[#475E75] mb-1">Not tied to one entry (for example a gap in the sequence).</div>}
       <Label>Type of exception</Label>
       <select className="input" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>
         <option value="">Choose…</option>{groups.map(([cat, ts]) => <optgroup key={cat} label={cat}>{ts.map((t) => <option key={t.tag} value={t.tag}>{t.label}</option>)}</optgroup>)}
@@ -470,7 +470,7 @@ function CloseTab({ open, ov, score, proc, onChanged }: { open: boolean; ov: Ove
     <div className="flex flex-col gap-4">
       {open && (
         <Panel title="Close the audit">
-          <div className="text-[12.5px] text-[#A3B1C2] mb-3">You have run {ov.tests_run} test{ov.tests_run === 1 ? "" : "s"}, drawn {ov.samples} sample{ov.samples === 1 ? "" : "s"}, signed {ov.signed} of {ov.workpapers} workpaper{ov.workpapers === 1 ? "" : "s"} and reported {ov.findings} finding{ov.findings === 1 ? "" : "s"}. Closing ends your work and reveals what was planted and how you did.</div>
+          <div className="text-[12.5px] text-[#354A5F] mb-3">You have run {ov.tests_run} test{ov.tests_run === 1 ? "" : "s"}, drawn {ov.samples} sample{ov.samples === 1 ? "" : "s"}, signed {ov.signed} of {ov.workpapers} workpaper{ov.workpapers === 1 ? "" : "s"} and reported {ov.findings} finding{ov.findings === 1 ? "" : "s"}. Closing ends your work and reveals what was planted and how you did.</div>
           <GoldBtn onClick={() => setConfirm(true)}>Close the audit…</GoldBtn>
         </Panel>
       )}
@@ -480,22 +480,22 @@ function CloseTab({ open, ov, score, proc, onChanged }: { open: boolean; ov: Ove
           <table>
             <thead><tr><th>Planted exception</th><th>Result</th></tr></thead>
             <tbody>{(score.details ?? []).map((d, i) => (
-              <tr key={i}><td><b>{d.type.replace(/_/g, " ").toLowerCase()}</b><div className="text-[11.5px] text-[#7F8EA0]">{d.memo}</div></td>
-                <td style={{ color: d.status === "found" ? "#22D3C5" : d.status === "wrong_type" ? "#F2B13C" : "#FF6B7A" }}>{STATUS_WORDS[d.status]}{d.reversed ? " · reversed" : ""}</td></tr>
+              <tr key={i}><td><b>{d.type.replace(/_/g, " ").toLowerCase()}</b><div className="text-[11.5px] text-[#475E75]">{d.memo}</div></td>
+                <td style={{ color: d.status === "found" ? "#22D3C5" : d.status === "wrong_type" ? "#F2B13C" : "#D23B45" }}>{STATUS_WORDS[d.status]}{d.reversed ? " · reversed" : ""}</td></tr>
             ))}</tbody>
           </table>
           {(score.false_positive_details ?? []).length > 0 && (
             <div className="mt-3"><div className="text-[12px] font-semibold mb-1">Reported, but not planted</div>
-              {(score.false_positive_details ?? []).map((d, i) => <div key={i} className="text-[12px] text-[#A3B1C2]">{d.memo ?? "(no entry)"}: {d.condition}</div>)}</div>
+              {(score.false_positive_details ?? []).map((d, i) => <div key={i} className="text-[12px] text-[#354A5F]">{d.memo ?? "(no entry)"}: {d.condition}</div>)}</div>
           )}
         </Panel>
       )}
       {proc?.visible && proc.rows && (
         <Panel title={`How you worked: ${proc.points} of ${proc.max}`}>
-          <div className="text-[12.5px] text-[#A3B1C2] mb-3">Finding the problems is only half of an audit. This is how well you did the work: the tests you chose, how carefully you sampled, whether your workpapers could be followed by someone else, and whether your findings were written out in full.</div>
+          <div className="text-[12.5px] text-[#354A5F] mb-3">Finding the problems is only half of an audit. This is how well you did the work: the tests you chose, how carefully you sampled, whether your workpapers could be followed by someone else, and whether your findings were written out in full.</div>
           <table>
             <thead><tr><th>What</th><th>Points</th><th>What the system saw</th></tr></thead>
-            <tbody>{proc.rows.map((r) => (<tr key={r.label}><td><b>{r.label}</b></td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12, color: "#A3B1C2" }}>{r.message}</td></tr>))}</tbody>
+            <tbody>{proc.rows.map((r) => (<tr key={r.label}><td><b>{r.label}</b></td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12, color: "#354A5F" }}>{r.message}</td></tr>))}</tbody>
           </table>
         </Panel>
       )}

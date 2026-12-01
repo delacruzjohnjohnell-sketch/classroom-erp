@@ -55,9 +55,9 @@ function AisHome() {
   return (
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1100px] flex flex-col gap-5">
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Accounting Information Systems</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Accounting Information Systems</div>
         <h1 className="text-[22px] font-bold mt-1">{company}</h1>
-        <div className="text-[13px] text-[#7F8EA0] mt-1">
+        <div className="text-[13px] text-[#475E75] mt-1">
           {isTeacher ? "Reviewing as teacher." : access.lookOnly ? "You have no seat in this company yet, so you can only look. Ask your teacher." : `Your seat: ${seatsText(mySeats)}.`}
         </div>
       </div>
@@ -75,7 +75,7 @@ function AisHome() {
                 <div className="font-semibold text-[15px]">{s.label} seat</div>
                 {mine && <span className="ml-auto text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#6B4FD8]">yours</span>}
               </div>
-              <div className="text-[12.5px] text-[#A3B1C2] mt-2 leading-relaxed">{s.does}</div>
+              <div className="text-[12.5px] text-[#354A5F] mt-2 leading-relaxed">{s.does}</div>
             </div>
           );
         })}
@@ -87,8 +87,8 @@ function AisHome() {
         ) : (
           <div className="text-[12.5px]">
             <div className="font-semibold text-[14px]">{inst.title}</div>
-            <div className="text-[#7F8EA0] mt-0.5">{inst.topic} · {inst.mode === "IMMEDIATE" ? "practice round" : "graded round"} · {inst.phase === "ACCOUNTING" ? "Accounting phase open" : "Accounting phase closed"}</div>
-            <div className="text-[#A3B1C2] mt-2">{inst.posted} posted · {inst.held} held · {inst.pending} waiting of {inst.total} documents.</div>
+            <div className="text-[#475E75] mt-0.5">{inst.topic} · {inst.mode === "IMMEDIATE" ? "practice round" : "graded round"} · {inst.phase === "ACCOUNTING" ? "Accounting phase open" : "Accounting phase closed"}</div>
+            <div className="text-[#354A5F] mt-2">{inst.posted} posted · {inst.held} held · {inst.pending} waiting of {inst.total} documents.</div>
             {(access.canAccount || isTeacher) && <div className="mt-3"><GoldBtn onClick={() => router.push("/ais/inbox")}>Open the document inbox</GoldBtn></div>}
           </div>
         )}
@@ -108,12 +108,12 @@ function AisHome() {
             <ShieldCheck size={16} color="#6B4FD8" className="mt-0.5 shrink-0" />
             <div>
               <b>Segregation of duties: {settings?.sod_mode === "ALLOW_LOGGED" ? "allowed but logged" : "enforced"}.</b>
-              <div className="text-[#7F8EA0] mt-0.5">
+              <div className="text-[#475E75] mt-0.5">
                 {settings?.sod_mode === "ALLOW_LOGGED"
                   ? "A person may approve what they entered, but it is recorded. The Audit seat should look for it."
                   : "Nobody may approve a document they entered themselves."}
               </div>
-              {settings && <div className="text-[#7F8EA0] mt-1"><Users size={12} className="inline mr-1" />Fiscal year starts {settings.fiscal_year_start}.</div>}
+              {settings && <div className="text-[#475E75] mt-1"><Users size={12} className="inline mr-1" />Fiscal year starts {settings.fiscal_year_start}.</div>}
             </div>
           </div>
         </Panel>

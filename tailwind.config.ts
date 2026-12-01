@@ -1,8 +1,7 @@
 import type { Config } from "tailwindcss";
 
-// Dark "ops console" theme. Token names are unchanged from the earlier light
-// theme, so every existing class (bg-panel, text-teal, border-hairline …) just
-// picks up the new values.
+// SAP-style light theme (see DESIGN.md). The token names come from the original dark console, so every
+// existing class (bg-panel, text-teal, border-hairline …) keeps working and resolves to the light values here.
 const MONO = ['ui-monospace', '"JetBrains Mono"', '"SF Mono"', 'Menlo', 'Consolas', '"Liberation Mono"', 'monospace'];
 
 const config: Config = {
@@ -10,21 +9,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#E6EDF3",
-        paper: "#0D1319",
-        panel: "#111922",
-        teal: "#22D3C5",
-        tealsoft: "rgba(34,211,197,0.12)",
-        gold: "#F2B13C",
-        red: "#FF6B7A",
-        slate: "#5AA9FF",
-        hairline: "#243140",
-        onaccent: "#04121A",
-        sidebar: "#080C11",
-        sidebarHover: "#0F1822",
-        sidebarActive: "rgba(34,211,197,0.10)",
-        sidebarText: "#93A4B7",
-        sidebarTextMuted: "#5C6B7C",
+        ink: "#223548",
+        paper: "#F5F6F7",
+        panel: "#FFFFFF",
+        teal: "#0057D2",
+        tealsoft: "rgba(0,87,210,0.10)",
+        gold: "#0057D2",
+        red: "#D23B45",
+        slate: "#0057D2",
+        hairline: "#D9DEE3",
+        onaccent: "#FFFFFF",
+        sidebar: "#022879",
+        sidebarHover: "#0A3A9A",
+        sidebarActive: "rgba(255,255,255,0.12)",
+        sidebarText: "#C9D6EE",
+        sidebarTextMuted: "#475E75",
       },
       fontFamily: {
         // Headings used font-serif; they now render in the monospace stack.

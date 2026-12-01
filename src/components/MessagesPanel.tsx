@@ -65,7 +65,7 @@ export default function MessagesPanel() {
       <FormStyles />
       <div className="flex items-center justify-between mb-4">
         <div>
-          <div className="text-[11px] tracking-[0.12em] text-[#7F8EA0] uppercase">Messages</div>
+          <div className="text-[11px] tracking-[0.12em] text-[#475E75] uppercase">Messages</div>
           <h1 className="text-[22px] font-bold">{isTeacher ? "Messages to your class" : "Messages with your teacher"}</h1>
         </div>
         <GoldBtn type="button" onClick={() => setComposing(true)}><MessageSquarePlus size={14} /> {isTeacher ? "New message" : "Message my teacher"}</GoldBtn>
@@ -74,31 +74,31 @@ export default function MessagesPanel() {
       <div className="grid gap-4" style={{ gridTemplateColumns: "minmax(260px, 340px) 1fr" }}>
         <div className="rounded-xl border border-hairline bg-panel overflow-hidden" style={{ maxHeight: "70vh", overflowY: "auto" }}>
           {rows === null && <div className="py-10 flex justify-center"><Loader2 className="animate-spin" size={18} color="#0057D2" /></div>}
-          {rows && rows.length === 0 && <div className="p-5 text-[13px] text-[#7F8EA0]">No messages yet.</div>}
+          {rows && rows.length === 0 && <div className="p-5 text-[13px] text-[#475E75]">No messages yet.</div>}
           {rows?.map((r) => (
             <button key={r.thread_id} type="button" onClick={() => openThread(r.thread_id)}
-              className={`w-full text-left px-4 py-3 border-b border-hairline ${openId === r.thread_id ? "bg-[rgba(0, 87, 210,0.08)]" : ""}`}>
+              className={`w-full text-left px-4 py-3 border-b border-hairline ${openId === r.thread_id ? "bg-[rgba(0,87,210,0.08)]" : ""}`}>
               <div className="flex items-center gap-2">
                 {r.unread && <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "#0057D2" }} aria-label="unread" />}
                 <span className={`text-[13.5px] truncate ${r.unread ? "font-bold" : "font-semibold"}`}>{r.subject}</span>
-                <span className="ml-auto text-[10.5px] text-[#7F8EA0] shrink-0">{when(r.last_post_at)}</span>
+                <span className="ml-auto text-[10.5px] text-[#475E75] shrink-0">{when(r.last_post_at)}</span>
               </div>
-              <div className="text-[11px] text-[#7F8EA0] mt-0.5">{tagOf(r.audience, r.kind)} · {r.audience_label} · {r.posts} message{r.posts === 1 ? "" : "s"}</div>
-              <div className="text-[12px] text-[#A3B1C2] truncate mt-0.5">{r.last_body ? `${r.last_sender}: ${r.last_body}` : "No messages yet. Say hello."}</div>
+              <div className="text-[11px] text-[#475E75] mt-0.5">{tagOf(r.audience, r.kind)} · {r.audience_label} · {r.posts} message{r.posts === 1 ? "" : "s"}</div>
+              <div className="text-[12px] text-[#354A5F] truncate mt-0.5">{r.last_body ? `${r.last_sender}: ${r.last_body}` : "No messages yet. Say hello."}</div>
             </button>
           ))}
         </div>
 
         <div className="rounded-xl border border-hairline bg-panel flex flex-col" style={{ minHeight: 360, maxHeight: "70vh" }}>
-          {!thread && <div className="m-auto text-[13px] text-[#7F8EA0] p-6">Choose a message on the left{isTeacher ? ", or start a new one" : ", or message your teacher"}.</div>}
+          {!thread && <div className="m-auto text-[13px] text-[#475E75] p-6">Choose a message on the left{isTeacher ? ", or start a new one" : ", or message your teacher"}.</div>}
           {thread && (
             <>
               <div className="px-5 py-3 border-b border-hairline">
                 <div className="text-[15px] font-bold">{thread.subject}</div>
-                <div className="text-[11.5px] text-[#7F8EA0]">{tagOf(thread.audience, thread.kind)} · {thread.audience_label}{thread.kind === "TEAMCHAT" ? " · everyone in the team and your teacher" : ""}</div>
+                <div className="text-[11.5px] text-[#475E75]">{tagOf(thread.audience, thread.kind)} · {thread.audience_label}{thread.kind === "TEAMCHAT" ? " · everyone in the team and your teacher" : ""}</div>
               </div>
               <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
-                {thread.posts.length === 0 && <div className="text-[13px] text-[#7F8EA0]">No messages yet. Say hello to your team.</div>}
+                {thread.posts.length === 0 && <div className="text-[13px] text-[#475E75]">No messages yet. Say hello to your team.</div>}
                 {thread.posts.map((p) => (
                   <div key={p.id} className={`flex gap-2.5 ${p.mine ? "flex-row-reverse" : ""}`}>
                     {thread.kind === "TEAMCHAT" && (
@@ -110,8 +110,8 @@ export default function MessagesPanel() {
                         {thread.kind === "TEAMCHAT" && p.label && (
                           <span className="text-[10.5px] font-semibold rounded-full px-2 py-0.5" style={{ background: p.role === "teacher" ? "rgba(124,92,252,0.16)" : "rgba(0, 87, 210,0.14)", color: p.role === "teacher" ? "#6B49E8" : "#0057D2" }}>{p.label}</span>
                         )}
-                        {thread.kind !== "TEAMCHAT" && p.role === "teacher" && <span className="text-[10.5px] text-[#7F8EA0]">(teacher)</span>}
-                        <span className="text-[10.5px] text-[#7F8EA0]">{when(p.at)}</span>
+                        {thread.kind !== "TEAMCHAT" && p.role === "teacher" && <span className="text-[10.5px] text-[#475E75]">(teacher)</span>}
+                        <span className="text-[10.5px] text-[#475E75]">{when(p.at)}</span>
                       </div>
                       <div style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{p.body}</div>
                     </div>
@@ -178,7 +178,7 @@ function Compose({ isTeacher, onClose, onSent }: { isTeacher: boolean; onClose: 
                   <option value="">Choose a team…</option>
                   {targets?.teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </select>
-                <div className="text-[11.5px] text-[#7F8EA0] mt-1">This is posted in that team&apos;s group chat, where every member sees it.</div>
+                <div className="text-[11.5px] text-[#475E75] mt-1">This is posted in that team&apos;s group chat, where every member sees it.</div>
               </>
             )}
             {audience === "STUDENT" && (

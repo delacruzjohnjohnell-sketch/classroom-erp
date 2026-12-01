@@ -55,7 +55,7 @@ export default function BulkCompanies({ students, sets, onClose, onDone }: { stu
 
   return (
     <Modal title="Create companies from a list" onClose={onClose} wide>
-      <div className="text-[12.5px] text-[#A3B1C2]">One company per line: <b>Company name, Accounting student, Audit student</b>. Names must match the student&apos;s name exactly. Leave the audit student out (or repeat the same name) for a solo company. You can paste straight from a spreadsheet.</div>
+      <div className="text-[12.5px] text-[#354A5F]">One company per line: <b>Company name, Accounting student, Audit student</b>. Names must match the student&apos;s name exactly. Leave the audit student out (or repeat the same name) for a solo company. You can paste straight from a spreadsheet.</div>
       <Label>The list</Label>
       <textarea className="input" rows={6} value={text} onChange={(e) => setText(e.target.value)} placeholder={"Alpha Trading, Ana Cruz, Ben Reyes\nBeta Supply, Carla Dizon"} />
       <div className="grid gap-3 mt-1" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
@@ -68,11 +68,11 @@ export default function BulkCompanies({ students, sets, onClose, onDone }: { stu
           <thead><tr><th>Line</th><th>Company</th><th>Accounting</th><th>Audit</th><th>Check</th></tr></thead>
           <tbody>{plans.map((p) => (
             <tr key={p.line}><td>{p.line}</td><td>{p.company}</td><td>{p.accounting?.full_name ?? ""}</td><td>{p.solo ? "(same: solo)" : p.audit?.full_name ?? ""}</td>
-              <td style={{ fontSize: 12, color: p.errors.length ? "#FF6B7A" : "#22D3C5" }}>{p.errors.length ? p.errors.join(" ") : "Ready"}</td></tr>
+              <td style={{ fontSize: 12, color: p.errors.length ? "#D23B45" : "#22D3C5" }}>{p.errors.length ? p.errors.join(" ") : "Ready"}</td></tr>
           ))}</tbody>
         </table>
       )}
-      {log.length > 0 && <div className="mt-3 text-[12px] text-[#A3B1C2]">{log.map((l, i) => <div key={i}>{l}</div>)}</div>}
+      {log.length > 0 && <div className="mt-3 text-[12px] text-[#354A5F]">{log.map((l, i) => <div key={i}>{l}</div>)}</div>}
       <div className="flex gap-2 justify-end mt-4">
         <OutlineBtn type="button" onClick={onClose} disabled={busy}>Close</OutlineBtn>
         <GoldBtn type="button" onClick={create} disabled={busy || good.length === 0}>{busy ? "Creating…" : `Create ${good.length} ${good.length === 1 ? "company" : "companies"}`}</GoldBtn>

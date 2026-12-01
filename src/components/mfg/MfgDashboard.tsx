@@ -35,7 +35,7 @@ const DONUT = [BLUE, GREEN, ORANGE, PURPLE, GREY];
 
 export function Card({ title, link, children, className = "" }: { title: string; link?: { href: string; label: string }; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`bg-white border border-[#D9DEE3] rounded-[14px] p-5 shadow-[0_1px_3px_rgba(34, 53, 72,0.05)] ${className}`}>
+    <section className={`bg-white border border-[#D9DEE3] rounded-[14px] p-5 shadow-[0_1px_3px_rgba(34,53,72,0.05)] ${className}`}>
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-[16px] font-bold text-[#223548]">{title}</h2>
         {link && <Link href={link.href} className="text-[12.5px] font-semibold text-[#0057D2] hover:underline flex items-center gap-1">{link.label} <ArrowRight size={13} /></Link>}
@@ -236,7 +236,7 @@ export default function MfgDashboard({ d }: { d: DashData }) {
               {ACTIONS.map((a) => {
                 const Icon = a.icon;
                 return (
-                  <Link key={a.label} href={a.href} className="rounded-xl p-3 flex flex-col items-center justify-start text-center gap-2 hover:shadow-[0_6px_16px_rgba(34, 53, 72,0.10)] transition-shadow min-h-[104px]" style={{ background: a.tint }}>
+                  <Link key={a.label} href={a.href} className="rounded-xl p-3 flex flex-col items-center justify-start text-center gap-2 hover:shadow-[0_6px_16px_rgba(34,53,72,0.10)] transition-shadow min-h-[104px]" style={{ background: a.tint }}>
                     <span className="w-9 h-9 rounded-lg bg-white/70 flex items-center justify-center"><Icon size={20} color={a.color} /></span>
                     <span className="text-[12px] font-semibold text-[#223548] leading-tight">{a.label}</span>
                   </Link>

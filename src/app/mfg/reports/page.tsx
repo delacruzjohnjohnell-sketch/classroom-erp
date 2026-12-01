@@ -52,9 +52,9 @@ function ReportsBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Reports</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[760px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[760px]">
           Reports in the layout a finance department files: the company, the title, the period, the currency, brackets for negatives, single and double rules, notes, and signature lines.
           Each one can be printed or saved as a spreadsheet. Every figure comes from the same books, so the reports agree with each other.
         </div>
@@ -63,13 +63,13 @@ function ReportsBody() {
         <nav aria-label="Reports" className="flex flex-col gap-4">
           {GROUPS.map((g) => (
             <div key={g.title}>
-              <div className="text-[10.5px] uppercase tracking-[0.1em] text-[#7F8EA0] mb-1.5" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>{g.title}</div>
+              <div className="text-[10.5px] uppercase tracking-[0.1em] text-[#475E75] mb-1.5" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>{g.title}</div>
               <div className="flex flex-col">
                 {g.items.map((it) => "id" in it ? (
                   <button key={it.id} onClick={() => router.replace(`/mfg/reports?r=${it.id}`)} aria-current={r === it.id ? "page" : undefined}
-                    className={`text-left text-[13px] px-2.5 py-1.5 rounded border-l-2 transition-colors ${r === it.id ? "text-gold border-[#F2B13C] bg-white/5 font-semibold" : "text-[#A3B1C2] border-transparent hover:text-ink hover:bg-white/5"}`}>{it.label}</button>
+                    className={`text-left text-[13px] px-2.5 py-1.5 rounded border-l-2 transition-colors ${r === it.id ? "text-gold border-[#F2B13C] bg-white/5 font-semibold" : "text-[#354A5F] border-transparent hover:text-ink hover:bg-white/5"}`}>{it.label}</button>
                 ) : (
-                  <Link key={it.href} href={it.href} className="text-[13px] px-2.5 py-1.5 rounded text-[#A3B1C2] hover:text-ink hover:bg-white/5 flex items-center gap-1.5">{it.label} <ExternalLink size={11} /></Link>
+                  <Link key={it.href} href={it.href} className="text-[13px] px-2.5 py-1.5 rounded text-[#354A5F] hover:text-ink hover:bg-white/5 flex items-center gap-1.5">{it.label} <ExternalLink size={11} /></Link>
                 ))}
               </div>
             </div>
@@ -79,7 +79,7 @@ function ReportsBody() {
           {FIN.includes(r as FinancialKind) && <FinancialStatements key={r} kind={r as FinancialKind} company={company} preparedBy={preparedBy} />}
           {INV.includes(r as InventoryKind) && <InventoryReports key={r} kind={r as InventoryKind} company={company} preparedBy={preparedBy} />}
           {CTL.includes(r as ControlKind) && <ControlReports key={r} kind={r as ControlKind} company={company} preparedBy={preparedBy} />}
-          {![...FIN, ...INV, ...CTL].includes(r as never) && <div className="py-10 text-center text-[13px] text-[#7F8EA0]">Choose a report from the list.</div>}
+          {![...FIN, ...INV, ...CTL].includes(r as never) && <div className="py-10 text-center text-[13px] text-[#475E75]">Choose a report from the list.</div>}
         </section>
       </div>
     </>

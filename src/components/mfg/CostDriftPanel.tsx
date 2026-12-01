@@ -40,13 +40,13 @@ export default function CostDriftPanel({ items }: { items: MasterItem[] }) {
 
   return (
     <Panel title="Is the standard cost still right?">
-      <div className="text-[12px] text-[#7F8EA0] mb-3">
+      <div className="text-[12px] text-[#475E75] mb-3">
         A standard cost is a promise made on the day the estimate was released. Prices, rates and bills change afterwards. This check re-runs the cost roll-up of every item you make, and compares the price of what you
         buy with the latest price you paid. <b>Nothing is saved.</b> If the difference is large, create a new estimate and release it to reset the standard; until then the gap shows up as variance.
       </div>
       <div className="flex flex-wrap items-center gap-3 mb-3">
         <GoldBtn type="button" onClick={run} disabled={busy}>{busy ? "Checking…" : rows ? "Check again" : "Check the standard costs"}</GoldBtn>
-        <label className="text-[12.5px] text-[#A3B1C2] flex items-center gap-2">Flag a difference of at least
+        <label className="text-[12.5px] text-[#354A5F] flex items-center gap-2">Flag a difference of at least
           <input className="input" style={{ width: 70 }} type="number" min={0} step="any" value={limit} onChange={(e) => setLimit(Math.max(0, Number(e.target.value) || 0))} aria-label="Flag a difference of at least this percent" /> %</label>
       </div>
       {rows && <ListReport listKey="mfg-drift" rows={rows} columns={columns} rowKey={(r) => r.item_id} exportName="standard-cost-drift" emptyText="No items with a standard cost yet." />}

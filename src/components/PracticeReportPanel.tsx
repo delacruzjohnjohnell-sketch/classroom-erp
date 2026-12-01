@@ -7,7 +7,7 @@ import { useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
 import { buildReportHtml, reportDate, reportFileName, type ReportRecord } from "@/lib/practiceReport";
 
-const TEAL = "#22D3C5", RED = "#FF6B7A";
+const TEAL = "#22D3C5", RED = "#D23B45";
 
 // Shows the latest practice-set report the teacher published for this company, with a
 // download and a print / save-as-PDF option. Renders nothing until a report exists.
@@ -62,11 +62,11 @@ export default function PracticeReportPanel() {
     <Panel title="Practice set report">
       <div className="flex items-baseline gap-3 flex-wrap">
         <div className="text-[24px] font-bold" style={{ color: allPassed ? TEAL : RED }}>{report.passed} / {report.total}</div>
-        <div className="text-[12.5px] text-[#A3B1C2]">
+        <div className="text-[12.5px] text-[#354A5F]">
           checks passed · {report.set_name} · checked {reportDate(report.created_at)}
         </div>
       </div>
-      <div className="text-[12.5px] text-[#A3B1C2] mt-1">
+      <div className="text-[12.5px] text-[#354A5F] mt-1">
         {allPassed ? "Everything matches the practice set." : `${failed.length} item${failed.length === 1 ? "" : "s"} need attention. Fix them and ask your teacher to check again.`}
       </div>
 
@@ -88,9 +88,9 @@ export default function PracticeReportPanel() {
         <div className="mt-3 flex flex-col">
           {failed.map((r) => (
             <div key={r.group + r.label} className="py-2 border-b border-hairline text-[12.5px]">
-              <div className="font-semibold">{r.label} <span className="font-normal text-[#7F8EA0]">· {r.group}</span></div>
+              <div className="font-semibold">{r.label} <span className="font-normal text-[#475E75]">· {r.group}</span></div>
               {report.include_details && (r.expected || r.actual) && (
-                <div className="text-[#A3B1C2] break-words">Expected {r.expected}<br />Found {r.actual}</div>
+                <div className="text-[#354A5F] break-words">Expected {r.expected}<br />Found {r.actual}</div>
               )}
               {report.include_details && r.hint && <div className="mt-1" style={{ color: RED }}>{r.hint}</div>}
             </div>

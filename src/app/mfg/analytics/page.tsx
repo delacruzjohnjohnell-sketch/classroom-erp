@@ -86,16 +86,16 @@ function AnalyticsBody() {
         <select className="input" value={range} onChange={(e) => setRange(e.target.value as RangeKey)}>
           {(Object.keys(RANGE_LABEL) as RangeKey[]).map((k) => <option key={k} value={k}>{RANGE_LABEL[k]}</option>)}
         </select></div>
-      <div className="text-[11.5px] text-[#7F8EA0] pb-2.5">{dates.from} to {dates.to}</div>
+      <div className="text-[11.5px] text-[#475E75] pb-2.5">{dates.from} to {dates.to}</div>
     </div>
   );
 
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: MONO }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: MONO }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Analytics</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[800px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[800px]">
           Where the money is made and lost: which products earn a margin, which variances keep recurring, what is tied up in stock, which suppliers deliver, how production performs, and how the cost of a product changes with the size of the batch.
           {isTeacher && " You are looking at a student’s company."}
         </div>
@@ -104,7 +104,7 @@ function AnalyticsBody() {
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/analytics?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#A3B1C2] border-transparent hover:text-ink"}`}>{label}</button>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>{label}</button>
         ))}
       </div>
 
@@ -128,7 +128,7 @@ function AnalyticsBody() {
                     <tbody>
                       {profit.map((r) => (
                         <tr key={r.item_id}>
-                          <td><b>{itemName(r.item_id)}</b> <span className="text-[11px] text-[#7F8EA0]">{itemSku(r.item_id)}</span></td>
+                          <td><b>{itemName(r.item_id)}</b> <span className="text-[11px] text-[#475E75]">{itemSku(r.item_id)}</span></td>
                           <td style={{ textAlign: "right" }}>{qtyText(r.delivered_qty)}</td>
                           <td style={{ textAlign: "right" }}>{money(r.revenue)}</td>
                           <td style={{ textAlign: "right" }}>{money(r.cost)}</td>
@@ -143,7 +143,7 @@ function AnalyticsBody() {
                     </tbody>
                   </table>
                 </div>
-                <div className="text-[11.5px] text-[#7F8EA0] mt-2 max-w-[820px]">Sales is the delivered units at the price on the sales order, before VAT. Cost is what the delivery took out of finished goods at the product’s cost. Month-end variances that were closed to cost of goods sold are not spread over products here; see the Variances tab.</div>
+                <div className="text-[11.5px] text-[#475E75] mt-2 max-w-[820px]">Sales is the delivered units at the price on the sales order, before VAT. Cost is what the delivery took out of finished goods at the product’s cost. Month-end variances that were closed to cost of goods sold are not spread over products here; see the Variances tab.</div>
               </>
             );
           })()}
@@ -157,7 +157,7 @@ function AnalyticsBody() {
               <select className="input" value={months} onChange={(e) => setMonths(e.target.value)}>
                 <option value="3">Last 3 months</option><option value="6">Last 6 months</option><option value="12">Last 12 months</option>
               </select></div>
-            <div className="text-[11.5px] text-[#7F8EA0] pb-2.5">A positive figure cost money (unfavourable); a negative one saved money.</div>
+            <div className="text-[11.5px] text-[#475E75] pb-2.5">A positive figure cost money (unfavourable); a negative one saved money.</div>
           </div>
           {trend === null ? <Spin /> : (() => {
             const g = pivotTrend(trend);
@@ -169,7 +169,7 @@ function AnalyticsBody() {
             const scale = (base - 14) / Math.max(maxPos, maxNeg * 0.6, 1);
             return (
               <>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[#A3B1C2] mb-2">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[#354A5F] mb-2">
                   {g.buckets.map((b) => <span key={b} title={BUCKET_HELP[b]}><span style={{ display: "inline-block", width: 10, height: 10, background: BUCKET_COLOR[b], marginRight: 5, borderRadius: 2 }} />{BUCKET_LABEL[b]}</span>)}
                 </div>
                 <div className="overflow-x-auto" role="img" aria-label="Variances by month, stacked by kind">
@@ -187,7 +187,7 @@ function AnalyticsBody() {
                             if (v > 0) up += hh; else down += hh;
                             return <rect key={b} x={8} y={y} width={colW - 20} height={hh} fill={BUCKET_COLOR[b]}><title>{`${monthShort(m)} · ${BUCKET_LABEL[b]}: ${acct(v)}`}</title></rect>;
                           })}
-                          <text x={colW / 2 - 2} y={h - 8} textAnchor="middle" fill="#7F8EA0">{monthShort(m).slice(0, 3)}</text>
+                          <text x={colW / 2 - 2} y={h - 8} textAnchor="middle" fill="#475E75">{monthShort(m).slice(0, 3)}</text>
                         </g>
                       );
                     })}
@@ -207,7 +207,7 @@ function AnalyticsBody() {
                     </tbody>
                   </table>
                 </div>
-                <div className="text-[11.5px] text-[#7F8EA0] mt-2 max-w-[820px]">These are the variances as they arose. Closing a month moves them into cost of goods sold or inventory, but they stay in this view.</div>
+                <div className="text-[11.5px] text-[#475E75] mt-2 max-w-[820px]">These are the variances as they arose. Closing a month moves them into cost of goods sold or inventory, but they stay in this view.</div>
               </>
             );
           })()}
@@ -221,7 +221,7 @@ function AnalyticsBody() {
               <select className="input" value={days} onChange={(e) => setDays(e.target.value)}>
                 <option value="30">The last 30 days</option><option value="90">The last 90 days</option><option value="180">The last 180 days</option>
               </select></div>
-            <div className="text-[11.5px] text-[#7F8EA0] pb-2.5">Use is what was issued to production or delivered to customers. Days of cover is how long the stock would last at that pace.</div>
+            <div className="text-[11.5px] text-[#475E75] pb-2.5">Use is what was issued to production or delivered to customers. Days of cover is how long the stock would last at that pace.</div>
           </div>
           {inv === null ? <Spin /> : inv.length === 0 ? <Empty>No stock yet.</Empty> : (() => {
             const total = inv.reduce((s, r) => s + R(r.value), 0);
@@ -232,9 +232,9 @@ function AnalyticsBody() {
                 <div className="grid gap-3 mb-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
                   {(["A", "B", "C"] as const).map((c) => (
                     <div key={c} className="border border-hairline rounded-md p-3" title={ABC_HELP[c]}>
-                      <div className="text-[11px] uppercase tracking-[0.08em] text-[#7F8EA0]" style={{ fontFamily: MONO }}>Class {c}</div>
+                      <div className="text-[11px] uppercase tracking-[0.08em] text-[#475E75]" style={{ fontFamily: MONO }}>Class {c}</div>
                       <div className="text-[20px] font-semibold" style={{ color: ABC_COLOR[c], fontFamily: MONO }}>{by(c).length} item{by(c).length === 1 ? "" : "s"}</div>
-                      <div className="text-[12px] text-[#A3B1C2]">{money(by(c).reduce((s, r) => s + R(r.value), 0))} · {pctText(total ? (by(c).reduce((s, r) => s + R(r.value), 0) / total) * 100 : null)} of the value</div>
+                      <div className="text-[12px] text-[#354A5F]">{money(by(c).reduce((s, r) => s + R(r.value), 0))} · {pctText(total ? (by(c).reduce((s, r) => s + R(r.value), 0) / total) * 100 : null)} of the value</div>
                     </div>
                   ))}
                 </div>
@@ -244,7 +244,7 @@ function AnalyticsBody() {
                     <tbody>
                       {inv.map((r) => (
                         <tr key={r.item_id}>
-                          <td><b>{itemName(r.item_id)}</b> <span className="text-[11px] text-[#7F8EA0]">{itemSku(r.item_id)}</span></td>
+                          <td><b>{itemName(r.item_id)}</b> <span className="text-[11px] text-[#475E75]">{itemSku(r.item_id)}</span></td>
                           <td><Chip label={r.abc} tone={r.abc === "A" ? "bad" : r.abc === "B" ? "warn" : "good"} /></td>
                           <td style={{ textAlign: "right" }}>{qtyText(r.qty)}</td>
                           <td style={{ textAlign: "right" }}>{money(r.unit_cost)}</td>
@@ -257,7 +257,7 @@ function AnalyticsBody() {
                     </tbody>
                   </table>
                 </div>
-                <div className="text-[11.5px] text-[#7F8EA0] mt-2 max-w-[820px]">Stock is valued at the standard cost (standard costing) or the moving average (actual costing), the same as the books check. Over 180 days of cover is shown in amber: money sitting still.</div>
+                <div className="text-[11.5px] text-[#475E75] mt-2 max-w-[820px]">Stock is valued at the standard cost (standard costing) or the moving average (actual costing), the same as the books check. Over 180 days of cover is shown in amber: money sitting still.</div>
               </>
             );
           })()}
@@ -284,7 +284,7 @@ function AnalyticsBody() {
                           <td style={{ textAlign: "right" }}>{qtyText(s.qty_received)}</td>
                           <td><Chip label={p === null ? "No receipts" : `${pctText(p)} (${s.lines_on_time}/${s.lines_on_time + s.lines_late})`} tone={rateTone(p, 90, 70)} /></td>
                           <td style={{ textAlign: "right" }}>{s.avg_days_late === null ? "—" : s.avg_days_late}</td>
-                          <td style={{ textAlign: "right", color: R(s.ppv) > 0 ? "#FF6B7A" : undefined }}>{acct(s.ppv)}</td>
+                          <td style={{ textAlign: "right", color: R(s.ppv) > 0 ? "#D23B45" : undefined }}>{acct(s.ppv)}</td>
                           <td style={{ textAlign: "right" }}>{R(s.rejected_qty) ? qtyText(s.rejected_qty) : "—"}</td>
                         </tr>
                       );
@@ -292,7 +292,7 @@ function AnalyticsBody() {
                   </tbody>
                 </table>
               </div>
-              <div className="text-[11.5px] text-[#7F8EA0] mt-2 max-w-[820px]">On time counts goods-receipt lines received on or before the purchase order’s expected date. Price variance is units received × (price on the purchase order − cost booked); positive means dearer than standard. Rejected is the units scrapped or returned after inspection.</div>
+              <div className="text-[11.5px] text-[#475E75] mt-2 max-w-[820px]">On time counts goods-receipt lines received on or before the purchase order’s expected date. Price variance is units received × (price on the purchase order − cost booked); positive means dearer than standard. Rejected is the units scrapped or returned after inspection.</div>
             </>
           )}
         </Panel>
@@ -322,7 +322,7 @@ function AnalyticsBody() {
                           <td style={{ textAlign: "right" }}>{k.std_unit_cost === null ? "—" : money(k.std_unit_cost)}</td>
                           <td style={{ textAlign: "right" }}>
                             {k.actual_unit_cost === null ? "—" : money(k.actual_unit_cost)}
-                            {over !== null && Math.abs(over) >= 0.005 && <div className="text-[11px]" style={{ color: over > 0 ? "#FF6B7A" : "#22D3C5" }}>{over > 0 ? "+" : ""}{money(over)}</div>}
+                            {over !== null && Math.abs(over) >= 0.005 && <div className="text-[11px]" style={{ color: over > 0 ? "#D23B45" : "#22D3C5" }}>{over > 0 ? "+" : ""}{money(over)}</div>}
                           </td>
                         </tr>
                       );
@@ -330,7 +330,7 @@ function AnalyticsBody() {
                   </tbody>
                 </table>
               </div>
-              <div className="text-[11.5px] text-[#7F8EA0] mt-2 max-w-[820px]">An order is counted in the period of its final confirmation. On time compares that date with the order’s planned end. Lead days run from the planned start. Actual each is what the order cost per good unit (materials, labor and overhead put into it), so scrap raises it.</div>
+              <div className="text-[11.5px] text-[#475E75] mt-2 max-w-[820px]">An order is counted in the period of its final confirmation. On time compares that date with the order’s planned end. Lead days run from the planned start. Actual each is what the order cost per good unit (materials, labor and overhead put into it), so scrap raises it.</div>
             </>
           )}
         </Panel>
@@ -380,12 +380,12 @@ function LotCurve({ effectiveTenantId, isTeacher }: { effectiveTenantId: string 
             </div>
             <div className="flex gap-3 items-center mt-3 flex-wrap">
               <GoldBtn type="submit" disabled={busy || !chosen}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Work it out</GoldBtn>
-              <span className="text-[11.5px] text-[#7F8EA0]">Uses the active recipe and routing and today’s rates. Nothing is saved.</span>
+              <span className="text-[11.5px] text-[#475E75]">Uses the active recipe and routing and today’s rates. Nothing is saved.</span>
             </div>
           </form>
           {rows && rows.length > 0 && (
             <div className="mt-4">
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[#A3B1C2] mb-2">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[#354A5F] mb-2">
                 {CURVE_PARTS.map(([, label, color]) => <span key={label}><span style={{ display: "inline-block", width: 10, height: 10, background: color, marginRight: 5, borderRadius: 2 }} />{label}</span>)}
               </div>
               <div className="flex flex-col gap-2" role="img" aria-label="Cost per unit at each lot size, stacked by cost element">
@@ -416,7 +416,7 @@ function LotCurve({ effectiveTenantId, isTeacher }: { effectiveTenantId: string 
                   </tbody>
                 </table>
               </div>
-              <div className="text-[12.5px] text-[#A3B1C2] mt-3 max-w-[820px]">
+              <div className="text-[12.5px] text-[#354A5F] mt-3 max-w-[820px]">
                 {saving !== null && saving > 0
                   ? <>A unit made in the biggest lot costs <b>{pctText(saving)}</b> less than one made in the smallest. Materials cost the same per unit at any size; what falls is the labor and machine time spent on set-up, shared by more units.</>
                   : "The cost per unit does not change with the lot size here: there is no set-up time on the routing to spread."}

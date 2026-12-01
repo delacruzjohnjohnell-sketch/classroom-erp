@@ -125,8 +125,8 @@ export default function LineItemForm({
           <input className="input" type="number" min="0" max="100" step="0.01" placeholder="0" value={taxRate} onChange={(e) => setTaxRate(e.target.value)} />
         </div>
       </div>
-      <div className="text-[12.5px] text-[#A3B1C2] mt-2 flex justify-between"><span>Subtotal</span><span>{money(subtotal)}</span></div>
-      {taxAmount > 0 && <div className="text-[12.5px] text-[#A3B1C2] flex justify-between"><span>Tax ({taxRate}%)</span><span>{money(taxAmount)}</span></div>}
+      <div className="text-[12.5px] text-[#354A5F] mt-2 flex justify-between"><span>Subtotal</span><span>{money(subtotal)}</span></div>
+      {taxAmount > 0 && <div className="text-[12.5px] text-[#354A5F] flex justify-between"><span>Tax ({taxRate}%)</span><span>{money(taxAmount)}</span></div>}
       <div className="text-[12.5px] font-semibold flex justify-between"><span>Total</span><span>{money(total)}</span></div>
       {shortStock.length > 0 && (
         <div className="text-[12px] mt-2" style={{ color: "#F2B13C" }}>
@@ -136,9 +136,9 @@ export default function LineItemForm({
       <button type="submit" disabled={!!problem || submitting} className="primary-btn mt-2">
         {submitting ? <Loader2 size={14} className="animate-spin" /> : null} {submitting ? "Saving…" : submitLabel}
       </button>
-      {problem && <div className="text-[12px] mt-1.5" style={{ color: "#FF6B7A" }}>{problem}</div>}
+      {problem && <div className="text-[12px] mt-1.5" style={{ color: "#D23B45" }}>{problem}</div>}
       <style jsx global>{`
-        .input { font-size: 14px; padding: 9px 11px; border-radius: 8px; border: 1px solid #243140; background: #0D1319; color: #E6EDF3; outline: none; width: 100%; }
+        .input { font-size: 14px; padding: 9px 11px; border-radius: 8px; border: 1px solid #243140; background: #0D1319; color: #223548; outline: none; width: 100%; }
         .primary-btn { display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(34,211,197,0.14); color: #5EEAD4; border: 1px solid rgba(34,211,197,0.6); box-shadow: 0 0 18px rgba(34,211,197,0.12); padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
         .primary-btn:disabled { opacity: 0.5; }
       `}</style>

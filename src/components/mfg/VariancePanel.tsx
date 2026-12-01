@@ -61,7 +61,7 @@ export default function VariancePanel({ orderId, status, costing, reloadKey }: {
             <tbody>
               {lines.map((l) => (
                 <tr key={l.bucket} title={VARIANCE_HELP[l.bucket]}>
-                  <td>{l.label}<div className="text-[11px] text-[#7F8EA0] max-w-[420px]">{VARIANCE_HELP[l.bucket]}</div></td>
+                  <td>{l.label}<div className="text-[11px] text-[#475E75] max-w-[420px]">{VARIANCE_HELP[l.bucket]}</div></td>
                   {standard && <><td style={{ textAlign: "right" }}>{money(l.actual)}</td><td style={{ textAlign: "right" }}>{money(l.target)}</td></>}
                   <td style={{ textAlign: "right" }}>
                     {Math.abs(Number(l.variance)) < 0.005 ? "—" : <Chip label={money(l.variance)} tone={Number(l.variance) > 0 ? "bad" : "good"} />}
@@ -77,7 +77,7 @@ export default function VariancePanel({ orderId, status, costing, reloadKey }: {
           </table>
         </div>
       )}
-      <div className="text-[11.5px] text-[#7F8EA0] mt-3">
+      <div className="text-[11.5px] text-[#475E75] mt-3">
         {standard
           ? "A positive difference means the order cost more than the standard allowed for the good units (an unfavourable variance); a negative one means it cost less. The difference is written off to the matching variance account."
           : "Under actual costing the good units take the order's real cost, so normally nothing is left to write off."}

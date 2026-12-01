@@ -84,9 +84,9 @@ function Purchases() {
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1200px] flex flex-col gap-5">
       <FormStyles />
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Accounting seat · Expenditure cycle workbench</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Accounting seat · Expenditure cycle workbench</div>
         <h1 className="text-[20px] font-bold mt-1">Purchases desk</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[860px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[860px]">
           Work the vendor cards in order. For each purchase: <b>record the receipt</b> of the goods, <b>enter the vendor invoice</b> as printed, <b>run the three-way match</b> (purchase order against receiving report against invoice), <b>approve or reject</b> anything the match holds, then <b>post it to payables</b>. For each payment voucher: <b>pay the vendor</b>.
           Never pay for more than arrived, at more than was agreed, to a vendor nobody approved, or twice.
         </div>
@@ -100,8 +100,8 @@ function Purchases() {
         <KpiCard icon={<Receipt size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
-      {note && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#C8D3E0]" role="status">{note} <button className="underline ml-2 text-[#7F8EA0]" onClick={() => setNote(null)}>Dismiss</button></div>}
-      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#A3B1C2]">The Accounting phase is closed, so the Purchases desk is read-only now.</div>}
+      {note && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#223548]" role="status">{note} <button className="underline ml-2 text-[#475E75]" onClick={() => setNote(null)}>Dismiss</button></div>}
+      {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#354A5F]">The Accounting phase is closed, so the Purchases desk is read-only now.</div>}
 
       <Panel title="Vendor cards (work these in order)">
         <table>
@@ -112,24 +112,24 @@ function Purchases() {
               return (
                 <tr key={t.id}>
                   <td>{t.seq}</td>
-                  <td><b>{t.kind === "PURCHASE" ? "Purchase packet" : "Payment voucher"}</b><div className="text-[11px] text-[#7F8EA0]">{t.kind === "PURCHASE" ? `PO ${t.ref_no}` : t.ref_no} · {t.doc_date}</div></td>
-                  <td>{t.vendor}{!t.vendor_approved && <div className="text-[11px] text-[#FF6B7A]">not on the approved vendor list</div>}</td>
+                  <td><b>{t.kind === "PURCHASE" ? "Purchase packet" : "Payment voucher"}</b><div className="text-[11px] text-[#475E75]">{t.kind === "PURCHASE" ? `PO ${t.ref_no}` : t.ref_no} · {t.doc_date}</div></td>
+                  <td>{t.vendor}{!t.vendor_approved && <div className="text-[11px] text-[#D23B45]">not on the approved vendor list</div>}</td>
                   <td style={{ fontSize: 12 }}>
                     {t.kind === "PURCHASE" ? (
                       <table style={{ margin: 0, fontSize: 11.5 }}>
                         <thead><tr><th /><th>Purchase order</th><th>Receiving report{t.rr_no ? ` ${t.rr_no}` : ""}</th><th>Invoice {t.inv_no}</th></tr></thead>
                         <tbody>{matchRows(t).map((r) => (
-                          <tr key={r.label}><td style={{ color: "#7F8EA0" }}>{r.label}</td><td>{r.po}</td><td>{r.rr}</td><td style={{ color: r.differs ? "#F2B13C" : undefined }}>{r.inv}</td></tr>
+                          <tr key={r.label}><td style={{ color: "#475E75" }}>{r.label}</td><td>{r.po}</td><td>{r.rr}</td><td style={{ color: r.differs ? "#F2B13C" : undefined }}>{r.inv}</td></tr>
                         ))}</tbody>
                       </table>
                     ) : <>Authorizes {money(t.amount)}</>}
-                    {t.note && <div className="text-[11px] text-[#A3B1C2] mt-1">{t.note}</div>}
+                    {t.note && <div className="text-[11px] text-[#354A5F] mt-1">{t.note}</div>}
                   </td>
                   <td style={{ fontSize: 12 }}>
                     {t.status === "NEW" && <span style={{ color: "#F2B13C" }}>● Not started</span>}
                     {t.status === "RECEIVED" && <span style={{ color: "#F2B13C" }}>● Goods received: needs the invoice</span>}
                     {t.status === "INVOICED" && b && <span style={{ color: PW_TONE[b.status] }}>● {PW_LABEL[b.status]}</span>}
-                    {t.status === "REJECTED" && <span style={{ color: "#7F8EA0" }}>● Rejected</span>}
+                    {t.status === "REJECTED" && <span style={{ color: "#475E75" }}>● Rejected</span>}
                     {t.status === "DONE" && <span style={{ color: "#22D3C5" }}>● {t.kind === "PURCHASE" ? "Posted to payables" : "Paid"}</span>}
                   </td>
                   <td style={{ whiteSpace: "nowrap" }}>
@@ -148,7 +148,7 @@ function Purchases() {
       {st.bills.some((b) => b.status === "HELD") && (
         <Panel title="Held by the three-way match">
           {st.bills.filter((b) => b.status === "HELD").map((b) => (
-            <div key={b.id} className="text-[12.5px] text-[#C8D3E0] mb-2"><b>{b.inv_no} · {b.vendor}</b> ({money(b.gross)}): {b.hold_reason}. {b.entered_by_me ? (st.solo ? "You entered this invoice. This company allows solo work, so you can approve it yourself, but a self-approval is exactly what an auditor looks for." : "You entered this invoice, so a different person must approve it (segregation of duties).") : "You did not enter this invoice, so you may act as the approver."}</div>
+            <div key={b.id} className="text-[12.5px] text-[#223548] mb-2"><b>{b.inv_no} · {b.vendor}</b> ({money(b.gross)}): {b.hold_reason}. {b.entered_by_me ? (st.solo ? "You entered this invoice. This company allows solo work, so you can approve it yourself, but a self-approval is exactly what an auditor looks for." : "You entered this invoice, so a different person must approve it (segregation of duties).") : "You did not enter this invoice, so you may act as the approver."}</div>
           ))}
         </Panel>
       )}
@@ -157,7 +157,7 @@ function Purchases() {
         <Panel title="Vendors: who is approved and what you owe">
           <table>
             <thead><tr><th>Vendor</th><th>Approved</th><th style={{ textAlign: "right" }}>You owe</th></tr></thead>
-            <tbody>{st.vendors.map((v) => (<tr key={v.id}><td>{v.name}</td><td style={{ color: v.approved ? "#22D3C5" : "#FF6B7A" }}>{v.approved ? "Yes" : "No"}</td><td style={{ textAlign: "right" }}>{money(v.owed)}</td></tr>))}</tbody>
+            <tbody>{st.vendors.map((v) => (<tr key={v.id}><td>{v.name}</td><td style={{ color: v.approved ? "#22D3C5" : "#D23B45" }}>{v.approved ? "Yes" : "No"}</td><td style={{ textAlign: "right" }}>{money(v.owed)}</td></tr>))}</tbody>
           </table>
         </Panel>
         <Panel title="Invoices and payables">
@@ -166,7 +166,7 @@ function Purchases() {
               <thead><tr><th>Invoice</th><th>Vendor</th><th style={{ textAlign: "right" }}>Total</th><th style={{ textAlign: "right" }}>Paid</th><th>Status</th></tr></thead>
               <tbody>{st.bills.map((b) => (
                 <tr key={b.id}><td>{b.inv_no}</td><td>{b.vendor}</td><td style={{ textAlign: "right" }}>{money(b.gross)}</td><td style={{ textAlign: "right" }}>{b.paid ? money(b.paid) : ""}</td>
-                  <td style={{ color: PW_TONE[b.status], fontSize: 12 }}>{PW_LABEL[b.status]}{b.self_approved && <div className="text-[11px] text-[#FF6B7A]">approved by the same person who entered it</div>}{b.decision_note && <div className="text-[11px] text-[#7F8EA0]">{b.decision_note}</div>}</td></tr>
+                  <td style={{ color: PW_TONE[b.status], fontSize: 12 }}>{PW_LABEL[b.status]}{b.self_approved && <div className="text-[11px] text-[#D23B45]">approved by the same person who entered it</div>}{b.decision_note && <div className="text-[11px] text-[#475E75]">{b.decision_note}</div>}</td></tr>
               ))}</tbody>
             </table>
           )}
@@ -177,7 +177,7 @@ function Purchases() {
         <Panel title={`How you did: ${score.points} of ${score.max}`}>
           <table>
             <thead><tr><th>Card</th><th>Points</th><th>Result</th><th>What the card was hiding</th></tr></thead>
-            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#A3B1C2" }}>{r.why}</td></tr>))}</tbody>
+            <tbody>{score.rows.map((r) => (<tr key={r.seq}><td>{r.seq} · {r.ref_no}</td><td>{r.points} / {r.max}</td><td style={{ fontSize: 12 }}>{r.message}</td><td style={{ fontSize: 12, color: "#354A5F" }}>{r.why}</td></tr>))}</tbody>
           </table>
         </Panel>
       )}
@@ -210,9 +210,9 @@ function EnterInvoice({ task, onClose, onDone }: { task: PwTask; onClose: () => 
   return (
     <Modal title={`Enter the vendor invoice ${task.inv_no}`} onClose={onClose}>
       <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(107, 79, 216,0.08)" }}>
-        <b>{task.vendor}</b> · invoice {task.inv_no} · {task.doc_date}<div>{task.inv_qty} × {task.item} at {money(task.inv_price)} each</div>{task.note && <div className="text-[#A3B1C2] mt-1">{task.note}</div>}
+        <b>{task.vendor}</b> · invoice {task.inv_no} · {task.doc_date}<div>{task.inv_qty} × {task.item} at {money(task.inv_price)} each</div>{task.note && <div className="text-[#354A5F] mt-1">{task.note}</div>}
       </div>
-      <div className="text-[12px] text-[#A3B1C2]">Copy the invoice exactly as it is printed. The match step then compares it to the purchase order and the receiving report.</div>
+      <div className="text-[12px] text-[#354A5F]">Copy the invoice exactly as it is printed. The match step then compares it to the purchase order and the receiving report.</div>
       <Label>Vendor invoice number</Label><input className="input" value={no} onChange={(e) => setNo(e.target.value)} />
       <Label>Quantity billed</Label><input className="input" inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} />
       <Label>Unit price billed</Label><input className="input" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
@@ -235,7 +235,7 @@ function PayVendor({ task, st, onClose, onDone }: { task: PwTask; st: State; onC
   return (
     <Modal title={`Pay the vendor: ${task.ref_no}`} onClose={onClose}>
       <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(107, 79, 216,0.08)" }}>
-        <b>{task.vendor}</b> · {task.ref_no} · {task.doc_date}<div>Authorized amount: {money(task.amount)}</div>{task.note && <div className="text-[#A3B1C2] mt-1">{task.note}</div>}
+        <b>{task.vendor}</b> · {task.ref_no} · {task.doc_date}<div>Authorized amount: {money(task.amount)}</div>{task.note && <div className="text-[#354A5F] mt-1">{task.note}</div>}
       </div>
       <Label>Invoice being paid</Label>
       <select className="input" value={bill} onChange={(e) => setBill(e.target.value)}>
@@ -259,8 +259,8 @@ function Decide({ bill, kind, solo, onClose, onDone }: { bill: PwBill; kind: "ap
   };
   return (
     <Modal title={`${kind === "approve" ? "Approve" : "Reject"} ${bill.inv_no} · ${bill.vendor}`} onClose={onClose}>
-      {bill.hold_reason && <div className="text-[12.5px] text-[#C8D3E0] mb-2">{bill.hold_reason}</div>}
-      {kind === "approve" && <div className="text-[12px] text-[#A3B1C2] mb-2">{bill.entered_by_me ? (solo ? "You entered this invoice. Approving it yourself is a self-approval, which an auditor will look for." : "You entered this invoice, so a different person must approve it.") : "You did not enter this invoice, so you may act as the approver."}</div>}
+      {bill.hold_reason && <div className="text-[12.5px] text-[#223548] mb-2">{bill.hold_reason}</div>}
+      {kind === "approve" && <div className="text-[12px] text-[#354A5F] mb-2">{bill.entered_by_me ? (solo ? "You entered this invoice. Approving it yourself is a self-approval, which an auditor will look for." : "You entered this invoice, so a different person must approve it.") : "You did not enter this invoice, so you may act as the approver."}</div>}
       <Label>{kind === "approve" ? "Why is this payment justified? (at least ten characters)" : "Why are you rejecting it? (at least ten characters)"}</Label>
       <textarea className="input" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
       <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={onClose} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="button" onClick={save} disabled={busy || reason.trim().length < 10}>{kind === "approve" ? "Approve" : "Reject"}</GoldBtn></div>

@@ -187,7 +187,7 @@ export default function StdDashboard({ d }: { d: StdDashData }) {
               {ACTIONS.map((a) => {
                 const Icon = a.icon;
                 return (
-                  <Link key={a.label} href={a.href} className="rounded-xl p-3 flex flex-col items-center justify-start text-center gap-2 hover:shadow-[0_6px_16px_rgba(34, 53, 72,0.10)] transition-shadow min-h-[104px]" style={{ background: a.tint }}>
+                  <Link key={a.label} href={a.href} className="rounded-xl p-3 flex flex-col items-center justify-start text-center gap-2 hover:shadow-[0_6px_16px_rgba(34,53,72,0.10)] transition-shadow min-h-[104px]" style={{ background: a.tint }}>
                     <span className="w-9 h-9 rounded-lg bg-white/70 flex items-center justify-center"><Icon size={20} color={a.color} /></span>
                     <span className="text-[12px] font-semibold text-[#223548] leading-tight">{a.label}</span>
                   </Link>

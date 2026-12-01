@@ -58,7 +58,7 @@ export default function NewTeamModal({ defaultName, fiscalStart, onClose, onCrea
             <div><Label>Team name</Label><input className="input" value={name} onChange={(e) => setName(e.target.value)} /></div>
             <div><Label>Fiscal year starts</Label><input className="input" type="date" value={fy} onChange={(e) => setFy(e.target.value)} /></div>
           </div>
-          <div className="text-[12.5px] text-[#A3B1C2]">
+          <div className="text-[12.5px] text-[#354A5F]">
             Tick each student who belongs to the team and the role they hold. <b>Accounting</b> reviews and posts the documents; <b>Audit</b> tests the posted books.
             Tick both for one student to make a solo team. Only students you ticked for the AIS system in Sign-up approvals are listed. A student who is missing: open
             Sign-up approvals, tick AIS for them and press Save access.
@@ -72,12 +72,12 @@ export default function NewTeamModal({ defaultName, fiscalStart, onClose, onCrea
             <table style={{ margin: 0 }}>
               <thead><tr><th>Student</th><th style={{ textAlign: "center", width: 96 }}>Accounting</th><th style={{ textAlign: "center", width: 96 }}>Audit</th></tr></thead>
               <tbody>
-                {shown.length === 0 && <tr><td colSpan={3} className="text-[12.5px] text-[#7F8EA0]">No student matches.</td></tr>}
+                {shown.length === 0 && <tr><td colSpan={3} className="text-[12.5px] text-[#475E75]">No student matches.</td></tr>}
                 {shown.map((s) => (
                   <tr key={s.id}>
                     <td>
                       <b>{s.full_name?.trim() || "(no name)"}</b>
-                      {s.teams.length > 0 && <div className="text-[11px] text-[#7F8EA0]">Already in: {s.teams.join(", ")}</div>}
+                      {s.teams.length > 0 && <div className="text-[11px] text-[#475E75]">Already in: {s.teams.join(", ")}</div>}
                     </td>
                     <td style={{ textAlign: "center" }}><input type="checkbox" checked={!!picks[s.id]?.ACCOUNTING} onChange={(e) => tick(s.id, "ACCOUNTING", e.target.checked)} aria-label={`${s.full_name} Accounting seat`} /></td>
                     <td style={{ textAlign: "center" }}><input type="checkbox" checked={!!picks[s.id]?.AUDIT} onChange={(e) => tick(s.id, "AUDIT", e.target.checked)} aria-label={`${s.full_name} Audit seat`} /></td>

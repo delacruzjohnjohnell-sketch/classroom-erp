@@ -51,9 +51,9 @@ function Ledger() {
   return (
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1100px] flex flex-col gap-5">
       <div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7F8EA0]">Accounting Information Systems</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#475E75]">Accounting Information Systems</div>
         <h1 className="text-[20px] font-bold mt-1">General ledger</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1">Every entry posted from a document, with its lines. Entries cannot be edited or deleted; a mistake is corrected by a reversing entry.</div>
+        <div className="text-[12.5px] text-[#354A5F] mt-1">Every entry posted from a document, with its lines. Entries cannot be edited or deleted; a mistake is corrected by a reversing entry.</div>
       </div>
 
       <Panel title="Trial balance">

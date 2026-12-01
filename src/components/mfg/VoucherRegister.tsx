@@ -60,12 +60,12 @@ export default function VoucherRegister({ initialPeriod }: { initialPeriod?: str
     <Panel title="Journal vouchers">
       {waiting > 0 && <div className="text-[12.5px] mb-3" style={{ color: "#F2B13C" }}>{waiting} voucher{waiting === 1 ? " is" : "s are"} waiting for approval{isTeacher ? "" : " by the teacher or the finance manager"} — filter Status to “Waiting for approval”.</div>}
       <div className="flex flex-wrap gap-3 items-end mb-3">
-        <div><label className="block text-[11px] text-[#7F8EA0] mb-1">From</label><input className="input" type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></div>
-        <div><label className="block text-[11px] text-[#7F8EA0] mb-1">To</label><input className="input" type="date" value={to} onChange={(e) => setTo(e.target.value)} /></div>
+        <div><label className="block text-[11px] text-[#475E75] mb-1">From</label><input className="input" type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></div>
+        <div><label className="block text-[11px] text-[#475E75] mb-1">To</label><input className="input" type="date" value={to} onChange={(e) => setTo(e.target.value)} /></div>
         {!isTeacher && <GoldBtn onClick={() => setForm(null)}><Plus size={14} /> New journal voucher</GoldBtn>}
       </div>
       <ListReport listKey="mfg-vouchers" rows={rows} columns={columns} rowKey={(r) => r.id} onRowClick={open} exportName="journal-vouchers" emptyText="No vouchers in this range." />
-      <div className="text-[11.5px] text-[#7F8EA0] mt-2">Every posting in the books has a voucher. Open one to print it, see its supporting document, or reverse it.</div>
+      <div className="text-[11.5px] text-[#475E75] mt-2">Every posting in the books has a voucher. Open one to print it, see its supporting document, or reverse it.</div>
       {form !== undefined && <VoucherForm voucherId={form} onClose={() => setForm(undefined)} onSaved={() => { setForm(undefined); load(); }} />}
       {view && <VoucherView voucherId={view} onClose={() => setView(null)} onChanged={load} />}
     </Panel>

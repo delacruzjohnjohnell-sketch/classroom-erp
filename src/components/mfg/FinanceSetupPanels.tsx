@@ -64,8 +64,8 @@ export function ChartOfAccountsPanel({ readOnly }: { readOnly: boolean }) {
       key: "_a", label: "", width: 80, value: () => "",
       render: (r: Acc) => flags[r.account_id] ? (
         <span className="inline-flex gap-2">
-          <button onClick={() => open(flags[r.account_id])} className="text-[#7F8EA0]" aria-label={`Edit ${r.name}`}><Pencil size={13} /></button>
-          <button onClick={() => remove(r.account_id, r.name)} className="text-[#7F8EA0]" aria-label={`Delete ${r.name}`}><Trash2 size={13} /></button>
+          <button onClick={() => open(flags[r.account_id])} className="text-[#475E75]" aria-label={`Edit ${r.name}`}><Pencil size={13} /></button>
+          <button onClick={() => remove(r.account_id, r.name)} className="text-[#475E75]" aria-label={`Delete ${r.name}`}><Trash2 size={13} /></button>
         </span>
       ) : null,
     } as ListColumn<Acc>]),
@@ -75,7 +75,7 @@ export function ChartOfAccountsPanel({ readOnly }: { readOnly: boolean }) {
     <Panel title="Chart of accounts">
       <ListReport listKey="mfg-coa" rows={rows} columns={columns} rowKey={(r) => r.account_id} exportName="chart-of-accounts" emptyText="No accounts."
         toolbar={!readOnly ? <GoldBtn onClick={() => open("new")}><Plus size={14} /> New account</GoldBtn> : undefined} />
-      <div className="text-[11.5px] text-[#7F8EA0] mt-2">Inventory, work in process, GR/IR and applied-cost accounts are run by the system. Posting to them by hand needs a voucher marked as an audit adjustment.</div>
+      <div className="text-[11.5px] text-[#475E75] mt-2">Inventory, work in process, GR/IR and applied-cost accounts are run by the system. Posting to them by hand needs a voucher marked as an audit adjustment.</div>
       {edit && (
         <Modal title={edit === "new" ? "New account" : "Edit account"} onClose={() => setEdit(null)}>
           <form onSubmit={save}>
@@ -145,7 +145,7 @@ export function RecurringPanel({ readOnly }: { readOnly: boolean }) {
 
   return (
     <Panel title="Recurring entries">
-      <div className="text-[12px] text-[#7F8EA0] mb-3">Posting isn&rsquo;t automatic. This tracks what is due and posts it in one click; each posting gets its own voucher number and moves the next due date forward.</div>
+      <div className="text-[12px] text-[#475E75] mb-3">Posting isn&rsquo;t automatic. This tracks what is due and posts it in one click; each posting gets its own voucher number and moves the next due date forward.</div>
       {!readOnly && <div className="mb-3"><GoldBtn onClick={() => setAdding(true)}><Plus size={14} /> New recurring entry</GoldBtn></div>}
       {rows.length === 0 ? <Empty>No recurring entries yet — for example monthly rent or a subscription.</Empty> : (
         <table>
@@ -155,7 +155,7 @@ export function RecurringPanel({ readOnly }: { readOnly: boolean }) {
               const due = r.active && r.next_run_date <= today();
               return (
                 <tr key={r.id}>
-                  <td>{r.memo}</td><td className="capitalize">{r.frequency}</td><td style={{ color: due ? "#FF6B7A" : undefined, fontWeight: due ? 600 : 400 }}>{r.next_run_date}</td>
+                  <td>{r.memo}</td><td className="capitalize">{r.frequency}</td><td style={{ color: due ? "#D23B45" : undefined, fontWeight: due ? 600 : 400 }}>{r.next_run_date}</td>
                   <td>{!r.active ? <Chip label="Ended" tone="muted" /> : due ? <Chip label="Due" tone="bad" /> : <Chip label="Scheduled" tone="good" />}</td>
                   <td>{!readOnly && r.active && <TinyBtn onClick={() => { setPosting(r); setPostDate(r.next_run_date); }}>Post now</TinyBtn>}</td>
                 </tr>
@@ -190,7 +190,7 @@ export function RecurringPanel({ readOnly }: { readOnly: boolean }) {
                 </div>
               ))}
             </div>
-            <div className="text-[12.5px] font-semibold" style={{ color: t.balanced && t.debit > 0 ? "#22D3C5" : "#FF6B7A" }}>Debits {money(t.debit)} · Credits {money(t.credit)} {t.balanced && t.debit > 0 ? "· Balanced" : "· Must balance to save"}</div>
+            <div className="text-[12.5px] font-semibold" style={{ color: t.balanced && t.debit > 0 ? "#22D3C5" : "#D23B45" }}>Debits {money(t.debit)} · Credits {money(t.credit)} {t.balanced && t.debit > 0 ? "· Balanced" : "· Must balance to save"}</div>
             <div className="flex gap-2 justify-end mt-4"><OutlineBtn type="button" onClick={() => setAdding(false)} disabled={busy}>Cancel</OutlineBtn><GoldBtn type="submit" disabled={busy || !t.balanced || t.debit <= 0 || !memo.trim()}>Save</GoldBtn></div>
           </form>
         </Modal>

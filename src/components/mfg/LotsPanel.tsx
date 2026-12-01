@@ -73,7 +73,7 @@ export default function LotsPanel({ items }: { items: MasterItem[] }) {
       </Panel>
 
       <Panel title="Trace a lot">
-        <div className="text-[12px] text-[#7F8EA0] mb-2">
+        <div className="text-[12px] text-[#475E75] mb-2">
           <b>Backward</b> answers “where did this lot come from?” — the order that made it, the material lots that went into it and their suppliers.
           <b> Forward</b> answers “where did it go?” — the orders that used it, what they made, and the customers who received it. If an order used several lots, every lot it made is linked to every lot it used.
         </div>
@@ -99,12 +99,12 @@ export default function LotsPanel({ items }: { items: MasterItem[] }) {
                     <td style={{ paddingLeft: 8 + t.level * 14 }}>{KIND[t.kind] ?? t.kind}</td>
                     <td>{t.kind === "LOT" ? "" : t.ref_no ?? ""}</td><td>{t.ref_date ?? ""}</td>
                     <td>{item(t.item_id)?.name ?? ""}</td><td>{t.batch_no ?? ""}</td>
-                    <td style={{ textAlign: "right" }}>{t.qty == null ? "" : qtyText(t.qty)}</td><td>{t.party ?? ""}</td><td className="text-[#7F8EA0]">{t.note ?? ""}</td>
+                    <td style={{ textAlign: "right" }}>{t.qty == null ? "" : qtyText(t.qty)}</td><td>{t.party ?? ""}</td><td className="text-[#475E75]">{t.note ?? ""}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            {trace.length <= 1 && <div className="text-[12.5px] text-[#7F8EA0] mt-2">Nothing further is recorded for this lot in that direction.</div>}
+            {trace.length <= 1 && <div className="text-[12.5px] text-[#475E75] mt-2">Nothing further is recorded for this lot in that direction.</div>}
           </div>
         )}
       </Panel>

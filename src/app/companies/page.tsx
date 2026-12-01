@@ -73,7 +73,7 @@ function CompaniesBody() {
             })}
           </div>
         )}
-        <div className="text-[12px] text-[#7F8EA0] mt-3">
+        <div className="text-[12px] text-[#475E75] mt-3">
           Each company has its own chart of accounts, ledger, employees, payroll, invoices and orders. Nothing is shared between them.
         </div>
       </Panel>

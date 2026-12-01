@@ -2,7 +2,7 @@
 
 import { X, Loader2, Search } from "lucide-react";
 
-const CYAN = "#22D3C5", AMBER = "#F2B13C", RED = "#FF6B7A", BLUE = "#5AA9FF";
+const CYAN = "#22D3C5", AMBER = "#F2B13C", RED = "#D23B45", BLUE = "#5AA9FF";
 const BADGE_COLORS = [CYAN, AMBER, RED, BLUE];
 const MONO = 'ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace';
 
@@ -22,9 +22,9 @@ export function KpiCard({ icon, label, value, accent, badge }: { icon: React.Rea
           </span>
         )}
         <span className="shrink-0 flex" style={{ color }}>{icon}</span>
-        <div className="text-[10px] text-[#7F8EA0] font-semibold uppercase tracking-[0.1em] truncate" style={{ fontFamily: MONO }}>{label}</div>
+        <div className="text-[10px] text-[#475E75] font-semibold uppercase tracking-[0.1em] truncate" style={{ fontFamily: MONO }}>{label}</div>
       </div>
-      <div className="text-[19px] font-semibold mt-2 break-words leading-tight" style={{ color: accent || "#E6EDF3", fontVariantNumeric: "tabular-nums", fontFamily: MONO }}>{value}</div>
+      <div className="text-[19px] font-semibold mt-2 break-words leading-tight" style={{ color: accent || "#223548", fontVariantNumeric: "tabular-nums", fontFamily: MONO }}>{value}</div>
     </div>
   );
 }
@@ -35,7 +35,7 @@ export function Panel({ title, children }: { title: string; children: React.Reac
       <div className="absolute left-0 right-0 top-0 h-px" style={{ background: "linear-gradient(90deg, rgba(34,211,197,0.55), rgba(34,211,197,0) 45%)" }} />
       <div className="flex items-center gap-2 mb-3.5">
         <span className="w-1.5 h-1.5 rounded-[1px] bg-teal" style={{ boxShadow: "0 0 8px #22D3C5" }} />
-        <div className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#C9D4E0]" style={{ fontFamily: MONO }}>{title}</div>
+        <div className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-[#223548]" style={{ fontFamily: MONO }}>{title}</div>
       </div>
       {children}
     </div>
@@ -43,7 +43,7 @@ export function Panel({ title, children }: { title: string; children: React.Reac
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <div className="text-[12.5px] text-[#7F8EA0] py-5 text-center" style={{ fontFamily: MONO }}>{children}</div>;
+  return <div className="text-[12.5px] text-[#475E75] py-5 text-center" style={{ fontFamily: MONO }}>{children}</div>;
 }
 
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
@@ -56,7 +56,7 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
         <div className="absolute left-0 right-0 top-0 h-px" style={{ background: "linear-gradient(90deg, rgba(34,211,197,0.7), rgba(34,211,197,0) 60%)" }} />
         <div className="flex items-center justify-between mb-1">
           <div className="text-[14px] font-semibold text-ink" style={{ fontFamily: MONO }}><span className="text-teal">&gt;</span> {title}</div>
-          <button onClick={onClose} className="text-[#7F8EA0] hover:text-ink"><X size={16} /></button>
+          <button onClick={onClose} className="text-[#475E75] hover:text-ink"><X size={16} /></button>
         </div>
         {children}
       </div>
@@ -83,7 +83,7 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal title={title} onClose={onCancel}>
-      <div className="text-[13px] text-[#A3B1C2] leading-relaxed mt-2 mb-5">{message}</div>
+      <div className="text-[13px] text-[#354A5F] leading-relaxed mt-2 mb-5">{message}</div>
       <div className="flex gap-2 justify-end">
         <OutlineBtn onClick={onCancel} disabled={busy}>
           Cancel
@@ -103,7 +103,7 @@ export function ConfirmDialog({
 export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   return (
     <div className="relative" style={{ width: 220 }}>
-      <Search size={13} className="absolute top-1/2 -translate-y-1/2 left-2.5 text-[#7F8EA0] pointer-events-none" />
+      <Search size={13} className="absolute top-1/2 -translate-y-1/2 left-2.5 text-[#475E75] pointer-events-none" />
       <input
         className="input"
         style={{ paddingLeft: 28 }}
@@ -115,7 +115,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
         <button
           type="button"
           onClick={() => onChange("")}
-          className="absolute top-1/2 -translate-y-1/2 right-2 text-[#7F8EA0] hover:text-ink"
+          className="absolute top-1/2 -translate-y-1/2 right-2 text-[#475E75] hover:text-ink"
         >
           <X size={13} />
         </button>
@@ -128,7 +128,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
 }
 
 export function Label({ children }: { children: React.ReactNode }) {
-  return <label className="text-[11.5px] font-medium text-[#A3B1C2] mb-1.5 mt-3.5 block" style={{ fontFamily: MONO }}>{children}</label>;
+  return <label className="text-[11.5px] font-medium text-[#354A5F] mb-1.5 mt-3.5 block" style={{ fontFamily: MONO }}>{children}</label>;
 }
 
 // Primary action: amber outline with a soft glow. Pass a style to recolour (e.g. danger).
@@ -153,7 +153,7 @@ export function StatusPill({ status }: { status: string }) {
   const done = status === "received" || status === "fulfilled";
   const pending = status === "pending_approval";
   const voided = status === "void";
-  const color = voided ? "#7F8EA0" : done ? CYAN : pending ? RED : AMBER;
+  const color = voided ? "#475E75" : done ? CYAN : pending ? RED : AMBER;
   return (
     <span
       className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] border rounded px-2 py-0.5"
@@ -168,7 +168,7 @@ export function StatusPill({ status }: { status: string }) {
 export function FormStyles() {
   return (
     <style jsx global>{`
-      .input { font-size: 14px; padding: 9px 11px; border-radius: 8px; border: 1px solid #243140; background: #0D1319; color: #E6EDF3; outline: none; width: 100%; }
+      .input { font-size: 14px; padding: 9px 11px; border-radius: 8px; border: 1px solid #243140; background: #0D1319; color: #223548; outline: none; width: 100%; }
       .primary-btn { display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(34,211,197,0.14); color: #5EEAD4; border: 1px solid rgba(34,211,197,0.6); box-shadow: 0 0 18px rgba(34,211,197,0.12); padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
       .primary-btn:hover:not(:disabled) { background: rgba(34,211,197,0.22); }
       .primary-btn:disabled { opacity: 0.5; }

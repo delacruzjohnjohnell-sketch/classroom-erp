@@ -208,9 +208,9 @@ function QualityBody() {
   return (
     <>
       <div>
-        <div className="text-[11px] uppercase tracking-[0.1em] text-[#7F8EA0]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
+        <div className="text-[11px] uppercase tracking-[0.1em] text-[#475E75]" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>Manufacturing</div>
         <h1 className="text-[20px] font-semibold">Quality</h1>
-        <div className="text-[12.5px] text-[#A3B1C2] mt-1 max-w-[800px]">
+        <div className="text-[12.5px] text-[#354A5F] mt-1 max-w-[800px]">
           Goods you mark for inspection are received into the <b>quarantine store</b>, where nothing can use them. You measure them against the specification, then <b>decide</b> what happens to each piece:
           accept it into stock, scrap it (the loss is booked), send it back to the vendor, or rework it and inspect again. Anything not accepted becomes a non-conformance report with its root cause.
           {readOnly && " You are looking at a student’s quality records."}
@@ -220,14 +220,14 @@ function QualityBody() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
         <KpiCard icon={<SearchCheck size={14} />} label="Lots waiting" value={waiting} accent="#F2B13C" />
         <KpiCard icon={<ClipboardCheck size={14} />} label="Being inspected" value={measuring} accent="#5AA9FF" />
-        <KpiCard icon={<AlertTriangle size={14} />} label="Open reports" value={openNcrs} accent={openNcrs ? "#FF6B7A" : "#22D3C5"} />
+        <KpiCard icon={<AlertTriangle size={14} />} label="Open reports" value={openNcrs} accent={openNcrs ? "#D23B45" : "#22D3C5"} />
         <KpiCard icon={<PackageX size={14} />} label="Scrap loss booked" value={money(loss)} />
       </div>
 
       <div className="flex gap-1 flex-wrap border-b border-hairline" role="tablist">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => router.replace(`/mfg/quality?tab=${id}`)}
-            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#A3B1C2] border-transparent hover:text-ink"}`}>
+            className={`px-3 py-2 text-[12.5px] font-semibold border-b-2 -mb-px transition-colors ${tab === id ? "text-gold border-[#F2B13C]" : "text-[#354A5F] border-transparent hover:text-ink"}`}>
             {label}{id === "lots" && openLots.length > 0 ? ` (${openLots.length})` : id === "ncr" && openNcrs > 0 ? ` (${openNcrs})` : ""}
           </button>
         ))}
@@ -237,7 +237,7 @@ function QualityBody() {
         <Panel title="Inspection lots">
           <ListReport listKey="mfg-inspection-lots" rows={lots} columns={lotCols} rowKey={(r) => r.id} exportName="inspection-lots" onRowClick={(r) => showLot(r.id)}
             emptyText="No inspection lots yet. Mark an item for inspection under “Plans and settings”, then receive it into the quarantine store." />
-          <div className="text-[11.5px] text-[#7F8EA0] mt-2">Click a lot to measure it and decide. A lot is made automatically when marked goods are received; receiving them anywhere but quarantine is refused.</div>
+          <div className="text-[11.5px] text-[#475E75] mt-2">Click a lot to measure it and decide. A lot is made automatically when marked goods are received; receiving them anywhere but quarantine is refused.</div>
         </Panel>
       )}
 
@@ -256,7 +256,7 @@ function QualityBody() {
                 <option value="">Choose an item…</option>
                 {stocked.map((i) => <option key={i.item_id} value={i.item_id}>{i.name}{flags.some((f) => f.item_id === i.item_id && (f.inspect_receipt || f.inspect_production)) ? "  ●" : ""}</option>)}
               </select></div>
-            <div className="text-[11.5px] text-[#7F8EA0] pb-2.5">● marks items that are inspected. Quarantine store: <b>{quarantine?.name ?? "none found"}</b>.</div>
+            <div className="text-[11.5px] text-[#475E75] pb-2.5">● marks items that are inspected. Quarantine store: <b>{quarantine?.name ?? "none found"}</b>.</div>
           </div>
           {!planItem ? <div className="mt-4"><Empty>Choose an item to set up its inspection.</Empty></div> : (
             <>
@@ -265,9 +265,9 @@ function QualityBody() {
                 <label className="flex items-center gap-2"><input type="checkbox" disabled={readOnly} checked={fProd} onChange={(e) => setFProd(e.target.checked)} /> Inspect when it is <b>made</b> (finished-goods receipt)</label>
                 {!readOnly && <OutlineBtn type="button" disabled={busy} onClick={saveFlags}>Save these settings</OutlineBtn>}
               </div>
-              <div className="text-[11.5px] text-[#7F8EA0] mt-1">Marked goods must be received into the quarantine store. The Purchasing and Production receipt forms choose it for you.</div>
+              <div className="text-[11.5px] text-[#475E75] mt-1">Marked goods must be received into the quarantine store. The Purchasing and Production receipt forms choose it for you.</div>
 
-              <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#7F8EA0] mt-5 mb-1.5">Characteristics to measure</div>
+              <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#475E75] mt-5 mb-1.5">Characteristics to measure</div>
               <div className="overflow-x-auto">
                 <table style={{ minWidth: 560 }}>
                   <thead><tr><th>Characteristic</th><th>Unit</th><th>Minimum</th><th>Maximum</th><th></th></tr></thead>
@@ -286,7 +286,7 @@ function QualityBody() {
                     })}
                   </tbody>
                 </table>
-                {rows.length === 0 && <div className="text-[12px] text-[#7F8EA0] py-2">No characteristics. Without any, a lot can be decided straight away.</div>}
+                {rows.length === 0 && <div className="text-[12px] text-[#475E75] py-2">No characteristics. Without any, a lot can be decided straight away.</div>}
               </div>
               {!readOnly && (
                 <div className="flex gap-2 mt-3 flex-wrap">
@@ -294,7 +294,7 @@ function QualityBody() {
                   <GoldBtn type="button" disabled={busy} onClick={savePlan}>{busy ? <Loader2 size={13} className="animate-spin" /> : null} Save the plan</GoldBtn>
                 </div>
               )}
-              <div className="text-[11.5px] text-[#7F8EA0] mt-2">Give a minimum, a maximum, or both. A measurement outside them is flagged, and accepting such goods needs a written reason.</div>
+              <div className="text-[11.5px] text-[#475E75] mt-2">Give a minimum, a maximum, or both. A measurement outside them is flagged, and accepting such goods needs a written reason.</div>
             </>
           )}
         </Panel>
@@ -302,12 +302,12 @@ function QualityBody() {
 
       {lot && (
         <Modal title={`${lot.document_number} · ${itemName(lot.item_id)}`} onClose={() => setOpenLot(null)} wide>
-          <div className="text-[12.5px] text-[#A3B1C2]">
+          <div className="text-[12.5px] text-[#354A5F]">
             {qtyText(lot.qty)} {uom(lot.item_id)} · {SOURCE_LABEL[lot.source] ?? lot.source}{lot.source_doc_id && docs[lot.source_doc_id] ? ` (${docs[lot.source_doc_id]})` : ""} · <Chip label={LOT_STATUS_LABEL[lot.status] ?? lot.status} tone={LOT_STATUS_TONE[lot.status] ?? "muted"} />
           </div>
 
-          <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#7F8EA0] mt-4 mb-1.5">Measurements</div>
-          {lotPlan.length === 0 ? <div className="text-[12.5px] text-[#7F8EA0]">This item has no characteristics to measure. {OPEN.includes(lot.status) ? "You can decide straight away." : ""}</div> : (
+          <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#475E75] mt-4 mb-1.5">Measurements</div>
+          {lotPlan.length === 0 ? <div className="text-[12.5px] text-[#475E75]">This item has no characteristics to measure. {OPEN.includes(lot.status) ? "You can decide straight away." : ""}</div> : (
             <table style={{ minWidth: 420 }}>
               <thead><tr><th>Characteristic</th><th>Specification</th><th>Measured</th><th>Result</th></tr></thead>
               <tbody>
@@ -337,7 +337,7 @@ function QualityBody() {
 
           {OPEN.includes(lot.status) && !readOnly && (
             <form onSubmit={decide} className="mt-5">
-              <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#7F8EA0] mb-1">Decision — split the {qtyText(lot.qty)} however it deserves</div>
+              <div className="text-[11.5px] uppercase tracking-[0.08em] text-[#475E75] mb-1">Decision — split the {qtyText(lot.qty)} however it deserves</div>
               <div className="grid gap-x-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))" }}>
                 <div><Label>Accept into stock</Label><input className="input" type="number" min={0} step="any" value={dec.accept} onChange={(e) => setDec({ ...dec, accept: e.target.value })} /></div>
                 <div><Label>Scrap</Label><input className="input" type="number" min={0} step="any" value={dec.scrap} onChange={(e) => setDec({ ...dec, scrap: e.target.value })} /></div>
@@ -354,7 +354,7 @@ function QualityBody() {
               </div>
               <Label>Note {outOfSpec > 0 ? "(required to accept goods outside the specification)" : "(optional)"}</Label>
               <input className="input" value={dec.note} onChange={(e) => setDec({ ...dec, note: e.target.value })} placeholder="What you saw, and why" />
-              <div className="text-[11.5px] text-[#7F8EA0] mt-2">
+              <div className="text-[11.5px] text-[#475E75] mt-2">
                 Accepted goods move to the usual store. Scrapped goods leave stock and the loss is booked at cost. Returned goods leave stock and the purchase order is reopened for them (not possible once the vendor&rsquo;s invoice has been posted). Rework stays in quarantine as a new lot to inspect again.
               </div>
               <div className="flex gap-2 justify-end mt-4">
@@ -367,12 +367,12 @@ function QualityBody() {
           {lot.status === "DECIDED" && (
             <div className="mt-4 text-[12.5px]">
               <div><b>{decisionSummary(lot) || DECISION_LABEL[lot.decision ?? ""] || "Decided"}</b>{lot.decided_at ? ` · ${lot.decided_at.slice(0, 10)}` : ""}</div>
-              {lot.note && <div className="text-[#A3B1C2] mt-1">Note: {lot.note}</div>}
-              <div className="mt-1.5 flex items-center gap-1.5 flex-wrap text-[#A3B1C2]">Journal vouchers: <VoucherBadge lotId={lot.id} reloadKey={lot.status} /><span className="text-[11.5px] text-[#7F8EA0]">Scrap and returns post to the books; releasing stock as usable only moves it, so it has no voucher.</span></div>
+              {lot.note && <div className="text-[#354A5F] mt-1">Note: {lot.note}</div>}
+              <div className="mt-1.5 flex items-center gap-1.5 flex-wrap text-[#354A5F]">Journal vouchers: <VoucherBadge lotId={lot.id} reloadKey={lot.status} /><span className="text-[11.5px] text-[#475E75]">Scrap and returns post to the books; releasing stock as usable only moves it, so it has no voucher.</span></div>
               {ncrs.filter((n) => n.lot_id === lot.id).map((n) => <div key={n.id} className="mt-1">Report <b>{n.document_number}</b>: {n.disposition}, loss {money(n.cost)}</div>)}
             </div>
           )}
-          {lot.status === "CANCELLED" && <div className="mt-4 text-[12.5px] text-[#7F8EA0]">This lot was cancelled because the receipt it came from was reversed.</div>}
+          {lot.status === "CANCELLED" && <div className="mt-4 text-[12.5px] text-[#475E75]">This lot was cancelled because the receipt it came from was reversed.</div>}
           {!OPEN.includes(lot.status) && <div className="flex justify-end mt-4"><OutlineBtn type="button" onClick={() => setOpenLot(null)}>Close</OutlineBtn></div>}
         </Modal>
       )}
@@ -381,7 +381,7 @@ function QualityBody() {
         <Modal title={`${ncr.document_number} · ${itemName(ncr.item_id)}`} onClose={() => setOpenNcr(null)} wide>
           <div className="text-[12.5px]">
             <div><b>{ncr.disposition}</b> · {qtyText(ncr.qty)} {uom(ncr.item_id)} · loss {money(ncr.cost)}</div>
-            <div className="text-[#A3B1C2] mt-1">Root cause: {ROOT_CAUSE_LABEL[ncr.root_cause] ?? ncr.root_cause}{ncr.note ? ` — ${ncr.note}` : ""}</div>
+            <div className="text-[#354A5F] mt-1">Root cause: {ROOT_CAUSE_LABEL[ncr.root_cause] ?? ncr.root_cause}{ncr.note ? ` — ${ncr.note}` : ""}</div>
           </div>
           {ncr.status === "OPEN" && !readOnly ? (
             <form onSubmit={closeNcr} className="mt-4">

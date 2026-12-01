@@ -153,10 +153,10 @@ export default function ChoosePage() {
           {isTeacher && (
             <button onClick={() => router.push("/teacher/approvals")} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs font-semibold" style={{ color: "#0057D2" }}>
               Sign-up approvals
-              {pendingCount > 0 && <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF6B7A] text-white text-[10.5px] font-bold flex items-center justify-center">{pendingCount}</span>}
+              {pendingCount > 0 && <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#D23B45] text-white text-[10.5px] font-bold flex items-center justify-center">{pendingCount}</span>}
             </button>
           )}
-          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#A3B1C2]"><LogOut size={14} /> Sign out</button>
+          <button onClick={() => signOut()} className="flex items-center gap-1.5 border border-hairline rounded-md px-3 py-1.5 text-xs text-[#354A5F]"><LogOut size={14} /> Sign out</button>
         </div>
       </div>
 
@@ -242,7 +242,7 @@ export default function ChoosePage() {
           <div className="mt-8 w-full max-w-3xl border border-hairline rounded-xl bg-panel p-5 flex items-center justify-between gap-4 flex-wrap">
             <div>
               <div className="font-semibold text-[14px]">A practice set is open for your AIS team</div>
-              <div className="text-[12.5px] text-[#A3B1C2] mt-0.5">Any member of your team can start it; the whole team then works on the same set.</div>
+              <div className="text-[12.5px] text-[#354A5F] mt-0.5">Any member of your team can start it; the whole team then works on the same set.</div>
             </div>
             <button onClick={() => router.push("/ais/start")} className="h-10 rounded-lg px-5 text-[14px] font-semibold text-white bg-[#0057D2] hover:bg-[#0040B0] active:bg-[#0040B0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057D2] focus-visible:ring-offset-2">Choose a practice set</button>
           </div>
@@ -252,7 +252,7 @@ export default function ChoosePage() {
           <div className="mt-8 w-full max-w-3xl border border-hairline rounded-xl bg-panel p-5 flex items-center justify-between gap-4 flex-wrap">
             <div>
               <div className="font-semibold text-[14px]">Manufacturing ERP for students</div>
-              <div className="text-[12.5px] text-[#A3B1C2] mt-0.5">
+              <div className="text-[12.5px] text-[#354A5F] mt-0.5">
                 {enabled.MANUFACTURING ? "Open — students can set up and use their Manufacturing company." : "Closed — students see it greyed out and can't create a Manufacturing company yet."}
               </div>
             </div>
@@ -268,7 +268,7 @@ export default function ChoosePage() {
           <div className="mt-4 w-full max-w-3xl border border-hairline rounded-xl bg-panel p-5 flex items-center justify-between gap-4 flex-wrap">
             <div>
               <div className="font-semibold text-[14px]">Accounting Information Systems for students</div>
-              <div className="text-[12.5px] text-[#A3B1C2] mt-0.5">
+              <div className="text-[12.5px] text-[#354A5F] mt-0.5">
                 {enabled.AIS ? "Open — students can enter the AIS companies you add them to." : "Closed — students see it greyed out, and you can't add them to a company yet."}
               </div>
             </div>
