@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Building2, Briefcase, CheckCircle2, CalendarCheck, CircleDashed, ChevronRight, LogOut, Loader2, ClipboardCheck, Trash2, RotateCcw, MessageSquare } from "lucide-react";
 import { KpiCard, Panel, Empty, ConfirmDialog } from "@/components/ui";
@@ -85,8 +85,11 @@ export default function TeacherPage() {
   const { loading, userId, profile, tenants, viewTenantId, setViewTenantId, refresh, signOut } = useSession();
   const unreadMessages = useUnreadMessages(userId);
   const router = useRouter();
-  const [summaries, setSummaries] = useState<{ tenant: any; metrics: any; entryCount: number; lastEntry: string | null }[]>([]);
-  const [fetching, setFetching] = useState(true);
+  // Per-company numbers arrive one company at a time, so the page shows at once and rows fill in as they load.
+  const [stats, setStats] = useState<Record<string, { metrics: any; entryCount: number; lastEntry: string | null }>>({});
+  const [editionsLoaded, setEditionsLoaded] = useState(false);
+  const requested = useRef<Set<string>>(new Set());
+  const setsRef = useRef<Promise<MfgPracticeSet[]> | null>(null);
   const [checking, setChecking] = useState<{ id: string; name: string } | null>(null);
   // Which ERP's companies to show: all, Standard, or Manufacturing. A company with no edition row is Standard.
   const [editionFilter, setEditionFilter] = useState<"ALL" | "STANDARD" | "MANUFACTURING">("ALL");
@@ -137,72 +140,84 @@ export default function TeacherPage() {
     (async () => {
       const { data } = await supabase.from("tenant_editions").select("tenant_id, edition");
       setEditions(Object.fromEntries(((data as { tenant_id: string; edition: string }[]) ?? []).map((r) => [r.tenant_id, r.edition])));
+      setEditionsLoaded(true);
     })();
   }, [loading, profile, tenants]);
 
+  // Load each company's numbers a few at a time, only for the companies in the tab being viewed.
   useEffect(() => {
-    if (loading || !profile || profile.role !== "teacher") return;
-    (async () => {
-      setFetching(true);
-      const results = await Promise.all(tenants.map(async (t) => {
+    if (loading || !profile || profile.role !== "teacher" || !editionsLoaded) return;
+    const want = tenants.filter((t) => !requested.current.has(t.id) && (editionFilter === "ALL" || (editions[t.id] ?? "STANDARD") === editionFilter));
+    if (want.length === 0) return;
+    want.forEach((t) => requested.current.add(t.id));
+
+    const loadSets = async (): Promise<MfgPracticeSet[]> => {
+      const list = await supabase.rpc("mfg_practice_set_list");
+      const got = await Promise.all(((list.data as { id: string }[]) ?? []).map((row) => supabase.rpc("mfg_practice_set_get", { p_id: row.id })));
+      return got.filter((r) => !r.error && r.data).map((r) => r.data as MfgPracticeSet);
+    };
+
+    const loadOne = async (t: any) => {
+      try {
         const [acc, ent, items, emp] = await Promise.all([
           supabase.from("accounts").select("*").eq("tenant_id", t.id),
           supabase.from("journal_entries").select("id, entry_date, memo, journal_lines(*)").eq("tenant_id", t.id),
           supabase.from("items").select("qty_on_hand, unit_cost").eq("tenant_id", t.id),
           supabase.from("employees").select("id").eq("tenant_id", t.id),
         ]);
+        if (acc.error || ent.error) throw new Error("load failed");
         const accounts = (acc.data as Account[]) ?? [];
         const entries = (ent.data as any as EntryWithLines[]) ?? [];
         const inventoryValue = (items.data ?? []).reduce((s: number, i: any) => s + i.qty_on_hand * i.unit_cost, 0);
         const metrics = computeMetrics(accounts, entries, inventoryValue, emp.data?.length ?? 0);
         const dates = entries.map((e) => e.entry_date).filter(Boolean).sort();
-        return { tenant: t, metrics, entryCount: entries.length, lastEntry: dates.length ? dates[dates.length - 1] : null };
-      }));
-      setSummaries(results);
-      setFetching(false);
-    })();
-  }, [loading, profile, tenants]);
+        setStats((prev) => ({ ...prev, [t.id]: { metrics, entryCount: entries.length, lastEntry: dates.length ? dates[dates.length - 1] : null } }));
 
-  useEffect(() => {
-    if (loading || !profile || profile.role !== "teacher" || fetching) return;
-    const mfgIds = summaries.map((x) => x.tenant.id).filter((id) => editions[id] === "MANUFACTURING");
-    if (mfgIds.length === 0) return;
-    let live = true;
-    (async () => {
-      const list = await supabase.rpc("mfg_practice_set_list");
-      const sets: MfgPracticeSet[] = [];
-      for (const row of ((list.data as { id: string }[]) ?? [])) {
-        const r = await supabase.rpc("mfg_practice_set_get", { p_id: row.id });
-        if (!r.error && r.data) sets.push(r.data as MfgPracticeSet);
-      }
-      const out: Record<string, MfgProgress | null> = {};
-      await Promise.all(mfgIds.map(async (id) => {
-        let r = await supabase.rpc("mfg_practice_snapshot_a2", { p_tenant: id });
-        if (r.error) r = await supabase.rpc("mfg_practice_snapshot", { p_tenant: id });
-        if (r.error || !r.data) { out[id] = null; return; }
-        const snap = r.data as MfgSnapshot;
-        let best: MfgProgress | null = null;
-        for (const set of sets) {
-          const sum = summarizeMfg(runMfgPracticeChecks(snap, set));
-          if (!best || sum.passed / sum.total > best.passed / best.total) best = { setName: set.name.split(" — ")[0], passed: sum.passed, total: sum.total, closed: snap.periods.filter((p) => p.status === "CLOSED").length };
+        if (editions[t.id] === "MANUFACTURING" && entries.length > 0) {
+          const sets = await (setsRef.current ??= loadSets());
+          let r = await supabase.rpc("mfg_practice_snapshot_a2", { p_tenant: t.id });
+          if (r.error) r = await supabase.rpc("mfg_practice_snapshot", { p_tenant: t.id });
+          let best: MfgProgress | null = null;
+          if (!r.error && r.data) {
+            const snap = r.data as MfgSnapshot;
+            for (const set of sets) {
+              const sum = summarizeMfg(runMfgPracticeChecks(snap, set));
+              if (!best || sum.passed / sum.total > best.passed / best.total) best = { setName: set.name.split(" — ")[0], passed: sum.passed, total: sum.total, closed: snap.periods.filter((p) => p.status === "CLOSED").length };
+            }
+          }
+          setMfgProgress((prev) => ({ ...prev, [t.id]: best }));
         }
-        out[id] = best;
+      } catch {
+        requested.current.delete(t.id);   // try again the next time this effect runs
+      }
+    };
+
+    (async () => {
+      let i = 0;
+      await Promise.all(Array.from({ length: Math.min(4, want.length) }, async () => {
+        while (i < want.length) { const t = want[i++]; await loadOne(t); }
       }));
-      if (live) setMfgProgress(out);
     })();
-    return () => { live = false; };
-  }, [loading, profile, fetching, summaries, editions]);
+  }, [loading, profile, tenants, editions, editionsLoaded, editionFilter]);
+
+  // After a reset or delete, forget what we loaded so the numbers are read again.
+  const forgetLoaded = () => { requested.current.clear(); setStats({}); setMfgProgress({}); };
 
   if (loading || !profile) {
     return <div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin" size={20} color={TEAL} /></div>;
   }
 
+  const summaries = tenants.map((t) => {
+    const st = stats[t.id];
+    return { tenant: t, metrics: st?.metrics ?? null, entryCount: st ? st.entryCount : -1, lastEntry: st?.lastEntry ?? null, loaded: !!st };
+  });
   const editionOf = (tenantId: string) => editions[tenantId] ?? "STANDARD";
   const visible = summaries.filter((x) => editionFilter === "ALL" || editionOf(x.tenant.id) === editionFilter);
   const countFor = (e: "STANDARD" | "MANUFACTURING") => summaries.filter((x) => editionOf(x.tenant.id) === e).length;
 
   const classHeadcount = visible.reduce((s, x) => s + (x.metrics?.headcount || 0), 0);
-  const notStarted = visible.filter((x) => x.entryCount === 0).length;
+  const notStarted = visible.filter((x) => x.loaded && x.entryCount === 0).length;
+  const loadedCount = visible.filter((x) => x.loaded).length;
   const mfgVisible = visible.filter((x) => editionOf(x.tenant.id) === "MANUFACTURING");
   const stdVisible = visible.filter((x) => editionOf(x.tenant.id) === "STANDARD");   // AIS companies have their own screen (/ais/teams)
   const mfgComplete = mfgVisible.filter((x) => { const p = mfgProgress[x.tenant.id]; return !!p && p.passed === p.total; }).length;
@@ -242,10 +257,13 @@ export default function TeacherPage() {
       </div>
 
       <div className="max-w-[1000px] w-full mx-auto px-5 py-5 flex flex-col gap-4">
-        {fetching ? (
+        {!editionsLoaded ? (
           <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color={TEAL} /></div>
         ) : (
           <>
+            {loadedCount < visible.length && (
+              <div role="status" className="flex items-center gap-2 text-[12px] text-[#475E75]"><Loader2 className="animate-spin" size={14} color={TEAL} /> Loading company numbers… {loadedCount} of {visible.length}</div>
+            )}
             <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
               <KpiCard icon={<Building2 size={16} />} label="Companies" value={visible.length} />
               <KpiCard icon={<CheckCircle2 size={16} />} label="Mfg at 100%" value={`${mfgComplete} of ${mfgVisible.length}`} accent={TEAL} />
@@ -279,14 +297,14 @@ export default function TeacherPage() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   {mfgActive.length === 0 && <Empty>Every Manufacturing company has been checked and archived.</Empty>}
-                  {mfgActive.map(({ tenant, metrics, entryCount, lastEntry }) => {
+                  {mfgActive.map(({ tenant, metrics, entryCount, lastEntry, loaded }) => {
                     const pr = mfgProgress[tenant.id];
                     const ratio = pr && pr.total ? pr.passed / pr.total : 0;
                     return (
                       <div key={tenant.id} className="grid items-center gap-2 px-3.5 py-2.5 rounded-md border border-hairline bg-paper text-[12.5px]" style={{ gridTemplateColumns: "minmax(0,1.5fr) minmax(0,1.5fr) 80px 110px 100px 130px" }}>
                         <button onClick={() => open(tenant.id)} className="flex items-center gap-1 min-w-0 text-left font-bold text-[13.5px]"><span className="truncate">{tenant.name}</span><ChevronRight size={14} color={INK} /></button>
                         <div className="min-w-0">
-                          {entryCount === 0 ? <span className="text-[#475E75]">Not started</span>
+                          {loaded && entryCount === 0 ? <span className="text-[#475E75]">Not started</span>
                             : pr === undefined ? <span className="text-[#475E75]">checking…</span>
                             : pr === null ? <span className="text-[#475E75]">no check</span>
                             : (<>
@@ -295,7 +313,7 @@ export default function TeacherPage() {
                             </>)}
                         </div>
                         <div className="font-semibold">{pr ? pr.closed : "—"}</div>
-                        <div className="font-semibold" style={{ color: (metrics?.netIncome || 0) >= 0 ? TEAL : RED }}>{money(metrics?.netIncome || 0)}</div>
+                        <div className="font-semibold" style={{ color: (metrics?.netIncome || 0) >= 0 ? TEAL : RED }}>{loaded ? money(metrics?.netIncome || 0) : "…"}</div>
                         <div className="text-[#475E75]">{lastEntry ?? "—"}</div>
                         <div className="flex gap-1.5 justify-end">
                           <button onClick={() => setChecking({ id: tenant.id, name: tenant.name })} title="Check practice set" className="flex items-center gap-1 border border-hairline rounded-md px-2 py-1.5 text-[11.5px] font-semibold text-teal bg-panel"><ClipboardCheck size={13} /> Check</button>
@@ -337,12 +355,12 @@ export default function TeacherPage() {
                   <div>Company</div><div>Revenue</div><div>Net income</div><div>Entries</div><div>Last entry</div><div />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  {stdSorted.map(({ tenant, metrics, entryCount, lastEntry }) => (
+                  {stdSorted.map(({ tenant, metrics, entryCount, lastEntry, loaded }) => (
                     <div key={tenant.id} className="grid items-center gap-2 px-3.5 py-2.5 rounded-md border border-hairline bg-paper text-[12.5px]" style={{ gridTemplateColumns: "minmax(0,1.5fr) 110px 110px 70px 100px 100px" }}>
                       <button onClick={() => open(tenant.id)} className="flex items-center gap-1 min-w-0 text-left font-bold text-[13.5px]"><span className="truncate">{tenant.name}</span><ChevronRight size={14} color={INK} /></button>
-                      <div className="font-semibold" style={{ color: TEAL }}>{money(metrics?.revenue || 0)}</div>
-                      <div className="font-semibold" style={{ color: (metrics?.netIncome || 0) >= 0 ? TEAL : RED }}>{money(metrics?.netIncome || 0)}</div>
-                      <div>{entryCount === 0 ? <span className="text-[#475E75]">none</span> : entryCount}</div>
+                      <div className="font-semibold" style={{ color: TEAL }}>{loaded ? money(metrics?.revenue || 0) : "…"}</div>
+                      <div className="font-semibold" style={{ color: (metrics?.netIncome || 0) >= 0 ? TEAL : RED }}>{loaded ? money(metrics?.netIncome || 0) : "…"}</div>
+                      <div>{!loaded ? "…" : entryCount === 0 ? <span className="text-[#475E75]">none</span> : entryCount}</div>
                       <div className="text-[#475E75]">{lastEntry ?? "—"}</div>
                       <div className="flex gap-1.5 justify-end">
                         <button onClick={() => setChecking({ id: tenant.id, name: tenant.name })} title="Check practice set" className="flex items-center gap-1 border border-hairline rounded-md px-2 py-1.5 text-[11.5px] font-semibold text-teal bg-panel"><ClipboardCheck size={13} /> Check</button>
@@ -362,13 +380,14 @@ export default function TeacherPage() {
         : <PracticeCheckModal tenant={checking} onClose={() => setChecking(null)} />)}
       {resetting && (
         <ResetCompanyModal tenant={resetting} onClose={() => setResetting(null)}
-          onDone={async () => { setResetting(null); await refresh(); }} />
+          onDone={async () => { setResetting(null); forgetLoaded(); await refresh(); }} />
       )}
       {deleting && (
         <DeleteCompanyModal tenant={deleting} onClose={() => setDeleting(null)}
           onDeleted={async () => {
             if (viewTenantId === deleting.id) setViewTenantId(null);
             setDeleting(null);
+            forgetLoaded();
             await refresh();
           }} />
       )}
