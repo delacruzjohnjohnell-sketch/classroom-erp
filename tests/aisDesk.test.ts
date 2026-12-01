@@ -24,7 +24,7 @@ test("totals and balance", () => {
 test("the Post button explains what is wrong, in order of importance", () => {
   assert.match(postProblem([L("1100", "100")], CHART), /at least two lines/);
   assert.match(postProblem([L("1100", "100", "50"), L("4000", "", "50")], CHART), /either a debit or a credit/);
-  assert.match(postProblem([L("9999", "100"), L("4000", "", "100")], CHART), /9999 is not in the chart/);
+  assert.match(postProblem([L("9999", "100"), L("4000", "", "100")], CHART), /"9999" is not an account yet/);
   assert.match(postProblem([L("1100", "100"), L("4000", "", "90")], CHART), /does not balance: debits 100\.00 and credits 90\.00/);
   assert.equal(postProblem([L("1100", "100"), L("4000", "", "100")], CHART), "");
 });

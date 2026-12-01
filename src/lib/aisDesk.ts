@@ -65,7 +65,7 @@ export function postProblem(lines: DraftLine[], knownAccounts: string[]): string
   const negative = used.find((l) => l.debit < 0 || l.credit < 0);
   if (negative) return "Amounts cannot be negative.";
   const unknown = used.find((l) => !knownAccounts.includes(l.acct));
-  if (unknown) return `"${unknown.acct}" is not an account yet. Tap one in the Chart of accounts below, or type its code (e.g. 1100).`;
+  if (unknown) return `"${unknown.acct}" is not an account yet. Type a few letters of the account name and pick it from the list.`;
   const t = lineTotals(lines);
   if (!t.balanced) return `The entry does not balance: debits ${money(t.debit)} and credits ${money(t.credit)}.`;
   return "";

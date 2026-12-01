@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Loader2, Plus, Trash2 } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import AccountPicker from "@/components/ais/AccountPicker";
 import { GoldBtn, OutlineBtn, Panel, FormStyles, Label } from "@/components/ui";
 import { useSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
@@ -91,19 +92,6 @@ function Review() {
 
   const decided = data.status !== "PENDING";
   const codeName = (code: string) => accounts.find((a) => a.code === code)?.name ?? "";
-  // The student may type a name ("Cash") instead of a code: when exactly one account matches, swap in its code.
-  const resolveAcct = (i: number, text: string) => {
-    const t = text.trim().toLowerCase();
-    if (!t || known.includes(text.trim())) return;
-    const exact = accounts.filter((a) => a.name.toLowerCase() === t);
-    const hits = exact.length ? exact : accounts.filter((a) => a.name.toLowerCase().includes(t));
-    if (hits.length === 1) setLine(i, { acct: hits[0].code });
-  };
-  const suggestFor = (text: string) => {
-    const t = text.trim().toLowerCase();
-    if (!t) return [];
-    return accounts.filter((a) => a.name.toLowerCase().includes(t) || a.code.startsWith(t)).slice(0, 4);
-  };
   // Tapping an account in the chart fills the line being edited (or the first empty one).
   const pickAccount = (code: string) => {
     const i = lines[focusLine] ? focusLine : lines.findIndex((l) => !l.acct);
@@ -190,18 +178,12 @@ function Review() {
               {choice === "POST" && (
                 <>
                   <Label>Journal entry — dated {data.doc_date}</Label>
-                  <datalist id="ais-accounts">{accounts.map((a) => <option key={a.code} value={a.code}>{a.name}</option>)}</datalist>
                   <table style={{ margin: 0 }}>
                     <thead><tr><th>Account</th><th style={{ width: 120, textAlign: "right" }}>Debit</th><th style={{ width: 120, textAlign: "right" }}>Credit</th><th style={{ width: 28 }} /></tr></thead>
                     <tbody>
                       {lines.map((l, i) => (
                         <tr key={i}>
-                          <td><input className="input" list="ais-accounts" value={l.acct} placeholder="code or name, e.g. 1100 or Cash" onFocus={() => setFocusLine(i)} onBlur={(e) => resolveAcct(i, e.target.value)} onChange={(e) => setLine(i, { acct: e.target.value })} />
-                            {l.acct && (codeName(l.acct)
-                              ? <div className="text-[10.5px] text-[#475E75] mt-0.5">{codeName(l.acct)}</div>
-                              : <div className="text-[10.5px] text-[#A35F00] mt-0.5">
-                                  Not an account yet. Tap one in the Chart of accounts below{suggestFor(l.acct).length > 0 && <>, e.g. {suggestFor(l.acct).map((a, k) => <span key={a.code}>{k > 0 && ", "}<button type="button" className="underline text-teal" onClick={() => setLine(i, { acct: a.code })}>{a.code} {a.name}</button></span>)}</>}.
-                                </div>)}</td>
+                          <td><AccountPicker accounts={accounts} value={l.acct} onFocus={() => setFocusLine(i)} onChange={(code) => setLine(i, { acct: code })} /></td>
                           <td><input className="input" style={{ textAlign: "right" }} inputMode="decimal" value={l.debit} onChange={(e) => setLine(i, { debit: e.target.value })} /></td>
                           <td><input className="input" style={{ textAlign: "right" }} inputMode="decimal" value={l.credit} onChange={(e) => setLine(i, { credit: e.target.value })} /></td>
                           <td>{lines.length > 2 && <button type="button" aria-label="Remove line" onClick={() => setLines((ls) => ls.filter((_, k) => k !== i))}><Trash2 size={12} /></button>}</td>
@@ -220,7 +202,7 @@ function Review() {
                       : <div className="px-3 pb-3 grid gap-1.5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))" }}>
                           {accounts.map((a) => (
                             <button key={a.code} type="button" onClick={() => pickAccount(a.code)} className="flex items-baseline gap-2 text-left rounded-md border border-hairline bg-panel px-2.5 py-1.5 text-[12.5px] hover:bg-[#EBF8FF]">
-                              <b className="tabular-nums">{a.code}</b><span className="truncate">{a.name}</span>
+                              <span className="truncate flex-1">{a.name}</span><span className="text-[11px] text-[#475E75] tabular-nums">{a.code}</span>
                             </button>
                           ))}
                         </div>}
