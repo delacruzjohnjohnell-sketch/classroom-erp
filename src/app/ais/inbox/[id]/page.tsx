@@ -178,7 +178,7 @@ function Review() {
                       {lines.map((l, i) => (
                         <tr key={i}>
                           <td><input className="input" list="ais-accounts" value={l.acct} placeholder="code, e.g. 1100" onChange={(e) => setLine(i, { acct: e.target.value })} />
-                            {l.acct && <div className="text-[10.5px] text-[#475E75] mt-0.5">{codeName(l.acct) || "not in the chart of accounts"}</div>}</td>
+                            {l.acct && <div className="text-[10.5px] text-[#475E75] mt-0.5">{codeName(l.acct) || "Pick an account from the list, or type its code (e.g. 1100)"}</div>}</td>
                           <td><input className="input" style={{ textAlign: "right" }} inputMode="decimal" value={l.debit} onChange={(e) => setLine(i, { debit: e.target.value })} /></td>
                           <td><input className="input" style={{ textAlign: "right" }} inputMode="decimal" value={l.credit} onChange={(e) => setLine(i, { credit: e.target.value })} /></td>
                           <td>{lines.length > 2 && <button type="button" aria-label="Remove line" onClick={() => setLines((ls) => ls.filter((_, k) => k !== i))}><Trash2 size={12} /></button>}</td>
