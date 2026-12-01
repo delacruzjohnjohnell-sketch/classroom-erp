@@ -53,9 +53,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const uid = data.session?.user.id ?? null;
     setUserId(uid);
     if (uid) {
-      await loadProfile(uid);
-      await loadTenants();
-      await loadMemberships(uid);
+      // The three reads don't depend on each other, so ask for them together instead of one after another.
+      await Promise.all([loadProfile(uid), loadTenants(), loadMemberships(uid)]);
     } else {
       setProfile(null);
       setTenants([]);
@@ -77,12 +76,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       if (event === "PASSWORD_RECOVERY") {
         router.replace("/reset-password");
       }
+      // refresh() above already reads the stored session on startup; this event would repeat the same three reads.
+      if (event === "INITIAL_SESSION") return;
       const uid = session?.user.id ?? null;
       setUserId(uid);
       if (uid) {
-        await loadProfile(uid);
-        await loadTenants();
-        await loadMemberships(uid);
+        await Promise.all([loadProfile(uid), loadTenants(), loadMemberships(uid)]);
       } else {
         setProfile(null);
         setTenants([]);
