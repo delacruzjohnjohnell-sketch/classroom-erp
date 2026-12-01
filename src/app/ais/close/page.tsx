@@ -40,7 +40,7 @@ function Close() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (effectiveTenantId) load(); }, [effectiveTenantId, load]);
 
-  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
   if (st === null) return <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[900px]"><Panel title="Close the books"><Empty>This page opens once your teacher has assigned a practice set to this company and you hold the Accounting seat.</Empty></Panel></div>;
 
   const open = st.phase === "ACCOUNTING";
@@ -72,7 +72,7 @@ function Close() {
         <KpiCard icon={<CheckCircle2 size={14} />} label="Close steps done" value={`${done} of ${st.tasks.length}`} accent="#22D3C5" />
         <KpiCard icon={<FileText size={14} />} label="Net income" value={money(n(f.income.net_income))} accent="#F2B13C" />
         <KpiCard icon={<Scale size={14} />} label="Balance sheet" value={f.balance.balanced ? "Balances" : "Out of balance"} accent={f.balance.balanced ? "#22D3C5" : "#FF6B7A"} />
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#9D7CFF" />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
       {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#A3B1C2]">The Accounting phase is closed, so this page is read-only now.</div>}

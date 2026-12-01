@@ -27,7 +27,7 @@ type FType = { tag: string; label: string; category: string };
 
 const TABS = ["Ledger", "Tests", "Sampling", "Workpapers", "Findings", "Close the audit"] as const;
 type Tab = (typeof TABS)[number];
-const VIOLET = "#9D7CFF";
+const VIOLET = "#6B4FD8";
 
 type ProcessScore = { visible: boolean; points?: number; max?: number; rows?: { label: string; points: number; max: number; message: string }[] };
 
@@ -96,7 +96,7 @@ function Audit() {
       <div className="flex gap-1.5 flex-wrap border-b border-hairline pb-2">
         {TABS.map((t) => (
           <button key={t} onClick={() => setTab(t)} className="px-3 py-1.5 rounded-md text-[12.5px] font-semibold border"
-            style={{ color: tab === t ? VIOLET : "#7F8EA0", borderColor: tab === t ? "rgba(157,124,255,0.6)" : "#243140", background: tab === t ? "rgba(157,124,255,0.1)" : "transparent" }}>{t}</button>
+            style={{ color: tab === t ? VIOLET : "#7F8EA0", borderColor: tab === t ? "rgba(107, 79, 216,0.6)" : "#243140", background: tab === t ? "rgba(107, 79, 216,0.1)" : "transparent" }}>{t}</button>
         ))}
       </div>
 
@@ -165,7 +165,7 @@ function LedgerTab({ open, onReport }: { open: boolean; onReport: (entryId: stri
           <div className="text-[12px] text-[#7F8EA0] mb-2">Document date {vouch.entry_date} · posted {new Date(vouch.posted_at).toLocaleString("en-PH", { timeZone: "Asia/Manila" })} · source: {vouch.source === "DESK" ? "posted from a document at the Accounting desk" : vouch.source === "REVERSAL" ? "an audit reversal" : "the sales population"}</div>
           {vouch.packet ? vouch.packet.docs.map((d, i) => (
             <div key={i} className="rounded-lg border border-hairline bg-panel overflow-hidden mb-2">
-              <div className="px-3 py-1.5 text-[12px] font-semibold border-b border-hairline" style={{ background: "rgba(157,124,255,0.1)", color: "#C8B6FF" }}>{d.type}</div>
+              <div className="px-3 py-1.5 text-[12px] font-semibold border-b border-hairline" style={{ background: "rgba(107, 79, 216,0.1)", color: "#C8B6FF" }}>{d.type}</div>
               <table style={{ margin: 0 }}><tbody>{Object.entries(d.fields).map(([k, v]) => <tr key={k}><td style={{ width: "42%", color: "#7F8EA0", fontSize: 12 }}>{k}</td><td style={{ fontSize: 12.5 }}>{v}</td></tr>)}</tbody></table>
             </div>
           )) : <div className="text-[12.5px] text-[#A3B1C2] mb-2">{vouch.note}</div>}
@@ -203,7 +203,7 @@ function TestsTab({ open, onReport }: { open: boolean; onReport: (entryId: strin
         <div className="flex flex-col gap-1.5">
           {TESTS.map((t) => (
             <button key={t.kind} onClick={() => pick(t)} className="text-left rounded-md border px-3 py-2 text-[12.5px]"
-              style={{ borderColor: sel.kind === t.kind ? VIOLET : "#243140", background: sel.kind === t.kind ? "rgba(157,124,255,0.08)" : "transparent" }}>
+              style={{ borderColor: sel.kind === t.kind ? VIOLET : "#243140", background: sel.kind === t.kind ? "rgba(107, 79, 216,0.08)" : "transparent" }}>
               <b>{t.label}</b>
             </button>
           ))}

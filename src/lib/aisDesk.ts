@@ -12,7 +12,7 @@ export type PostLine = { acct: string; debit: number; credit: number };
 export type Control = { tag: string; label: string; hall_category: string; description: string };
 
 export const STATUS_LABEL: Record<InboxRow["status"], string> = { PENDING: "Waiting for your decision", POSTED: "Posted", HELD: "Held" };
-export const STATUS_TONE: Record<InboxRow["status"], string> = { PENDING: "#F2B13C", POSTED: "#22D3C5", HELD: "#9D7CFF" };
+export const STATUS_TONE: Record<InboxRow["status"], string> = { PENDING: "#F2B13C", POSTED: "#22D3C5", HELD: "#6B4FD8" };
 
 /** How a row of the inbox is worded: a document nobody decided before the phase closed reads "Not decided", not "Held". */
 export function statusText(r: Pick<InboxRow, "status" | "was_decided">): { label: string; tone: string } {

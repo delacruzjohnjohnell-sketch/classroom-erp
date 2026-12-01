@@ -55,7 +55,7 @@ export default function DeskPrimer({ desk }: { desk: DeskKey }) {
       <summary className="cursor-pointer font-semibold select-none">How this desk works (read this first)</summary>
       <ol className="list-decimal pl-5 mt-3 flex flex-col gap-1">{p.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       {p.terms.map((t) => (
-        <div key={t.term} className="mt-3 rounded-md border-l-4 px-3 py-2" style={{ borderColor: "#9D7CFF", background: "rgba(157,124,255,0.08)" }}>
+        <div key={t.term} className="mt-3 rounded-md border-l-4 px-3 py-2" style={{ borderColor: "#6B4FD8", background: "rgba(107, 79, 216,0.08)" }}>
           <div className="font-semibold">What is {t.term}?</div>
           <div className="text-[#A3B1C2] mt-0.5">{t.text}</div>
         </div>

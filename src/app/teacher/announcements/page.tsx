@@ -14,7 +14,7 @@ import { loadLines } from "@/lib/announceLoad";
 
 type Posted = { id: string; system: SystemId; title: string; body: string; kind: "NOTICE" | "TOP_SCORER"; activity: string | null; created_at: string };
 type Edit = { title: string; body: string; board: boolean };
-const VIOLET = "#9D7CFF";
+const VIOLET = "#6B4FD8";
 const when = (iso: string) => new Date(iso).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" });
 const keyOf = (d: Draft) => `${d.system}|${d.activity}`;
 

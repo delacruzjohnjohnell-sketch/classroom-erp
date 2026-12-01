@@ -162,7 +162,7 @@ export default function ChoosePage() {
 
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-5 py-10">
         <div className="text-center mb-10 max-w-xl">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] mb-2">{isTeacher ? "Teacher" : `Welcome${profile.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}`}</div>
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0057D2] mb-2">{isTeacher ? "Teacher" : `Welcome${profile.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}`}</div>
           <h1 className="text-[28px] sm:text-[32px] font-semibold tracking-tight text-[#0F2A4A] leading-tight">Choose your ERP</h1>
           <p className="text-[14.5px] text-[#475569] mt-3 leading-relaxed">
             {isTeacher
@@ -244,7 +244,7 @@ export default function ChoosePage() {
               <div className="font-semibold text-[14px]">A practice set is open for your AIS team</div>
               <div className="text-[12.5px] text-[#A3B1C2] mt-0.5">Any member of your team can start it; the whole team then works on the same set.</div>
             </div>
-            <button onClick={() => router.push("/ais/start")} className="h-10 rounded-lg px-5 text-[14px] font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2">Choose a practice set</button>
+            <button onClick={() => router.push("/ais/start")} className="h-10 rounded-lg px-5 text-[14px] font-semibold text-white bg-[#0057D2] hover:bg-[#0040B0] active:bg-[#0040B0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057D2] focus-visible:ring-offset-2">Choose a practice set</button>
           </div>
         )}
 
@@ -259,7 +259,7 @@ export default function ChoosePage() {
             <button onClick={toggleManufacturing}
               className={enabled.MANUFACTURING
                 ? "h-10 rounded-lg px-5 text-[14px] font-semibold border border-[#DC2626] text-[#DC2626] bg-white hover:bg-[#FEF2F2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2"
-                : "h-10 rounded-lg px-5 text-[14px] font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"}>
+                : "h-10 rounded-lg px-5 text-[14px] font-semibold text-white bg-[#0057D2] hover:bg-[#0040B0] active:bg-[#0040B0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057D2] focus-visible:ring-offset-2"}>
               {enabled.MANUFACTURING ? "Close it" : "Open it for students"}
             </button>
           </div>
@@ -275,7 +275,7 @@ export default function ChoosePage() {
             <button onClick={toggleAis}
               className={enabled.AIS
                 ? "h-10 rounded-lg px-5 text-[14px] font-semibold border border-[#DC2626] text-[#DC2626] bg-white hover:bg-[#FEF2F2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2"
-                : "h-10 rounded-lg px-5 text-[14px] font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"}>
+                : "h-10 rounded-lg px-5 text-[14px] font-semibold text-white bg-[#0057D2] hover:bg-[#0040B0] active:bg-[#0040B0] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0057D2] focus-visible:ring-offset-2"}>
               {enabled.AIS ? "Close it" : "Open it for students"}
             </button>
           </div>

@@ -10,7 +10,7 @@ import { toast } from "@/lib/toast";
 import { useAccessGuard } from "@/lib/useAccess";
 
 type OpenSet = { id: string; title: string; topic: string | null; summary: string | null; documents: number; mode: "IMMEDIATE" | "AFTER_CLOSE"; started: string | null; team: { id: string; name: string } | null };
-const VIOLET = "#9D7CFF";
+const VIOLET = "#6B4FD8";
 
 export default function AisStartPage() {
   const router = useRouter();

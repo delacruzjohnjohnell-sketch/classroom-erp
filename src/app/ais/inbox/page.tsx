@@ -44,7 +44,7 @@ function Inbox_() {
     if (ok(res)) { setClosing(false); await load(); }
   };
 
-  if (inst === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (inst === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
   if (inst === null) return (
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[900px]"><Panel title="Document inbox"><Empty>No practice set has been assigned to this company yet. Your teacher will assign one.</Empty></Panel></div>
   );
@@ -65,8 +65,8 @@ function Inbox_() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<Inbox size={14} />} label="Documents" value={p.total} />
         <KpiCard icon={<CheckCircle2 size={14} />} label="Decided" value={`${p.decided} of ${p.total}`} accent="#22D3C5" />
-        <KpiCard icon={<Lock size={14} />} label="Phase" value={inst.phase === "ACCOUNTING" ? "Open" : "Closed"} accent={open ? "#F2B13C" : "#9D7CFF"} />
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#9D7CFF" />
+        <KpiCard icon={<Lock size={14} />} label="Phase" value={inst.phase === "ACCOUNTING" ? "Open" : "Closed"} accent={open ? "#F2B13C" : "#6B4FD8"} />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
       <div className="text-[12px] text-[#7F8EA0]">

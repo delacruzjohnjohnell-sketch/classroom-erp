@@ -10,7 +10,7 @@ import { toast } from "@/lib/toast";
 import { teamSummary, toMembers, type Picks, type TeamSeat } from "@/lib/aisTeam";
 
 type Student = { id: string; full_name: string | null; teams: string[] };
-const VIOLET = "#9D7CFF";
+const VIOLET = "#6B4FD8";
 
 export default function NewTeamModal({ defaultName, fiscalStart, onClose, onCreated }: { defaultName: string; fiscalStart: string; onClose: () => void; onCreated: () => void }) {
   const [students, setStudents] = useState<Student[] | null | undefined>(undefined);   // undefined: loading, null: the database update is not applied yet

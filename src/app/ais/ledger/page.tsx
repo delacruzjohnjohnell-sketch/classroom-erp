@@ -46,7 +46,7 @@ function Ledger() {
   }, [entries]);
   const totalD = trial.reduce((s, r) => s + r.debit, 0), totalC = trial.reduce((s, r) => s + r.credit, 0);
 
-  if (entries === null) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (entries === null) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
 
   return (
     <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[1100px] flex flex-col gap-5">

@@ -55,7 +55,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #22D3C5; outline-offs
   --m-bg: #F5F6F7; --m-panel: #FFFFFF; --m-line: #D9DEE3; --m-line-soft: #EEF1F4;
   --m-ink: #223548; --m-soft: #354A5F; --m-muted: #475E75;
   --m-blue: #0057D2; --m-blue-d: #0040B0; --m-blue-soft: rgba(0, 87, 210, 0.10);
-  --m-green: #107E3E; --m-amber: #B86E00; --m-red: #D23B45; --m-purple: #6B4FD8;
+  --m-green: #107E3E; --m-amber: #A35F00; --m-red: #D23B45; --m-purple: #6B4FD8;
   color-scheme: light;
   background: var(--m-bg);
   color: var(--m-ink);
@@ -103,7 +103,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #22D3C5; outline-offs
 /* forms */
 .mfg-light .input { border: 1px solid #89919A; background: #fff; color: var(--m-ink); border-radius: 4px; }
 .mfg-light .input:focus { border-color: var(--m-blue) !important; box-shadow: 0 0 0 3px rgba(0, 87, 210, 0.15); }
-.mfg-light .input::placeholder { color: #94A3B8; }
+.mfg-light .input::placeholder { color: #667587; }
 .mfg-light select.input option { background: #fff; color: var(--m-ink); }
 .mfg-light input[type="date"]::-webkit-calendar-picker-indicator { filter: none; }
 .mfg-light button:focus-visible, .mfg-light a:focus-visible { outline-color: var(--m-blue); }

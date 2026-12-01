@@ -43,7 +43,7 @@ function Assets() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (effectiveTenantId) load(); }, [effectiveTenantId, load]);
 
-  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
   if (st === null) return <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[900px]"><Panel title="Fixed assets desk"><Empty>The Fixed assets desk opens once your teacher has assigned a practice set to this company and you hold the Accounting seat.</Empty></Panel></div>;
 
   const open = st.phase === "ACCOUNTING";
@@ -74,8 +74,8 @@ function Assets() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${done} of ${st.tasks.length}`} accent="#22D3C5" />
         <KpiCard icon={<Landmark size={14} />} label="Net book value" value={money(nbv)} accent="#F2B13C" />
-        <KpiCard icon={<Receipt size={14} />} label="Assets on the register" value={st.assets.filter((a) => a.status === "ACTIVE").length} accent="#9D7CFF" />
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#9D7CFF" />
+        <KpiCard icon={<Receipt size={14} />} label="Assets on the register" value={st.assets.filter((a) => a.status === "ACTIVE").length} accent="#6B4FD8" />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
       {!open && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#A3B1C2]">The Accounting phase is closed, so the Fixed assets desk is read-only now.</div>}

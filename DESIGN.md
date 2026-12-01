@@ -29,9 +29,9 @@ for long sessions on phones and laptops, and the look is meant to feel like the 
 | `--m-blue-d` | `#0040B0` | accent hover/pressed (SAP primary-deep) |
 | `--m-blue-soft` | `rgba(0,87,210,.10)` | accent tints, selected rows |
 | `--m-green` | `#107E3E` | success / posted |
-| `--m-amber` | `#B86E00` | waiting / needs attention |
+| `--m-amber` | `#A35F00` | waiting / needs attention |
 | `--m-red` | `#D23B45` | error / reversed / overdue |
-| `--m-purple` | `#6B4FD8` | chart series only |
+| `--m-purple` | `#6B4FD8` | chart series and the AIS edition violet |
 | sidebar | `#022879` | navy sidebar (SAP navy); text `#C9D6EE`, muted `#A9BCE0` |
 | control border | `#89919A` | inputs and secondary buttons (≥ 3:1 on white) |
 

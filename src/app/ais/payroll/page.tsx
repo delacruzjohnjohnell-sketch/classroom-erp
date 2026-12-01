@@ -46,7 +46,7 @@ function Payroll() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (effectiveTenantId) load(); }, [effectiveTenantId, load]);
 
-  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
   if (st === null) return <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[900px]"><Panel title="Payroll desk"><Empty>The Payroll desk opens once your teacher has assigned a practice set to this company and you hold the Accounting seat.</Empty></Panel></div>;
 
   const open = st.phase === "ACCOUNTING";
@@ -85,8 +85,8 @@ function Payroll() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<CheckCircle2 size={14} />} label="Cards decided" value={`${finished} of ${st.tasks.length}`} accent="#22D3C5" />
         <KpiCard icon={<Users size={14} />} label="Employees on file" value={st.employees.filter((e) => e.active).length} accent="#F2B13C" />
-        <KpiCard icon={<Wallet size={14} />} label="Net pay posted" value={money(netTotal)} accent="#9D7CFF" />
-        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#9D7CFF" />
+        <KpiCard icon={<Wallet size={14} />} label="Net pay posted" value={money(netTotal)} accent="#6B4FD8" />
+        <KpiCard icon={<CheckCircle2 size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
       {note && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#C8D3E0]" role="status">{note} <button className="underline ml-2 text-[#7F8EA0]" onClick={() => setNote(null)}>Dismiss</button></div>}

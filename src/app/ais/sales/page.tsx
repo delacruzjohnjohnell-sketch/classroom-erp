@@ -53,7 +53,7 @@ function Sales() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (effectiveTenantId) load(); }, [effectiveTenantId, load]);
 
-  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (st === undefined) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
   if (st === null) return <div className="px-1 py-2 sm:px-7 sm:py-6 max-w-[900px]"><Panel title="Sales desk"><Empty>The Sales desk opens once your teacher has assigned a practice set to this company and you hold the Accounting seat.</Empty></Panel></div>;
 
   const open = st.phase === "ACCOUNTING";
@@ -96,8 +96,8 @@ function Sales() {
       <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
         <KpiCard icon={<CheckCircle2 size={14} />} label="Cards finished" value={`${p.done} of ${p.total}`} accent="#22D3C5" />
         <KpiCard icon={<Users size={14} />} label="Customers owe you" value={money(ar)} accent="#F2B13C" />
-        <KpiCard icon={<Package size={14} />} label="Stock (sacks)" value={st.items.reduce((s, i) => s + i.on_hand, 0)} accent="#9D7CFF" />
-        <KpiCard icon={<Receipt size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#9D7CFF" />
+        <KpiCard icon={<Package size={14} />} label="Stock (sacks)" value={st.items.reduce((s, i) => s + i.on_hand, 0)} accent="#6B4FD8" />
+        <KpiCard icon={<Receipt size={14} />} label="Score" value={score?.visible ? `${score.points} / ${score.max}` : "after close"} accent="#6B4FD8" />
       </div>
 
       {checkNote && <div className="rounded-lg border border-hairline bg-panel px-4 py-3 text-[12.5px] text-[#C8D3E0]" role="status">{checkNote} <button className="underline ml-2 text-[#7F8EA0]" onClick={() => setCheckNote(null)}>Dismiss</button></div>}
@@ -214,7 +214,7 @@ function EnterOrder({ task, st, onClose, onDone }: { task: WbTask; st: State; on
   };
   return (
     <Modal title={`Enter the order from ${task.ref_no}`} onClose={onClose}>
-      <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(157,124,255,0.08)" }}>
+      <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(107, 79, 216,0.08)" }}>
         <b>{task.customer}</b> · {task.ref_no} · {task.doc_date}<div>{task.qty} × {task.item} at {money(task.po_price)} each</div>{task.note && <div className="text-[#A3B1C2] mt-1">{task.note}</div>}
       </div>
       <div className="text-[12px] text-[#A3B1C2]">Copy what the purchase order says. The system compares the price to the approved price list.</div>
@@ -242,7 +242,7 @@ function RecordCash({ task, st, onClose, onDone }: { task: WbTask; st: State; on
   };
   return (
     <Modal title={`Record the cash from ${task.ref_no}`} onClose={onClose}>
-      <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(157,124,255,0.08)" }}>
+      <div className="rounded-md border border-hairline px-3 py-2 text-[12.5px] mb-2" style={{ background: "rgba(107, 79, 216,0.08)" }}>
         <b>{task.customer}</b> · {task.ref_no} · {task.doc_date}<div>Amount received: {money(task.amount)}</div>{task.note && <div className="text-[#A3B1C2] mt-1">{task.note}</div>}
       </div>
       <Label>Invoice being paid</Label>

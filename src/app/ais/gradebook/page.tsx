@@ -13,7 +13,7 @@ import {
 } from "@/lib/aisGrade";
 
 type SetRow = { id: string; title: string };
-const VIOLET = "#9D7CFF";
+const VIOLET = "#6B4FD8";
 
 /** The teacher's class gradebook for the AIS edition: each company's Accounting and Audit results, which planted exceptions the class finds, and which desk traps fool it. */
 export default function AisGradebookPage() {

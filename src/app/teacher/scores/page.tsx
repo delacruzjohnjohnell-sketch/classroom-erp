@@ -101,7 +101,7 @@ export default function TeacherScoresPage() {
           <>
             <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))" }}>
               <KpiCard icon={<Download size={14} />} label="Students" value={matrix.students.length} accent={BLUE} />
-              <KpiCard icon={<Download size={14} />} label="Scored items" value={rows.length} accent="#9D7CFF" />
+              <KpiCard icon={<Download size={14} />} label="Scored items" value={rows.length} accent="#6B4FD8" />
               <KpiCard icon={<Download size={14} />} label="Class average" value={avg === null ? "n/a" : `${avg}%`} accent="#22A6A0" />
             </div>
 

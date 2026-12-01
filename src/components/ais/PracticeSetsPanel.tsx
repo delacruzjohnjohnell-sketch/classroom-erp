@@ -12,7 +12,7 @@ type Mode = "IMMEDIATE" | "AFTER_CLOSE";
 export type SetRow = { id: string; title: string; topic: string | null; summary: string | null; txns: number; assigned: number };
 type OpenRow = { id: string; open: boolean; mode: Mode; lock: string | null; started: number };
 type Draft = { mode: Mode; lock: string };
-const VIOLET = "#9D7CFF";
+const VIOLET = "#6B4FD8";
 
 export default function PracticeSetsPanel({ sets, onChanged }: { sets: SetRow[]; onChanged: () => void }) {
   const [state, setState] = useState<OpenRow[] | null | undefined>(undefined);   // undefined: loading, null: the database update is not applied yet

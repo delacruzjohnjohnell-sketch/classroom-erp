@@ -24,7 +24,7 @@ type AuditReview = { visible: boolean; points: number; max: number; planted: num
   details: { type: string; memo: string | null; status: "found" | "wrong_type" | "missed"; reversed: boolean }[]; false_positive_details: { type: string; memo: string | null; condition: string }[] };
 type ReviewRow = { seq: number; title: string; status: string; key: { decision: string; failed_control: string | null; explanation: string | null }; decision: string | null; failed_control: string | null; points: number | null; detail: string | null; wrong_attempts: number };
 
-const VIOLET = "#9D7CFF";
+const VIOLET = "#6B4FD8";
 const yearStart = () => `${new Date().getFullYear()}-01-01`;
 
 function SeatBoxes({ value, onChange, disabled }: { value: Seat[]; onChange: (v: Seat[]) => void; disabled?: boolean }) {

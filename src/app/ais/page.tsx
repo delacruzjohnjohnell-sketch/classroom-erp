@@ -49,7 +49,7 @@ function AisHome() {
     return () => { live = false; };
   }, [effectiveTenantId, isTeacher]);
 
-  if (!ready) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (!ready) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
   const access = seatAccess(mySeats);
 
   return (
@@ -69,11 +69,11 @@ function AisHome() {
           const mine = mySeats.includes(s.key);
           const Icon = s.key === "ACCOUNTING" ? Inbox : FileSearch;
           return (
-            <div key={s.key} className="rounded-xl border bg-panel p-5" style={{ borderColor: mine ? "#9D7CFF" : "#243140" }}>
+            <div key={s.key} className="rounded-xl border bg-panel p-5" style={{ borderColor: mine ? "#6B4FD8" : "#243140" }}>
               <div className="flex items-center gap-2.5">
-                <Icon size={18} color="#9D7CFF" />
+                <Icon size={18} color="#6B4FD8" />
                 <div className="font-semibold text-[15px]">{s.label} seat</div>
-                {mine && <span className="ml-auto text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#9D7CFF]">yours</span>}
+                {mine && <span className="ml-auto text-[10.5px] font-mono uppercase tracking-[0.12em] text-[#6B4FD8]">yours</span>}
               </div>
               <div className="text-[12.5px] text-[#A3B1C2] mt-2 leading-relaxed">{s.does}</div>
             </div>
@@ -105,7 +105,7 @@ function AisHome() {
         </Panel>
         <Panel title="Controls in force">
           <div className="flex items-start gap-2.5 text-[12.5px]">
-            <ShieldCheck size={16} color="#9D7CFF" className="mt-0.5 shrink-0" />
+            <ShieldCheck size={16} color="#6B4FD8" className="mt-0.5 shrink-0" />
             <div>
               <b>Segregation of duties: {settings?.sod_mode === "ALLOW_LOGGED" ? "allowed but logged" : "enforced"}.</b>
               <div className="text-[#7F8EA0] mt-0.5">

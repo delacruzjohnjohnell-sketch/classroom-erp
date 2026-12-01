@@ -86,7 +86,7 @@ function Review() {
     await load();
   };
 
-  if (!data) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#9D7CFF" /></div>;
+  if (!data) return <div className="py-20 flex justify-center"><Loader2 className="animate-spin" size={20} color="#6B4FD8" /></div>;
 
   const decided = data.status !== "PENDING";
   const codeName = (code: string) => accounts.find((a) => a.code === code)?.name ?? "";
@@ -106,7 +106,7 @@ function Review() {
           <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#7F8EA0]">The document packet — read every page before you decide</div>
           {data.packet.docs.map((d, i) => (
             <div key={i} className="rounded-lg border border-hairline bg-panel overflow-hidden">
-              <div className="px-4 py-2 text-[12px] font-semibold border-b border-hairline" style={{ background: "rgba(157,124,255,0.1)", color: "#C8B6FF" }}>{d.type}</div>
+              <div className="px-4 py-2 text-[12px] font-semibold border-b border-hairline" style={{ background: "rgba(107, 79, 216,0.1)", color: "#C8B6FF" }}>{d.type}</div>
               <table style={{ margin: 0 }}>
                 <tbody>
                   {orderFields(d.fields).map(([k, v]) => (
@@ -137,7 +137,7 @@ function Review() {
               )}
               {result && (result.points === undefined || result.points === null) && <div className="mt-3 text-[12px] text-[#7F8EA0]">Recorded. Your score appears when you close the Accounting phase.</div>}
               {review && review.visible && (
-                <div className="mt-4 rounded-md border p-3 text-[12.5px]" style={{ borderColor: "rgba(157,124,255,0.45)", background: "rgba(157,124,255,0.06)" }}>
+                <div className="mt-4 rounded-md border p-3 text-[12.5px]" style={{ borderColor: "rgba(107, 79, 216,0.45)", background: "rgba(107, 79, 216,0.06)" }}>
                   <div className="font-semibold mb-1">Why: what the documents showed</div>
                   <div className="mb-1.5">The right decision was <b>{review.key_decision === "POST" ? "to post it" : `to hold it: ${review.failed_label ?? review.failed_control}`}</b>.
                     {review.correct_decision === false && <span style={{ color: "#FF6B7A" }}> {review.key_decision === "HOLD" ? "A control had failed; the document should not have been posted." : "It was a valid document and should have been posted."}</span>}
