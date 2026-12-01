@@ -255,7 +255,7 @@ function ShopFloorBody() {
                     <svg width={Math.max(list.length * cw + 40, 200)} height={chartH} style={{ fontFamily: MONO, fontSize: 10.5, display: "block" }}>
                       <line x1={36} x2={list.length * cw + 38} y1={y(0.85)} y2={y(0.85)} stroke="#22D3C5" strokeDasharray="4 3" />
                       <text x={0} y={y(0.85) + 3} fill="#22D3C5">85 %</text>
-                      <line x1={36} x2={list.length * cw + 38} y1={y(0)} y2={y(0)} stroke="#D8C9B4" />
+                      <line x1={36} x2={list.length * cw + 38} y1={y(0)} y2={y(0)} stroke="#C3CAD2" />
                       {list.map((r, i) => {
                         const v = oeeOf(totals([r])).oee;
                         const top = v === null ? y(0) : y(v);

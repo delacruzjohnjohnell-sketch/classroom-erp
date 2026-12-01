@@ -42,7 +42,7 @@ export function oeeTone(oee: number | null): OeeTone {
   if (oee === null) return "none";
   return oee >= 0.85 ? "world" : oee >= 0.6 ? "typical" : "low";
 }
-export const OEE_TONE_COLOR: Record<OeeTone, string> = { world: "#22D3C5", typical: "#F2B13C", low: "#FF6B7A", none: "#D8C9B4" };
+export const OEE_TONE_COLOR: Record<OeeTone, string> = { world: "#22D3C5", typical: "#F2B13C", low: "#FF6B7A", none: "#C3CAD2" };
 export const OEE_TONE_LABEL: Record<OeeTone, string> = { world: "World class (85 % and up)", typical: "Typical (60 % and up)", low: "Room to improve", none: "Not enough data" };
 
 export type LossKind = "availability" | "performance" | "quality";

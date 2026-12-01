@@ -9,7 +9,7 @@ import { toast } from "@/lib/toast";
 import { classWorkbookBytes, counted, markBestMatch, pctOf, studentMatrix, type Edition, type ScoreRow } from "@/lib/classScores";
 import { loadAisRows, loadClassCompanies, loadMfgSet, loadMfgSets, mapLimit, PRACTICE_SETS, scoreMfgAll, scoreStandardAll } from "@/lib/classScoresLoad";
 
-const BLUE = "#0E7C86";
+const BLUE = "#0057D2";
 
 export default function TeacherScoresPage() {
   const { loading, userId, profile } = useSession();

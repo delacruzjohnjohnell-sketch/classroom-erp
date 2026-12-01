@@ -121,7 +121,7 @@ function Body() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { if (!lkLoading) load(); }, [load, lkLoading]);
 
-  if (lkLoading || !data) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0E7C86" /></div>;
+  if (lkLoading || !data) return <div className="py-16 flex justify-center"><Loader2 className="animate-spin" size={20} color="#0057D2" /></div>;
   const empty = lk.items.length === 0 && profile?.role !== "teacher";        // a brand-new company is offered the demo shop
   return empty ? <><AnnouncementsPanel system="MANUFACTURING" className="mb-4" /><ActivityKeyLoader /><DemoLoader /><MfgDashboard d={data} /></> : <><AnnouncementsPanel system="MANUFACTURING" className="mb-4" /><ActivityKeyLoader /><MfgDashboard d={data} /></>;
 }

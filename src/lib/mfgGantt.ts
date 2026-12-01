@@ -45,4 +45,4 @@ export function sortItems(items: GanttItem[]): GanttItem[] {
   return [...items].sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.label.localeCompare(b.label)));
 }
 
-export const GANTT_COLOR = { order: "#0E7C86", planned: "#F2B13C", late: "#FF6B7A" } as const;
+export const GANTT_COLOR = { order: "#0057D2", planned: "#F2B13C", late: "#FF6B7A" } as const;

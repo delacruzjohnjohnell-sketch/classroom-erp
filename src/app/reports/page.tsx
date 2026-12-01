@@ -11,9 +11,9 @@ import { money, round2, type Account } from "@/lib/types";
 import { computeAccountBalances, type EntryWithLines } from "@/lib/metrics";
 import { agingBucket } from "@/lib/payments";
 
-const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#FF6B7A", LINE = "#EADFD0", INK = "#334155";
+const TEAL = "#22D3C5", GOLD = "#F2B13C", RED = "#FF6B7A", LINE = "#D9DEE3", INK = "#334155";
 const PIE_COLORS = ["#22D3C5", "#F2B13C", "#FF6B7A", "#5AA9FF", "#7F8EA0", "#4ADE9C"];
-const tooltipStyle = { background: "#FFFFFF", color: "#2B2118", border: `1px solid ${LINE}`, borderRadius: 8, fontSize: 12 };
+const tooltipStyle = { background: "#FFFFFF", color: "#223548", border: `1px solid ${LINE}`, borderRadius: 8, fontSize: 12 };
 
 type ReportKey = "pnl" | "cashflow" | "balance" | "trial" | "arAging" | "apAging" | "inventory" | "procurement" | "sales" | "hr";
 const REPORTS: { key: ReportKey; label: string; icon: React.ReactNode }[] = [
